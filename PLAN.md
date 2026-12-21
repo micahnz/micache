@@ -73,3 +73,5 @@ specific topic.
 ---
 
 Full product description: [docs/product-description.md](docs/product-description.md)
+
+UX & interaction plan: [docs/ux-plan.md](docs/ux-plan.md)
