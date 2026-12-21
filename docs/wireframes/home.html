@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home & first open — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html" class="active" aria-current="page">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="home">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 3 · HOME &amp; FIRST OPEN</div>
+    <h2>Home (Collect-first) — first launch, first landing, and launch states</h2>
+    <p>Goal: define the canonical Home/launch surface explicitly. First open walks through welcome → onboarding (template + optional connections) → empty Home; subsequent opens go straight to Home. Home is collection-first: capture actions, target, and collection tools dominate; Today/due study is compact and secondary; banners and prompts stay non-blocking.</p>
+    <div class="stories">Stories: UX-01, UX-02, UX-03, UX-31, UX-32 · Surfaces: S1, S20, S16, S18, S6</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- H0 -->
+    <div class="frame">
+      <div class="frame-title">H0 · S20 First open — Welcome (fresh install only)</div>
+      <div class="frame-sub">Shown when onboarding is not complete; later launches go to Home.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>micache</span><span class="muted">Welcome</span></div>
+          <div class="content">
+            <div class="card soft center" style="padding:20px 12px;">
+              <div class="glyph" style="width:42px;height:42px;margin:0 auto 8px;border:2px solid var(--line-strong);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--panel)">m</div>
+              <div class="strong-title" style="font-size:17px">Collect anything you want to remember</div>
+              <div class="small muted" style="margin-top:5px">Words, signs, recordings, facts — capture first, organize with filters, revise with smart sessions.</div>
+            </div>
+            <div class="card">
+              <div class="small"><strong>Start in under a minute</strong></div>
+              <div class="muted">Pick a starter entry type; optional AI and sync setup can be skipped and added later.</div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn primary block">Get started</button>
+            <button class="btn soft block">Import existing CSV / JSON</button>
+            <div class="wire-note">No account/login. Fresh install routing: onboarding incomplete → H0 → A4.1 template → A4.2 optional connections → H1 empty Home. Subsequent opens with entries → H2 populated Home.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31. First open only. Onboarding completion flag stored locally; if user already has local/synced data, skip welcome/onboarding and go to Home. Import path can also be reached from onboarding/empty library.</div>
+    </div>
+
+    <!-- H1 -->
+    <div class="frame">
+      <div class="frame-title">H1 · S1 First Home after onboarding — empty library</div>
+      <div class="frame-sub">Auto “All Thai” collection created; capture + empty states guide first entry.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">0</span></span><span class="chip">Local only</span></div></div>
+          <div class="content tight">
+            <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+            <div class="target-box"><div class="line1"><strong>All Thai</strong><span class="muted">Thai vocabulary</span></div><span class="muted">Auto-created collection · 0 entries</span></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-chip">Collections →</div>
+              <div class="tool-chip">New collection</div>
+              <div class="tool-chip">Entry types</div>
+              <div class="tool-chip">Inbox 0</div>
+            </div>
+            <div class="divider"></div>
+            <div class="card soft center" style="padding:14px 10px;">
+              <div class="strong-title">Add your first entry</div>
+              <div class="small muted" style="margin:3px 0 7px">Type a word, photograph a sign, or record audio.</div>
+              <div class="row wrap" style="justify-content:center"><span class="chip">Text</span><span class="chip">Photo</span><span class="chip">Audio</span></div>
+            </div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">Nothing yet</span></div>
+            <div class="card soft"><span class="small muted">After your first entries, start Quick revise or create a course here.</span></div>
+            <div class="wire-note">First landing state (also A4.3). AI/S3 not configured shows “Local only” (tap opens A5.3/A5.1). Capture tools and target remain dominant; Today is quiet.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-01, UX-02. First Home after onboarding; no entries; auto collection exists; Today empty prompt; Inbox 0; optional services unconfigured non-blocking.</div>
+    </div>
+
+    <!-- H2 -->
+    <div class="frame">
+      <div class="frame-title">H2 · S1 Home — populated canonical</div>
+      <div class="frame-sub">Promoted from F1.1: capture/collection dominant; compact Today with one due card.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-chip">Collections →</div>
+              <div class="tool-chip">New collection</div>
+              <div class="tool-chip">Entry types</div>
+              <div class="tool-chip">Inbox <span class="badge">2</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">1 due · 1 paused</span></div>
+            <div class="card strong">
+              <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div><button class="btn primary">Start</button></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+            </div>
+            <div class="card soft"><div class="row between"><span class="small">Thai listening</span><span class="muted">Next due tomorrow 09:00</span></div></div>
+            <div class="wire-note">Canonical Home; same as F1.1 and tablet TH1/T1. Capture + collection tools above fold; Today capped to one expanded due card.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-01, UX-02, UX-03, UX-04. All subsequent opens land here (or H1 if empty); banners for conflict/offline/errors stack above content without hiding capture.</div>
+    </div>
+
+    <!-- H3 -->
+    <div class="frame">
+      <div class="frame-title">H3 · S1 Home — after first entry saved + contextual hints</div>
+      <div class="frame-sub">Just-in-time hints appear after first save; dismissible and not a long tour.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="target-box"><div class="line1"><strong>All Thai</strong><span class="muted">Thai vocabulary</span></div><span class="muted">1 entry · just saved</span></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div></div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>First entry saved!</strong></span><button class="x-btn">✕</button></div>
+              <div class="small" style="margin-top:4px">Create a collection to group entries automatically — try a filter like “Picture present”.</div>
+              <div class="row" style="margin-top:6px"><button class="btn sm primary">New collection</button><button class="btn sm soft">All entries</button></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Start studying</strong></span><button class="x-btn">✕</button></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft grow">Quick revise</button><button class="btn sm soft grow">New course</button></div>
+            </div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">Nothing yet</span></div>
+            <div class="card soft"><span class="small muted">Courses and quick sessions appear here once you create them.</span></div>
+            <div class="wire-note">Hints shown once after first save; dismiss individually or automatically hidden after use. Not a modal tour; capture remains usable.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-01. Contextual hints only after relevant actions; no forced tutorial. Entry saved in All Thai; collection/course hints lead to C5/F3.1/F4.1.</div>
+    </div>
+
+    <!-- H4 -->
+    <div class="frame">
+      <div class="frame-title">H4 · S1 Home — entries exist, no collections or courses yet</div>
+      <div class="frame-sub">Target is entry type only; New collection and Today setup prompt are clear.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip">Local only</span></div>
+          <div class="content tight">
+            <div class="target-box"><div class="line1"><strong>Thai vocabulary</strong><span class="muted">entry type only</span></div><span class="muted">3 entries in library · no collections yet</span></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-chip strong" style="border-color:var(--line-strong)">+ New collection</div>
+              <div class="tool-chip">All entries</div>
+              <div class="tool-chip">Entry types</div>
+            </div>
+            <div class="card soft center" style="padding:12px 10px;">
+              <div class="strong-title">Make your first collection</div>
+              <div class="small muted" style="margin:3px 0 7px">Collections are live filters — e.g. “Picture present” or “tag: food”.</div>
+              <button class="btn primary block">New collection</button>
+            </div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">No courses</span></div>
+            <div class="card soft">
+              <div class="small muted" style="margin-bottom:6px">Try a quick session from your entries or create a structured course.</div>
+              <div class="row"><button class="btn sm soft grow">Quick revise</button><button class="btn sm soft grow">New course</button></div>
+            </div>
+            <div class="wire-note">Entries exist but no collections/courses: C2 collections hub empty variant; target defaults to entry type only until collections exist.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-01, UX-02, UX-13. No collections yet → capture target is entry type only; New collection emphasized; Today prompt for first study setup. Entries remain accessible via All entries.</div>
+    </div>
+
+    <!-- H5 -->
+    <div class="frame">
+      <div class="frame-title">H5 · S1 Home — all caught up / nothing due</div>
+      <div class="frame-sub">Calm Today state with next due and streak; capture remains primary.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox <span class="badge">0</span></div></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">4 day streak</span></div>
+            <div class="card good">
+              <div class="row between"><div class="col"><span class="strong-title">All caught up ✓</span><span class="muted">Next due: Thai listening · tomorrow 09:00</span></div><button class="btn sm soft">Boost?</button></div>
+              <div class="row wrap" style="margin-top:6px"><span class="chip">Thai daily 10 · done today</span><span class="chip">Last session 82%</span></div>
+            </div>
+            <div class="wire-note">Nothing due: no due cards stacked; next due/streak/recent summary compact. Quick boost still available if due items exist in a course? If no due items, hide/disable with explanation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-02, UX-03. All-caught-up state calm and secondary; capture remains dominant. Next due, streak, last session summary optional; no false urgency.</div>
+    </div>
+
+    <!-- H6 -->
+    <div class="frame">
+      <div class="frame-title">H6 · S1 Home — multiple courses due (density rule)</div>
+      <div class="frame-sub">One primary due card + “+2 more due” link; Today stays compact.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox <span class="badge">1</span></div></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">3 due courses</span></div>
+            <div class="card strong">
+              <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div><button class="btn primary">Start</button></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+            </div>
+            <div class="row between"><span class="muted">Also due: Thai listening, Thai reading</span><button class="link">+2 more due →</button></div>
+            <div class="wire-note">Density rule: only one due card expanded; additional due summarized with link to Courses list. Keeps capture + collection tools above fold.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-02, UX-22. Multiple due courses collapsed to one primary card + count/link; tapping link opens Courses list A2.1. Avoids launch crowding and backlog anxiety.</div>
+    </div>
+
+    <!-- H7 -->
+    <div class="frame">
+      <div class="frame-title">H7 · S1/S16 Home — resume interrupted session prompt</div>
+      <div class="frame-sub">Reopen app with unfinished course session; answered progress saved.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content dimmed tight">
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="card"><span class="strong-title">Thai daily 10</span></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Continue study session?</strong></div>
+              <div class="card soft">
+                <div class="strong-title">Thai daily 10</div>
+                <div class="small">3 questions left · 2 answered</div>
+                <div class="muted">Answered progress is already saved to this course.</div>
+              </div>
+              <button class="btn primary block">Resume session</button>
+              <button class="btn soft block">End session (keep progress)</button>
+              <span class="muted center">Quick cram sessions can also be resumed or discarded until finished.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-27. Appears over Home on reopen after interruption; Resume / End keep progress; quick sessions resume/discard. No grades lost.</div>
+    </div>
+
+    <!-- H8 -->
+    <div class="frame">
+      <div class="frame-title">H8 · S1 Home — offline with queued captures</div>
+      <div class="frame-sub">Local capture/study still work; queue and sync states visible.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip warn">Offline</span></div>
+          <div class="content tight">
+            <div class="banner"><span>Offline · 2 captures queued · Sync paused</span><button class="btn">Inbox</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            <div class="card strong"><div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · works offline</span></div><button class="btn primary">Start</button></div></div>
+            <div class="notice">Text entries save locally; photo/audio captures queue for AI enrichment later. Sync resumes automatically when online.</div>
+            <div class="wire-note">Same as A7.6; offline banner + Inbox badge; capture/study remain enabled; sync chip and settings reflect offline.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-03, UX-12, UX-28. Offline Home with queued captures; local study works; queue persists across restarts; no dead-ends.</div>
+    </div>
+
+    <!-- H9 -->
+    <div class="frame">
+      <div class="frame-title">H9 · S1 Home — sync conflict / error banner state</div>
+      <div class="frame-sub">Persistent non-blocking banner; capture and local study continue.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip warn">Needs attention</span></div>
+          <div class="content tight">
+            <div class="banner"><span>Sync needs attention · 2 conflicts</span><button class="btn">Review</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            <div class="divider"></div>
+            <div class="card strong"><div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min</span></div><button class="btn primary">Start</button></div></div>
+            <div class="wire-note">Same as F5.1; banner sits above content without hiding capture; sync chip shows Needs attention; Review opens conflict review F5.2. Error variant shows Error + Retry/Open settings.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-03, UX-28, UX-29. Conflict/error banner non-blocking; capture/study remain usable; other sync errors use Error + Retry/Open settings; normal sync silent.</div>
+    </div>
+
+    <!-- H10 -->
+    <div class="frame">
+      <div class="frame-title">H10 · First-launch routing state callout</div>
+      <div class="frame-sub">Planning state sheet: which screen shows on open.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>First-launch routing</span><span class="muted">state logic</span></div>
+          <div class="content">
+            <div class="card strong"><div class="row between"><strong>Onboarding incomplete</strong><span class="chip">fresh install</span></div><div class="small muted">→ H0 Welcome → A4.1 template → A4.2 optional connections → H1 empty Home</div></div>
+            <div class="card"><div class="row between"><strong>Onboarding complete · 0 entries</strong><span class="chip">empty</span></div><div class="small muted">→ H1 empty Home with auto “All &lt;type&gt;” collection</div></div>
+            <div class="card"><div class="row between"><strong>Onboarding complete · entries exist</strong><span class="chip">normal</span></div><div class="small muted">→ H2 populated Home; optional hints H3 if just created</div></div>
+            <div class="card soft"><div class="row between"><strong>Returning with unfinished session</strong><span class="chip">resume</span></div><div class="small muted">→ Home with H7 resume prompt overlay</div></div>
+            <div class="card soft"><div class="row between"><strong>Already has data / imported</strong><span class="chip">skip</span></div><div class="small muted">→ skip onboarding, go H2; S3 sync may fetch data before showing Home</div></div>
+            <div class="wire-note">Onboarding appears only on first launch (or after reset); every later open goes directly to Home. If sync is configured on a fresh device, initial sync completes (or shows loading) before deciding H1 vs H2.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-01. Defines first-open vs returning routing; onboarding flag local; synced/imported data skips empty Home; resume prompt overlays Home.</div>
+    </div>
+
+  </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+  <div class="frames">
+
+    <!-- TH1 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">TH1 · S1 Tablet Home — populated two-pane</div>
+      <div class="frame-sub">Same as T1; capture pane dominant left, compact Today right.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">2</span></span><span class="chip good">Synced ✓</span></div></div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+              <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Search entries</div></div>
+              <div class="wire-note">Wider primary capture pane; collection tools immediate. Portrait tablet stacks like phone with wider max-width.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="section-label">Today</span><span class="muted">1 due · 1 paused</span></div>
+              <div class="card strong">
+                <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div><button class="btn primary">Start</button></div>
+                <div class="row" style="margin-top:8px"><button class="btn sm">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+              </div>
+              <div class="card soft"><div class="row between"><span class="small">Thai listening</span><span class="muted">Next due tomorrow 09:00</span></div></div>
+              <div class="notice">More due courses show one primary card + “+N more due”. Banners span both panes above content without hiding capture.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-01–04, UX-32. Canonical populated Home tablet (same as T1).</div>
+    </div>
+
+    <!-- TH2 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">TH2 · S1 Tablet Home — first landing empty</div>
+      <div class="frame-sub">Empty library first Home; capture left, setup checklist/Today right.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">0</span></span><span class="chip">Local only</span></div></div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="target-box"><div class="line1"><strong>All Thai</strong><span class="muted">Thai vocabulary</span></div><span class="muted">Auto-created collection · 0 entries</span></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox 0</div></div>
+              <div class="card soft center" style="padding:12px 10px;"><div class="strong-title">Add your first entry</div><div class="small muted">Type a word, photograph a sign, or record audio.</div></div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="section-label">Today</span><span class="muted">Nothing yet</span></div>
+              <div class="card soft"><div class="small muted">After your first entries, start Quick revise or create a course here.</div></div>
+              <div class="card soft"><div class="section-label">Optional setup</div><div class="small muted" style="margin-top:4px">AI and S3 sync can be configured later in Settings. Everything works locally now.</div></div>
+              <div class="wire-note">Tablet first landing; same auto collection and empty prompts as phone H1.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-01, UX-32. Empty first landing tablet; capture dominant; Today quiet; optional setup not blocking.</div>
+    </div>
+
+    <!-- TH3 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">TH3 · S1 Tablet Home — conflict/offline banner spans panes</div>
+      <div class="frame-sub">Banners stay above both panes; capture and study remain usable.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip warn">Needs attention</span><span class="chip">Inbox <span class="badge">2</span></span></div></div>
+          <div class="content tight" style="padding-bottom:0">
+            <div class="banner"><span>Sync needs attention · 2 conflicts — capture and study still work</span><div class="row"><button class="btn">Review</button><button class="btn">Offline queued (2)</button></div></div>
+          </div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            </div>
+            <div class="pane divider-left">
+              <div class="section-label">Today</div>
+              <div class="card strong"><div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · works offline</span></div><button class="btn primary">Start</button></div></div>
+              <div class="notice">Conflict/error/offline banners span both panes above content and never hide capture; Review opens conflict review (F5.2/T7).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-03, UX-28, UX-32. Tablet banner stress state; capture/study remain usable; sync queue/conflict state visible.</div>
+    </div>
+
+  </div>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="index.html">← Overview</a> <a href="flow-1-collect.html">1 · Collect & capture →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

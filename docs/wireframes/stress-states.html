@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress states — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html" class="active" aria-current="page">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="stress">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · EDGE &amp; STRESS STATES</div>
+    <h2>AI preparing/fallback, timers, undo, multi-value expansion, offline queue, many conflicts</h2>
+    <p>Goal: make AI latency/cost visible without blocking, give clear recovery states, protect session focus under timers/mistakes, show multi-value expansion behavior, and keep the app usable offline with queue visibility.</p>
+    <div class="stories">Stories: UX-03, UX-08, UX-20, UX-25–UX-29 · Surfaces: S14, S16, S1, S18</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A7.1 -->
+    <div class="frame">
+      <div class="frame-title">A7.1 · S16 Session — AI distractors preparing (pre-session)</div>
+      <div class="frame-sub">Batch generation happens once at session start; cached for resume.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Preparing session</span><span class="chip">Thai daily 10</span></div>
+          <div class="content">
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="spinner" style="width:22px;height:22px;border-width:3px;margin-bottom:8px"></div>
+              <div class="strong-title">Preparing 5 questions…</div>
+              <div class="small muted">Generating AI distractors (3 of 5)</div>
+              <div class="progress-track" style="margin-top:8px"><i style="width:60%"></i></div>
+              <div class="muted" style="margin-top:5px">Done once, stored locally for this session</div>
+            </div>
+            <div class="notice">Questions will not wait on the network once the session starts. If generation fails, library distractors are used as fallback.</div>
+            <div class="row"><button class="btn soft grow">Use library distractors now</button></div>
+            <div class="row"><button class="btn soft grow">Cancel session</button></div>
+            <div class="spacer"></div>
+            <div class="wire-note">States: progress/retry; network failure → explicit fallback (A7.2); partial batch cached; resume later reuses cached set without re-calling AI. If quick cram starts, same preparing screen with quick-session header.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-26. AI is only called at session start for distractor batches; user can opt to use library distractors immediately; cancel leaves no SRS/course changes.</div>
+    </div>
+
+    <!-- A7.2 -->
+    <div class="frame">
+      <div class="frame-title">A7.2 · S16 Session — AI distractor fallback notice</div>
+      <div class="frame-sub">Failure is explicit and non-blocking; questions continue locally.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar">
+              <button class="icon-btn">✕</button>
+              <span>1 / 5</span>
+              <span>09:40</span>
+              <button class="icon-btn">⋯</button>
+            </div>
+            <div class="progress-track"><i style="width:20%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Multiple choice · Audio → Thai script</span></div>
+          </div>
+          <div class="content">
+            <div class="banner">
+              <span>AI distractors unavailable — using library distractors</span>
+              <button class="btn">Dismiss</button>
+            </div>
+            <div class="prompt-card" style="min-height:100px; justify-content:center;">
+              <span class="speaker-btn">▶ audio clip</span>
+              <span class="muted">What does this mean?</span>
+            </div>
+            <div class="col" style="gap:7px">
+              <div class="option"><span class="key">A</span> น้ำ</div>
+              <div class="option"><span class="key">B</span> ขอบคุณ</div>
+              <div class="option"><span class="key">C</span> ผัดไทย</div>
+              <div class="option"><span class="key">D</span> ไฟ</div>
+            </div>
+            <div class="wire-note">Banner persists for session or until dismissed; options are valid library distractors (deduped); no per-question retries. After answer feedback uses normal Next flow.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-26, UX-20. Fallback notice text plain; no user data loss; session proceeds with library distractors. If retry succeeds later? Not mid-session; optional next session.</div>
+    </div>
+
+    <!-- A7.3 -->
+    <div class="frame">
+      <div class="frame-title">A7.3 · S16 Time-budget warning near end of session</div>
+      <div class="frame-sub">Timer communicates clean end after current question; no abrupt cut-off.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar">
+              <button class="icon-btn">✕</button>
+              <span>4 / 5</span>
+              <span class="chip warn">0:45 left</span>
+              <button class="icon-btn">⋯</button>
+            </div>
+            <div class="progress-track"><i style="width:80%"></i></div>
+            <div class="row between"><span class="muted">Quick revise · All Thai</span><span class="muted">Multiple choice · Thai script → English</span></div>
+          </div>
+          <div class="content">
+            <div class="banner"><span>Time almost up — session ends after this question.</span></div>
+            <div class="prompt-card" style="min-height:110px; justify-content:center;">
+              <span class="thai">ขอบคุณ</span>
+              <span class="speaker-btn">▶ TTS</span>
+              <span class="muted">Choose the meaning</span>
+            </div>
+            <div class="col" style="gap:7px">
+              <div class="option"><span class="key">A</span> thank you</div>
+              <div class="option"><span class="key">B</span> water / liquid</div>
+              <div class="option"><span class="key">C</span> pad thai</div>
+              <div class="option"><span class="key">D</span> fire</div>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Time budget warning 60s left; when timer reaches 0 during a question, current question completes then summary. No new questions start. Optional timer tap/add minute? not v1.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-27. Timer icon/text not color only; summary notes ended by time budget. For course sessions same pattern; scheduled slot completes only if finished? Keep answered progress.</div>
+    </div>
+
+    <!-- A7.4 -->
+    <div class="frame">
+      <div class="frame-title">A7.4 · S16 Undo last answer — post-grade affordance</div>
+      <div class="frame-sub">Brief snackbar after grading advanced card; overflow still has Undo.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar">
+              <button class="icon-btn">✕</button>
+              <span>4 / 5</span>
+              <span>08:40</span>
+              <button class="icon-btn">⋯</button>
+            </div>
+            <div class="progress-track"><i style="width:80%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="min-height:210px; justify-content:center;">
+              <span class="thai">ผัดไทย</span>
+              <span class="speaker-btn">▶ TTS</span>
+              <span class="muted">Tap card or Show answer to reveal</span>
+            </div>
+            <div class="banner"><span>Rated <strong>Good</strong> on น้ำ · Undo</span><button class="btn">Undo</button></div>
+            <div class="spacer"></div>
+            <div class="wire-note">Snackbar appears for a few seconds after a grade, replacing no controls; if tapped, restores previous card and removes grade/SRS update. Undo also in ⋯ for longer. On next reveal/grade snackbar dismisses and answer becomes final.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary block">Show answer</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25. SF: undo protected while safe; after subsequent answers, only last answer undoable. Snackbar not shown after MCQ? For MCQ feedback screen, close/undo in ⋯ or snackbar after Next; annotated.</div>
+    </div>
+
+    <!-- A7.5 -->
+    <div class="frame">
+      <div class="frame-title">A7.5 · S14 Multi-value `each` expansion in rule editor</div>
+      <div class="frame-sub">Mode preview shows one card per value with independent progress.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit rule · 1 of 2</span></div><button class="link">Save rule</button></div>
+          <div class="content tight">
+            <div class="field">
+              <span class="field-label">Modality</span>
+              <div class="seg"><span class="on">Flashcard</span><span>Multiple choice</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Prompt fields</span>
+              <div class="input"><span>≡ English</span><span class="row"><span class="chip strong">each ▾</span><button class="x-btn">✕</button></span></div>
+              <span class="muted">each = one question per value (water; liquid)</span>
+            </div>
+            <div class="field">
+              <span class="field-label">Answer fields</span>
+              <div class="input"><span>≡ Thai script</span></div>
+            </div>
+            <div class="preview-box">
+              <div class="row between"><span class="preview-label">Live preview · expands to 2 cards</span><span class="chip">Each has own due date</span></div>
+              <div class="card"><div class="row between"><strong>water</strong><span class="muted">value 1</span></div><div class="small muted">→ Thai script (น้ำ)</div></div>
+              <div class="card"><div class="row between"><strong>liquid</strong><span class="muted">value 2</span></div><div class="small muted">→ Thai script (น้ำ)</div></div>
+            </div>
+            <div class="notice">Progress records are per entry × direction × value index for `each`; other modes keep one shared record per entry × direction.</div>
+            <div class="wire-note">Rule builder shows mode control only where a field has multiple values; `each` expands preview and session item count/caps accordingly. Same sample entry with English water/liquid.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save rule</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-25. Shows per-value expansion semantics; progress identity change noted; session generation may create two cards for one entry when `each`; review/merge safe. `combine`/`first`/`random` remain one progress record.</div>
+    </div>
+
+    <!-- A7.6 -->
+    <div class="frame">
+      <div class="frame-title">A7.6 · S1 Launch — offline with queued captures</div>
+      <div class="frame-sub">Local collection/study still work; queue and sync states visible.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip warn">Offline</span></div>
+          <div class="content tight">
+            <div class="banner"><span>Offline · 2 captures queued · Sync paused</span><button class="btn">Inbox</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-chip">Collections →</div>
+              <div class="tool-chip">New collection</div>
+              <div class="tool-chip">Inbox <span class="badge">2</span></div>
+            </div>
+            <div class="card strong">
+              <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · works offline</span></div><button class="btn primary">Start</button></div>
+            </div>
+            <div class="notice">Text entries save locally; photo/audio captures queue for AI enrichment later. Sync resumes automatically when online.</div>
+            <div class="wire-note">Offline chip + persistent banner; capture and study remain enabled; Inbox queue badge visible; conflict/error banners can stack but remain compact non-blocking.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-03, UX-28, UX-12. Offline launch with queued captures; no dead-ends. AI-dependent drafts wait in Inbox; course sessions local; sync catches up automatically.</div>
+    </div>
+
+    <!-- A7.7 -->
+    <div class="frame">
+      <div class="frame-title">A7.7 · S18 Conflict review — many conflicts stress state</div>
+      <div class="frame-sub">Per-record pace stays clear with 7 conflicts; apply-all remains available.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Resolve conflicts</span></div><span class="chip">1 of 7</span></div>
+          <div class="content tight">
+            <div class="row between"><span class="muted">7 pending conflicts · 2 entries, 5 course/progress records</span><span class="chip">1 resolved</span></div>
+            <div class="card strong">
+              <div class="row between"><div class="col"><span class="section-label">Entry</span><span class="strong-title">ขอบคุณ</span></div><span class="chip">Thai vocabulary</span></div>
+              <div class="divider"></div>
+              <div class="diff-grid">
+                <div class="diff-col"><div class="who"><span>This phone</span><span class="muted">10:02</span></div><div class="val">English: thank you</div></div>
+                <div class="diff-col"><div class="who"><span>Tablet</span><span class="muted">10:05</span></div><div class="val">English: thanks / thank you</div></div>
+              </div>
+              <div class="muted" style="margin-top:5px">Unchanged: Thai script · audio · tags</div>
+            </div>
+            <div class="row wrap">
+              <button class="btn grow">Keep local</button>
+              <button class="btn grow">Keep remote</button>
+              <button class="btn grow">Keep both</button>
+            </div>
+            <button class="btn soft block">Apply to all 7 conflicts…</button>
+            <div class="notice">Records where Keep both isn't available (progress/config) are handled by the bulk sheet with an explanation. Unresolved conflicts stay flagged; other data already synced.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Many-conflicts state: card queue/count clear; resolving advances; completion returns sync chip to Synced. Per-record decisions still available before bulk action. No modal blocking collection/study.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-29. Stress case for conflict review: 7 conflicts with mixed record kinds; apply-to-all sheet explicit; progress count updates; no silent auto-merge.</div>
+    </div>
+
+  </div>
+
+    <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A7T · S1/S6 Tablet — Offline launch + Inbox queue side-by-side</div>
+        <div class="frame-sub">Collection and local study continue; queued/failed captures visible beside capture tools.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Collect</span><div class="row"><span class="chip warn">Offline</span><span class="chip">Inbox <span class="badge">2</span></span></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="banner"><span>Offline · 2 captures queued · Sync paused</span><button class="btn">Sync</button></div>
+                <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+                <div class="tile-row">
+                  <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                  <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                  <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+                </div>
+                <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div></div>
+                <div class="card strong"><div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · works offline</span></div><button class="btn primary">Start</button></div></div>
+                <div class="notice">Text entries save locally; photo/audio captures queue for AI enrichment later. Sync resumes automatically when online.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="section-label">Capture Inbox · 2 queued</span><span class="muted">auto-resume when online</span></div>
+                <div class="card">
+                  <div class="row top">
+                    <div class="thumb">AUDIO</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>Audio recording · 0:18</strong><span class="chip warn">Queued</span></div>
+                      <span class="muted">Offline · will transcribe when online</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card bad">
+                  <div class="row top">
+                    <div class="thumb">PHOTO</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>Photo · street sign</strong><span class="chip">Failed</span></div>
+                      <span class="muted">Network error · photo kept locally</span>
+                      <div class="row"><button class="btn sm primary">Retry</button><button class="btn sm soft">Keep locally</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card soft">
+                  <span class="small muted">Queue survives app restart. Failures explain what is safe and offer Retry / Fallback. Nothing is auto-saved without review.</span>
+                </div>
+                <div class="wire-note">Tablet aligns offline launch with Inbox queue; AI preparing/fallback/time-budget/undo/each stress states follow phone A7.1–A7.7 in centered session/course layouts.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-03, UX-12, UX-28, UX-32. Tablet offline stress state keeps capture, queued Inbox, and local study visible together; no dead-ends; same queue/retry rules as phone.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="import-export.html">← Import / export</a> <a href="accessibility.html">Accessibility & tablet portrait →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

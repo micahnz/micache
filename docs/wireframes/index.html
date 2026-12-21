@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html" class="active" aria-current="page">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<header class="masthead">
+  <h1>micache — v1 Wireframes</h1>
+  <p>Low-fidelity, goal-oriented structural wireframes for <code>docs/ux-plan.md</code>. Split into focused pages for navigation. These are <strong>interaction and information sketches</strong>, not final layouts, visual design, or pixel specifications.</p>
+  <p>Phone portrait is the canonical mobile view. Every wireframe page includes its phone mobile views first, followed by matching tablet landscape adaptive views underneath. Folding phones (Samsung Galaxy Z Fold 6+) are a specific target with cover/unfolded layouts and continuity on the Foldable page. Pages cover Home &amp; first open, the five golden paths, revision/session states, collections &amp; browsing, audio, course management, entry types, onboarding, connections/sync, import/export, stress states, accessibility/tablet portrait, and foldables.</p>
+  <div class="meta">
+    <span>Phone portrait canonical</span>
+    <span>Galaxy Z Fold 6+ target</span>
+    <span>Tablet landscape adaptive</span>
+    <span>Grayscale structural wireframe</span>
+    <span>Thai sample data</span>
+    <span>Static HTML — no app code</span>
+  </div>
+  <div class="links">Review: <a href="./review.md">review.md</a> · UX source: <a href="../ux-plan.md">../ux-plan.md</a> · Product source: <a href="../product-description.md">../product-description.md</a></div>
+</header>
+
+<div class="legend">
+  <span><b>Solid dark border / fill:</b> primary action or selected state</span>
+  <span><b>Dashed box:</b> input, placeholder, or optional requirement</span>
+  <span><b>Pills/chips:</b> tags, filters, mode options</span>
+  <span><b>Note under frame:</b> required states/story refs not all drawn</span>
+</div>
+
+<section class="hub-section">
+  <h2>Golden flows</h2>
+  <p>Core end-to-end paths from first collect to studying and syncing. Each page shows phone mobile views, then its tablet landscape views underneath.</p>
+  <div class="hub-grid">
+    <a class="hub-card" href="home.html"><span class="hub-id">HOME · H0–H10</span><span class="hub-title">Home &amp; first open</span><span class="hub-desc">Welcome first open, empty first landing, populated Home, first-entry hints, no collections/courses, all caught up, multiple due, resume prompt, offline, conflict banner, first-launch routing.</span><span class="hub-meta">S1, S20, S16, S18 · UX-01–03, 31</span></a>
+    <a class="hub-card" href="flow-1-collect.html"><span class="hub-id">FLOW 1 · F1.1–F1.7</span><span class="hub-title">Collect-first launch → filtered capture</span><span class="hub-desc">Home capture/target, target picker empty state, text capture with requirements, duplicate warning, saved-outside notice, collection result.</span><span class="hub-meta">S1, S2, S3, S8 · UX-01–06, 15</span></a>
+    <a class="hub-card" href="flow-2-photo-inbox.html"><span class="hub-id">FLOW 2 · F2.0a–F2.3</span><span class="hub-title">Photo capture → drafts → Inbox</span><span class="hub-desc">Start/permission/processing, linked regions and drafts, refine/loading/retry, ready/queued/failed Capture Inbox.</span><span class="hub-meta">S4, S6 · UX-05, 07–09, 12</span></a>
+    <a class="hub-card" href="flow-3-quick-revision.html"><span class="hub-id">FLOW 3 · F3.1–F3.4</span><span class="hub-title">Quick Revision → MCQ → summary</span><span class="hub-desc">Remembered rule setup sheet, full-screen MCQ question and feedback, summary with early exhaustion.</span><span class="hub-meta">S15, S16, S17 · UX-23, 25–27</span></a>
+    <a class="hub-card" href="flow-4-courses-session.html"><span class="hub-id">FLOW 4 · F4.1–F4.6</span><span class="hub-title">Course builder → flashcard session → resume</span><span class="hub-desc">Content step, rule editor with live preview, study plan, flashcard front/back, resume prompt.</span><span class="hub-meta">S14, S16, S1 · UX-20, 21, 25, 27</span></a>
+    <a class="hub-card" href="flow-5-sync-conflicts.html"><span class="hub-id">FLOW 5 · F5.1–F5.3</span><span class="hub-title">Sync conflict resolution</span><span class="hub-desc">Ambient conflict banner, per-record local/remote diff, apply-to-all sheet, resolved states.</span><span class="hub-meta">S1, S18 · UX-03, 28, 29</span></a>
+  </div>
+</section>
+
+<section class="hub-section">
+  <h2>Collections &amp; browsing</h2>
+  <p>Discovery, browsing, filter creation/editing, search, entry detail, and collection management.</p>
+  <div class="hub-grid">
+    <a class="hub-card" href="collections.html"><span class="hub-id">COLLECTIONS · C1–C13</span><span class="hub-title">Collections hub, detail, filter builder, search, entry edit, media picker</span><span class="hub-desc">Populated/empty/fresh-empty hub; browse and empty collection; filter builder create/edit/zero-match/prefilled-from-search; All entries + no results; entry edit + guard dialogs; collection actions; search/sort proposal; media picker/record/replace.</span><span class="hub-meta">S7, S8, S9, S10 · UX-13–18</span></a>
+  </div>
+</section>
+
+<section class="hub-section">
+  <h2>Pass 2 — capture, management, setup, edge states</h2>
+  <p>Remaining surfaces and stress states from review pass 2.</p>
+  <div class="hub-grid">
+    <a class="hub-card" href="audio-capture.html"><span class="hub-id">AUDIO · A1.1–A1.7</span><span class="hub-title">Audio capture, permissions, import, processing &amp; trim</span><span class="hub-desc">Recording, permission prompt/denied, import file, processing/queued, failure/retry, transcript draft review, focused waveform trim sheet.</span><span class="hub-meta">S5 · UX-10, 11, 12, 30</span></a>
+    <a class="hub-card" href="courses-management.html"><span class="hub-id">COURSES · A2.1–A2.8</span><span class="hub-title">Courses list, detail, boost, edit, confirmations, end pickers, history</span><span class="hub-desc">Course cards, detail, boost, summary variants, edit + dirty cancel, pause/end confirmations, end date/session goal pickers, history/weak items.</span><span class="hub-meta">S12, S13, S14, S15, S17 · UX-21, 22, 24, 27</span></a>
+    <a class="hub-card" href="entry-types.html"><span class="hub-id">ENTRY TYPES · A3.1–A3.4</span><span class="hub-title">Entry type manager, builder, guardrails, field edit sheet</span><span class="hub-desc">Type list, field builder with reorder/kind/required/speakable, guard messages, field edit sheet with kind lock/TTS/delete.</span><span class="hub-meta">S11 · UX-16</span></a>
+    <a class="hub-card" href="onboarding.html"><span class="hub-id">ONBOARDING · A4.1–A4.6</span><span class="hub-title">Starter templates, connections, blank type, reminder prompt</span><span class="hub-desc">Template selection, optional AI/S3 connect/skip, inline connection test, blank type setup, first landing, reminder permission prompt.</span><span class="hub-meta">S20 · UX-30, 31</span></a>
+    <a class="hub-card" href="settings-connections.html"><span class="hub-id">CONNECTIONS · A5.1–A5.9</span><span class="hub-title">Sync screen, Settings, S3/AI forms, TTS, sync states</span><span class="hub-desc">Sync status/test/retry, Settings hub, contextual AI setup, S3/AI config forms with test success/failure, TTS settings, sync unconfigured/offline/error/conflict states.</span><span class="hub-meta">S18, S19 · UX-28, 30</span></a>
+    <a class="hub-card" href="import-export.html"><span class="hub-id">DATA · A6.1–A6.4</span><span class="hub-title">Import &amp; export</span><span class="hub-desc">Export scope/format and share, import file/type/column mapping, preview/skipped/duplicates and result report.</span><span class="hub-meta">S21 · UX-19</span></a>
+    <a class="hub-card" href="stress-states.html"><span class="hub-id">STRESS · A7.1–A7.7</span><span class="hub-title">Preparing, fallback, timers, undo, each, offline, many conflicts</span><span class="hub-desc">AI preparing/fallback, time-budget warning, undo affordance, multi-value each expansion, offline queued launch, many conflicts.</span><span class="hub-meta">Cross-cutting · UX-03, 08, 20, 25–29</span></a>
+  </div>
+</section>
+
+<section class="hub-section">
+  <h2>Pass 3 — revision/session states, accessibility, home depth</h2>
+  <p>Additional setup/validation, session ending/content states, accessibility and tablet portrait. Home &amp; first open live in the golden flows section above; pass-3 additions also extend flow 1, flow 2, collections, audio, courses, entry types, onboarding, and settings pages.</p>
+  <div class="hub-grid">
+    <a class="hub-card" href="revision-setup.html"><span class="hub-id">REVISION SETUP · R1–R5</span><span class="hub-title">Rules step, field picker, validation, quick-revise edge cases</span><span class="hub-desc">Multiple rule cards + add/reorder/duplicate/delete, ordered field picker sheet, validation error callouts, empty quick-revise collection, Save-as-course prefill.</span><span class="hub-meta">S14, S15 · UX-20, 21, 23</span></a>
+    <a class="hub-card" href="session-states.html"><span class="hub-id">SESSION STATES · X1–X5</span><span class="hub-title">Exit, time-budget/early-exit summaries, media/long-content layouts</span><span class="hub-desc">End-session confirmation, time-budget summary, quick-cram early exit resume/discard, media/long-text flashcard, image/audio MCQ layouts.</span><span class="hub-meta">S16, S17 · UX-25–27</span></a>
+    <a class="hub-card" href="accessibility.html"><span class="hub-id">ACCESSIBILITY · XA1–XA2</span><span class="hub-title">Large text, screen-reader/focus, tablet portrait fallback</span><span class="hub-desc">Large-text Home, focus order/labels in session, tablet portrait single-column Home fallback, tablet large-text/focus session.</span><span class="hub-meta">UX-32 · cross-cutting</span></a>
+  </div>
+</section>
+
+<section class="hub-section">
+  <h2>Foldable target — Galaxy Z Fold 6+</h2>
+  <p>Specific foldable target: cover display compact phone hierarchy, unfolded inner display adaptive two-pane/centered, fold/unfold continuity, half-folded posture fallback.</p>
+  <div class="hub-grid">
+    <a class="hub-card" href="foldable.html"><span class="hub-id">FOLDABLE · FD1–FD10</span><span class="hub-title">Galaxy Z Fold 6+ cover &amp; unfolded layouts + continuity</span><span class="hub-desc">Cover Home, text capture continuity, cover session; unfolded Home, photo review, library two-pane, rule editor + preview, centered session, conflict review, continuity/half-folded posture state callout.</span><span class="hub-meta">UX-33, UX-32 · S1, S4, S7/S8, S14, S16, S18</span></a>
+  </div>
+</section>
+
+<section class="hub-section">
+  <h2>How to review</h2>
+  <p>Pick a page from the top navigation (or cards above). Each frame has a story/surface note beneath it listing states that are annotated rather than drawn. Start with Home &amp; first open, then Flow 1 for collection-first capture, Collections for browsing/filtering, and Pass 3 for setup/session/accessibility states. Review findings and coverage live in <a href="./review.md">review.md</a>.</p>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="home.html">Home & first open →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

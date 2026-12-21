@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session states — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html" class="active" aria-current="page">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="session-states">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 3 · SESSION END &amp; CONTENT STATES</div>
+    <h2>Exit confirmation, time-budget/early-exit summaries, media &amp; long-content layouts</h2>
+    <p>Goal: define safe session exit/end states, distinct summaries for time-budget and early exit, and layouts for media-rich or long-text questions on phone and tablet without breaking focused session rules.</p>
+    <div class="stories">Stories: UX-25, UX-26, UX-27, UX-32 · Surfaces: S16, S17</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- X1 -->
+    <div class="frame">
+      <div class="frame-title">X1 · S16 Session exit/end confirmation</div>
+      <div class="frame-sub">Close ✕ mid-session asks; answered progress is kept.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>07:10</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="content dimmed">
+            <div class="prompt-card" style="min-height:200px; justify-content:center;"><span class="thai">น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>End session?</strong></div>
+              <div class="small">2 answers are already saved to this course. You can resume this session later from Home.</div>
+              <button class="btn primary block">Keep studying</button>
+              <button class="btn soft block">End session (keep progress)</button>
+              <span class="muted center">Quick cram: End keeps answers for partial summary and offers Resume/Discard.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-27. Close always confirms; no silent loss of grades; course session resumable; quick cram early exit handled in X3.</div>
+    </div>
+
+    <!-- X2 -->
+    <div class="frame">
+      <div class="frame-title">X2 · S17 Time-budget end summary</div>
+      <div class="frame-sub">Ends cleanly after current question; states why session ended.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Time's up</span><span class="chip">Quick revise · All Thai</span></div>
+          <div class="content">
+            <div class="card soft center"><div class="strong-title">Time budget reached</div><div class="muted">Ended cleanly after the current question · no course progress saved</div></div>
+            <div class="stat-row">
+              <div class="stat"><div class="v">80%</div><div class="k">Accuracy · 4/5</div></div>
+              <div class="stat"><div class="v">5:00</div><div class="k">Time</div></div>
+              <div class="stat"><div class="v">5</div><div class="k">Answered</div></div>
+            </div>
+            <div class="field"><span class="field-label">Missed items (1)</span><div class="list-row"><div class="main"><strong>น้ำ</strong><span class="muted">water / liquid</span></div><span>View →</span></div></div>
+            <div class="notice">Remaining planned questions were not started. Start another quick session anytime; course sessions keep answered progress and resume.</div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar stack"><button class="btn primary block">Done</button><button class="btn soft block">Save as course</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-27. Time-budget end summary explicitly notes time reason; no new question after timer hits 0; remaining items not shown as missed.</div>
+    </div>
+
+    <!-- X3 -->
+    <div class="frame">
+      <div class="frame-title">X3 · S17 Quick cram early-exit summary + resume/discard</div>
+      <div class="frame-sub">Partial summary keeps answered results; resume or discard quick session.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Session ended early</span><span class="chip">Quick cram · All Thai</span></div>
+          <div class="content">
+            <div class="card soft center"><div class="strong-title">Ended after 2 of 3 questions</div><div class="muted">No course progress was saved · quick cram can be resumed</div></div>
+            <div class="stat-row">
+              <div class="stat"><div class="v">50%</div><div class="k">Accuracy · 1/2</div></div>
+              <div class="stat"><div class="v">2:18</div><div class="k">Time</div></div>
+              <div class="stat"><div class="v">2</div><div class="k">Answered</div></div>
+            </div>
+            <div class="field"><span class="field-label">Missed items (1)</span><div class="list-row"><div class="main"><strong>น้ำ</strong><span class="muted">water / liquid</span></div><span>View →</span></div></div>
+            <div class="notice">Resume continues the same quick session with remaining questions. Discard ends it and clears in-progress state.</div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar stack"><button class="btn primary block">Resume session (1 left)</button><div class="row"><button class="btn soft grow">Done</button><button class="btn danger grow">Discard</button></div></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-27, UX-23. Quick cram early exit: partial summary + Resume/Discard; discard confirms; course sessions use resume prompt H7/F4.6 instead.</div>
+    </div>
+
+    <!-- X4 -->
+    <div class="frame">
+      <div class="frame-title">X4 · S16 Media/long-text flashcard layout</div>
+      <div class="frame-sub">Image prompt + audio + long answer wrapping; scroll within card only if needed.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>2 / 5</span><span>08:55</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:40%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Picture → English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="text-align:left; align-items:stretch; gap:8px;">
+              <div class="thumb" style="width:100%; height:120px; border-radius:9px; display:flex; align-items:center; justify-content:center;">IMAGE · photo of menu sign (zoomable)</div>
+              <div class="row between"><span class="speaker-btn">▶ audio clip</span><span class="muted">Picture prompt</span></div>
+              <div class="divider"></div>
+              <span class="section-label">Answer</span>
+              <div class="small">pad thai — stir-fried rice noodles with tamarind, egg, and peanuts (long answer wraps; card scrolls if needed)</div>
+              <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+            </div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar" style="flex-direction:column; align-items:stretch; gap:4px">
+            <div class="grade-bar"><div class="grade">Again</div><div class="grade">Hard</div><div class="grade">Good</div><div class="grade">Easy</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25. Media prompt/answer layouts: image zoomable, audio replay, long text wraps/scrolls; grade bar remains fixed and reachable; tablet centered column XT3.</div>
+    </div>
+
+    <!-- X5 -->
+    <div class="frame">
+      <div class="frame-title">X5 · S16 Multiple-choice media / long-option layout</div>
+      <div class="frame-sub">Image options grid, audio prompt, long options single-column fallback.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>1 / 4</span><span>04:48</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:25%"></i></div>
+            <div class="row between"><span class="muted">Thai listening</span><span class="muted">Multiple choice · Audio → Picture</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="min-height:78px; justify-content:center;"><span class="speaker-btn">▶ audio clip (replay)</span><span class="muted">Choose the matching picture</span></div>
+            <div class="options-grid">
+              <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:56px; flex:none;">IMG A</div><span class="small">water</span></div>
+              <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:56px; flex:none;">IMG B</div><span class="small">rice</span></div>
+              <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:56px; flex:none;">IMG C</div><span class="small">tea</span></div>
+              <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:56px; flex:none;">IMG D</div><span class="small">fire</span></div>
+            </div>
+            <div class="notice">Image options use 2-column grid when thumbnails are readable; long text/media options fall back to single column. Audio options use play buttons; selected state locks and feedback shows above Next.</div>
+            <div class="wire-note">Long-option variant: full-width option cards with wrapped text; avoid truncating critical meaning. Same grading/feedback rules as standard MCQ.</div>
+            <div class="spacer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-26. Media/long MCQ layouts: image grid vs single-column fallback; audio prompt replay; long text wraps; feedback not color-only; Next explicit.</div>
+    </div>
+
+  </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+  <div class="frames">
+
+    <!-- XT1 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">XT1 · S16 Tablet — Session exit confirmation</div>
+      <div class="frame-sub">Centered dialog over dimmed focused session; same keep-progress rule.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>07:10</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="tablet-session-content dimmed" style="opacity:.25">
+            <div class="session-col"><div class="prompt-card" style="min-height:180px; justify-content:center;"><span class="thai">น้ำ</span><span class="speaker-btn">▶ TTS</span></div></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog" style="max-width:420px; margin:0 auto;">
+              <div class="sheet-head"><strong>End session?</strong></div>
+              <div class="small">2 answers are already saved to this course. You can resume this session later from Home.</div>
+              <button class="btn primary block">Keep studying</button>
+              <button class="btn soft block">End session (keep progress)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-27, UX-32. Tablet exit confirmation centered over session; same keep-progress and resume rules as phone X1.</div>
+    </div>
+
+    <!-- XT2 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">XT2 · S17 Tablet — Time-budget &amp; early-exit summary variants</div>
+      <div class="frame-sub">Centered summary column with clear end reason and resume/discard actions.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Session ended early</span><div class="row"><span class="chip">Quick cram · All Thai</span><span class="chip">Time's up variant</span></div></div>
+          <div class="tablet-session-content">
+            <div class="session-col" style="max-width:620px;">
+              <div class="card soft center"><div class="strong-title">Ended after 2 of 3 questions</div><div class="muted">No course progress saved · quick cram can be resumed</div></div>
+              <div class="stat-row">
+                <div class="stat"><div class="v">50%</div><div class="k">Accuracy · 1/2</div></div>
+                <div class="stat"><div class="v">2:18</div><div class="k">Time</div></div>
+                <div class="stat"><div class="v">2</div><div class="k">Answered</div></div>
+              </div>
+              <div class="field"><span class="field-label">Missed items (1)</span><div class="list-row"><div class="main"><strong>น้ำ</strong><span class="muted">water / liquid</span></div><span>View →</span></div></div>
+              <div class="row"><button class="btn primary grow">Resume session (1 left)</button><button class="btn soft grow">Done</button><button class="btn danger grow">Discard</button></div>
+              <div class="notice">Time-budget variant: “Time budget reached · ended cleanly after current question”; remaining planned questions not counted missed. Course session variant resumes from Home H7.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-27, UX-32. Tablet summary variants centered; Resume/Discard for quick cram; time-budget and course variants keep same copy rules as phone X2/X3.</div>
+    </div>
+
+    <!-- XT3 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">XT3 · S16 Tablet — Media/long-content question layout</div>
+      <div class="frame-sub">Centered content max-width; image grid options two columns; long text wraps.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>2 / 5</span><span>08:55</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:40%"></i></div>
+            <div class="row between"><span class="muted">Thai listening</span><span class="muted">Multiple choice · Audio → Picture</span></div>
+          </div>
+          <div class="tablet-session-content">
+            <div class="session-col" style="max-width:560px;">
+              <div class="prompt-card" style="min-height:78px; justify-content:center;"><span class="speaker-btn">▶ audio clip (replay)</span><span class="muted">Choose the matching picture</span></div>
+              <div class="options-grid">
+                <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:70px; flex:none;">IMG A</div><span class="small">water</span></div>
+                <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:70px; flex:none;">IMG B</div><span class="small">rice</span></div>
+                <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:70px; flex:none;">IMG C</div><span class="small">tea</span></div>
+                <div class="option" style="flex-direction:column; align-items:stretch; text-align:center;"><div class="thumb" style="width:100%; height:70px; flex:none;">IMG D</div><span class="small">fire</span></div>
+              </div>
+              <div class="wire-note">Long text/answer variants wrap within the centered column; grade/feedback controls stay below content and reachable. Image options 2-col only when labels short/thumbnails readable.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-26, UX-32. Tablet media/long-content layouts stay centered; image grid 2 columns where readable, fallback single column for long options; same feedback/grading rules.</div>
+    </div>
+
+  </div>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="revision-setup.html">← Revision setup</a> <a href="collections.html">Collections & browsing →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

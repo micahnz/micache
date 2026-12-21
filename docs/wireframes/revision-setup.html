@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision setup states — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html" class="active" aria-current="page">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="revision-setup">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 3 · REVISION SETUP STATES</div>
+    <h2>Rules step, field picker, validation errors, Quick revise edge cases</h2>
+    <p>Goal: make rule configuration robust and understandable across multi-rule courses and quick sessions: rule cards with add/reorder/duplicate/delete, ordered field pickers, clear validation, empty-collection handling, and Save-as-course carry-over.</p>
+    <div class="stories">Stories: UX-20, UX-21, UX-23, UX-24 · Surfaces: S14, S15</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- R1 -->
+    <div class="frame">
+      <div class="frame-title">R1 · S14 Rules step — multiple rule cards + add/reorder/duplicate/delete</div>
+      <div class="frame-sub">Rule summary cards with drag handles, overflow actions, Add rule, validation state.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New course · Rules</span></div><span class="muted">2 of 3</span></div>
+          <div class="content tight">
+            <div class="row wrap" style="gap:5px"><span class="chip">1 Content</span><span class="muted">—</span><span class="chip strong">2 Rules</span><span class="muted">—</span><span class="chip">3 Study plan</span></div>
+            <div class="row between"><span class="section-label">Rules (2)</span><span class="muted">drag ≡ to reorder</span></div>
+            <div class="card strong">
+              <div class="row between"><strong>≡ Flashcard · 6/session</strong><span class="row"><span class="chip">new 3</span><button class="x-btn">⋯</button></span></div>
+              <div class="small muted">Prompt: Thai script → Answer: English · combine</div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>≡ Multiple choice · 4/session</strong><span class="row"><span class="chip">new 2</span><button class="x-btn">⋯</button></span></div>
+              <div class="small muted">Prompt: Audio (random) → Answer: Thai script · library distractors (4)</div>
+            </div>
+            <button class="btn soft block">+ Add rule</button>
+            <div class="card soft">
+              <div class="small"><strong>Rule card ⋯ actions</strong></div>
+              <div class="row wrap" style="margin-top:4px"><span class="chip">Edit</span><span class="chip">Duplicate</span><span class="chip">Move up/down</span><span class="chip">Delete (confirm)</span></div>
+            </div>
+            <div class="notice">Delete last remaining rule blocks Next with explanation; deleting a rule asks confirm if edited. Session quota totals shown on Next/Study plan.</div>
+            <div class="wire-note">Rule cards summarize modality, direction, quota/new cap, distractor mode. Drag handle reorders; overflow actions also accessible via tap. Live preview opens in rule editor (F4.2).</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Back</button><button class="btn primary grow">Next: Study plan →</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-21. Multiple rule cards; Add rule; reorder via drag; duplicate/delete via overflow; delete confirmation; cannot proceed with zero rules. Validation badge on invalid rule card.</div>
+    </div>
+
+    <!-- R2 -->
+    <div class="frame">
+      <div class="frame-title">R2 · S14 Field picker sheet — ordered prompt/answer fields</div>
+      <div class="frame-sub">Choose fields, order them, see multi-value availability; Done returns to rule editor.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit rule</span></div><button class="link">Save rule</button></div>
+          <div class="content dimmed tight">
+            <div class="field"><span class="field-label">Prompt fields</span><div class="input"><span>≡ Audio clip</span></div></div>
+            <div class="field"><span class="field-label">Answer fields</span><div class="input"><span>≡ Thai script</span></div></div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Choose prompt fields</strong><button class="icon-btn">✕</button></div>
+              <span class="muted">Tap to select · selected order shown as 1, 2… · drag selected to reorder</span>
+              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values on some entries</span></div><span class="chip">random ▾</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th</span></div><span>+</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai phonetic</strong><span class="muted">text</span></div><span>+</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Picture</strong><span class="muted">image</span></div><span>+</span></div>
+              <div class="row"><button class="btn soft grow">Clear selection</button><button class="btn primary grow">Done (1 field)</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20. Ordered selection; multi-value mode control appears next to selected field where relevant (Audio random); no fields selected disables Done; searchable when many fields; answer picker mirrors this sheet.</div>
+    </div>
+
+    <!-- R3 -->
+    <div class="frame">
+      <div class="frame-title">R3 · S14 Rule validation error states (callout sheet)</div>
+      <div class="frame-sub">Inline field errors + warnings; Save rule blocked or explained.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Rule validation</span><span class="muted">states</span></div>
+          <div class="content tight">
+            <div class="card bad">
+              <div class="strong-title">Prompt or answer field missing</div>
+              <div class="small">Add at least one prompt field and one answer field to save this rule.</div>
+              <div class="row"><button class="btn sm soft">Add prompt field</button><button class="btn sm soft">Add answer field</button></div>
+            </div>
+            <div class="card warn">
+              <div class="strong-title">Not enough distractors</div>
+              <div class="small">Collection pool has only 2 other entries but this rule needs 4 options. Use library pool or reduce options to 3.</div>
+              <div class="row"><button class="btn sm soft">Use library</button><button class="btn sm soft">Count 3</button></div>
+            </div>
+            <div class="card warn">
+              <div class="strong-title">0 matching entries</div>
+              <div class="small">Collection/filter currently matches no entries; preview unavailable. Save is allowed but sessions will be empty until content matches.</div>
+              <button class="btn sm soft">Edit content filter</button>
+            </div>
+            <div class="card bad">
+              <div class="strong-title">Zero rules</div>
+              <div class="small">A course needs at least one rule. Add a rule to continue to Study plan.</div>
+            </div>
+            <div class="wire-note">Errors appear inline at offending field/card and as disabled Save/Next with helper text; warnings allow save with confirmation where safe. No AI calls during validation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20. Required fields block save; insufficient distractors/zero matches warn with fixes; empty rule list blocks Next; validation errors accessible by screen reader and not color-only.</div>
+    </div>
+
+    <!-- R4 -->
+    <div class="frame">
+      <div class="frame-title">R4 · S15 Quick revise setup — empty collection / disabled Start</div>
+      <div class="frame-sub">Explain why Start is disabled and offer Edit filter / Add entry.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai drinks</span></div><button class="icon-btn">Edit filter</button></div>
+          <div class="content dimmed tight">
+            <div class="card strong"><strong>Thai drinks</strong> · 0 entries</div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Quick revise</strong><button class="icon-btn">✕</button></div>
+              <div class="list-row"><div class="main"><strong>Thai drinks</strong><span class="muted">Thai vocabulary · filter tag drinks · 0 entries</span></div><span>Change</span></div>
+              <div class="card warn"><div class="small"><strong>No entries match this collection yet.</strong><br>Add an entry or loosen the filter to start a quick session.</div></div>
+              <div class="card soft"><div class="row between top"><div class="col"><span class="strong-title">Multiple choice</span><span class="muted">Thai script → English · library distractors (4)</span></div><button class="link">Edit rules</button></div></div>
+              <button class="btn primary block disabled">Start session</button>
+              <div class="row"><button class="btn soft grow">Edit filter</button><button class="btn soft grow">Add entry</button></div>
+              <span class="muted center">Remembered rule still visible; limit selector hidden/disabled until content exists.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-23. Empty collection disables Start with explanation and Edit filter/Add entry actions; target requirements apply on Add entry; no AI preparing state because session cannot start.</div>
+    </div>
+
+    <!-- R5 -->
+    <div class="frame">
+      <div class="frame-title">R5 · S15 Quick revise “Save as course” prefilled plan</div>
+      <div class="frame-sub">Carries collection, rules, and remembered setup into course Study plan step.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Save as course</span></div><span class="muted">3 of 3</span></div>
+          <div class="content tight">
+            <div class="row wrap" style="gap:5px"><span class="chip">1 Content ✓</span><span class="muted">—</span><span class="chip">2 Rules ✓</span><span class="muted">—</span><span class="chip strong">3 Study plan</span></div>
+            <div class="card soft"><span class="small"><strong>Prefilled from quick setup:</strong> All Thai · 1 rule (MC Thai script → English, 4/session) · limit 5 min</span></div>
+            <div class="field"><span class="field-label">Course name <span class="req">*</span></span><div class="input strong"><span>Thai food quick quiz</span></div></div>
+            <div class="field"><span class="field-label">Selection strategy</span>
+              <div class="list-row selected"><div class="main"><strong>Spaced repetition (FSRS)</strong><span class="muted">Default for saved course</span></div><span>●</span></div>
+              <div class="list-row"><div class="main"><strong>Cycle / random</strong><span class="muted">No due dates</span></div><span>○</span></div>
+            </div>
+            <div class="field"><span class="field-label">Cadence</span><div class="choice-chips"><span class="choice-chip on">Daily</span><span class="choice-chip">Weekdays</span><span class="choice-chip">Every N days</span></div></div>
+            <div class="field"><span class="field-label">Time budget</span><div class="choice-chips"><span class="choice-chip">None</span><span class="choice-chip on">5 min</span><span class="choice-chip">10 min</span></div></div>
+            <div class="notice">Saving creates a course with its own independent progress; quick cram session results are not copied into the new course.</div>
+            <div class="wire-note">Save as course opens guided builder prefilled; Back returns to quick summary/setup with edits preserved; create action requires name. No carry-over progress per UX-06 decision.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Back</button><button class="btn primary grow">Save course</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-23, UX-21. Prefilled Study plan from quick setup; independent course progress starts empty; Save creates course; cancel/back preserves quick setup.</div>
+    </div>
+
+  </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+  <div class="frames">
+
+    <!-- RT1 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">RT1 · S14 Tablet — Rules list + rule editor/field picker/validation</div>
+      <div class="frame-sub">Rules list on left; selected rule editor with field picker/validation right.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New course · Rules</span></div><span class="muted">2 Rules · 3 Study plan</span></div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="row between"><span class="section-label">Rules (2)</span><button class="btn sm soft">+ Add rule</button></div>
+              <div class="card"><div class="row between"><strong>≡ Flashcard · 6/session</strong><span class="row"><span class="chip">new 3</span><button class="x-btn">⋯</button></span></div><div class="small muted">Thai script → English · combine</div></div>
+              <div class="card strong"><div class="row between"><strong>≡ Multiple choice · 4/session</strong><span class="row"><span class="chip warn">fix</span><button class="x-btn">⋯</button></span></div><div class="small muted">Audio (random) → Thai script</div><div class="card warn" style="margin-top:6px"><span class="small"><strong>Not enough distractors</strong> — collection pool has 2, need 4. Use library pool or reduce options.</span></div></div>
+              <div class="notice">Rule card ⋯: Edit / Duplicate / Move up-down / Delete. Drag reorder; delete last rule blocked with explanation.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="strong-title" style="font-size:13px">Field picker · Prompt fields</span><button class="link">Done</button></div>
+              <span class="muted">Tap to select · order shown 1,2… · drag to reorder</span>
+              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values</span></div><span class="chip">random ▾</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th</span></div><span>+</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai phonetic</strong><span class="muted">text</span></div><span>+</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Picture</strong><span class="muted">image</span></div><span>+</span></div>
+              <div class="wire-note">Editor preview stays in right pane; validation inline with fixes. Same states as R1–R3; portrait tablet stacks like phone.</div>
+            </div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Back</button><button class="btn primary grow">Next: Study plan →</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-32. Tablet combines rule list with editor/field picker/validation; add/reorder/duplicate/delete, ordered selection, warnings identical to phone R1–R3.</div>
+    </div>
+
+    <!-- RT2 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">RT2 · S15 Tablet — Quick revise empty state + Save-as-course prefill</div>
+      <div class="frame-sub">Left quick setup empty state; right prefilled course plan after Save as course.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai drinks</span></div><span class="muted">Quick revise</span></div>
+          <div class="two-pane equal">
+            <div class="pane">
+              <div class="row between"><span class="section-label">Quick revise · empty collection</span><span class="chip">0 entries</span></div>
+              <div class="card strong"><div class="row between"><strong>Thai drinks</strong><span class="muted">Thai vocabulary · tag drinks</span></div></div>
+              <div class="card warn"><div class="small"><strong>No entries match this collection yet.</strong><br>Add an entry or loosen filter to start.</div></div>
+              <div class="card soft"><div class="row between top"><div class="col"><strong>Multiple choice</strong><span class="muted">Thai script → English · library distractors (4)</span></div><button class="link">Edit rules</button></div></div>
+              <button class="btn primary block disabled">Start session</button>
+              <div class="row"><button class="btn soft grow">Edit filter</button><button class="btn soft grow">Add entry</button></div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="section-label">Save as course · prefilled</span><span class="chip">Study plan 3 of 3</span></div>
+              <div class="field"><span class="field-label">Course name</span><div class="input strong"><span>Thai food quick quiz</span></div></div>
+              <div class="field"><span class="field-label">Selection strategy</span><div class="list-row selected"><div class="main"><strong>Spaced repetition (FSRS)</strong><span class="muted">Default</span></div><span>●</span></div><div class="list-row"><div class="main"><strong>Cycle / random</strong><span class="muted">No due dates</span></div><span>○</span></div></div>
+              <div class="field"><span class="field-label">Cadence</span><div class="choice-chips"><span class="choice-chip on">Daily</span><span class="choice-chip">Weekdays</span><span class="choice-chip">Every N days</span></div></div>
+              <div class="field"><span class="field-label">Time budget</span><div class="choice-chips"><span class="choice-chip">None</span><span class="choice-chip on">5 min</span><span class="choice-chip">10 min</span></div></div>
+              <div class="notice">New course starts with independent progress; quick cram results not copied.</div>
+              <div class="row"><button class="btn soft grow">Back</button><button class="btn primary grow">Save course</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-23, UX-21, UX-32. Tablet quick revise edge cases: empty collection disables Start with actions; Save as course opens prefilled Study plan; no carry-over progress.</div>
+    </div>
+
+  </div>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="flow-5-sync-conflicts.html">← 5 · Sync conflicts</a> <a href="session-states.html">Session states →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

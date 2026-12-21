@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow 4 — Course builder & SRS session — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html" class="active" aria-current="page">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="flow-4">
+    <div class="flow-head">
+      <div class="eyebrow">GOLDEN PATH 4</div>
+      <h2>Course builder with live preview → flashcard SRS session → resume</h2>
+      <p>Goal: configure a mixed-modality course in guided steps with a real preview; study in a focused flashcard flow with 4-button FSRS grading; survive interruptions with an explicit resume state.</p>
+      <div class="stories">Stories: UX-20, UX-21, UX-22, UX-25, UX-27 · Surfaces: S14, S16, S1</div>
+    </div>
+    <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+    <div class="frames">
+
+      <!-- F4.1 -->
+      <div class="frame">
+        <div class="frame-title">F4.1 · S14 Course builder — Content step</div>
+        <div class="frame-sub">Live matching count and sample entries; validation hints.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">✕</button><span>New course</span></div>
+              <span class="muted">1 of 3</span>
+            </div>
+            <div class="content tight">
+              <div class="row wrap" style="gap:5px">
+                <span class="chip strong">1 Content</span>
+                <span class="muted">—</span>
+                <span class="chip">2 Rules</span>
+                <span class="muted">—</span>
+                <span class="chip">3 Study plan</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Collection</span>
+                <div class="input strong"><span><strong>All Thai</strong> · Thai vocabulary</span><span class="link quiet">Change</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Optional extra filter</span>
+                <div class="row wrap"><span class="tag on">basic</span><span class="tag add">+ Add filter</span></div>
+              </div>
+              <div class="card">
+                <div class="row between">
+                  <span class="strong-title">3 matching entries</span>
+                  <span class="chip good">Live</span>
+                </div>
+                <div class="row wrap" style="margin-top:5px">
+                  <span class="chip">น้ำ</span>
+                  <span class="chip">ขอบคุณ</span>
+                  <span class="chip">ผัดไทย</span>
+                </div>
+                <div class="row between" style="margin-top:6px">
+                  <span class="muted">Sample entries update when filter changes</span>
+                  <button class="link quiet">Preview all</button>
+                </div>
+              </div>
+              <div class="notice">Multiple-choice rules can draw distractors from the whole library even if this collection is small. AI distractor batches are prepared only at session start.</div>
+              <div class="spacer"></div>
+              <div class="wire-note">Other states: zero matching entries (warning + edit filter), insufficient distractors warning if pool = collection, dirty cancel confirm.</div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn soft">Cancel</button>
+              <button class="btn primary grow">Next: Rules →</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-20. Guided builder step 1 of 3; quick revision uses same Content step then Rules + Limit instead of Study plan.</div>
+      </div>
+
+      <!-- F4.2 -->
+      <div class="frame">
+        <div class="frame-title">F4.2 · S14 Rule editor + live example preview</div>
+        <div class="frame-sub">Modality, ordered fields, multi modes where relevant, distractor settings.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Edit rule · 2 of 2</span></div>
+              <button class="link">Save rule</button>
+            </div>
+            <div class="content tight">
+              <div class="field">
+                <span class="field-label">Modality</span>
+                <div class="seg"><span>Flashcard</span><span class="on">Multiple choice</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Prompt fields <span class="muted">· in order</span></span>
+                <div class="input"><span>≡ Audio clip</span><span class="row"><span class="chip strong">random ▾</span><button class="x-btn">✕</button></span></div>
+                <span class="muted">Multi-value mode shown where a field holds multiple values</span>
+                <button class="link quiet">+ Add prompt field</button>
+              </div>
+              <div class="field">
+                <span class="field-label">Answer fields <span class="muted">· in order</span></span>
+                <div class="input"><span>≡ Thai script</span><button class="x-btn">✕</button></div>
+                <button class="link quiet">+ Add answer field</button>
+              </div>
+              <div class="row" style="gap:8px">
+                <div class="field grow">
+                  <span class="field-label">Quota / session</span>
+                  <div class="stepper"><span>−</span><span>4</span><span>+</span></div>
+                </div>
+                <div class="field grow">
+                  <span class="field-label">New-item cap</span>
+                  <div class="stepper"><span>−</span><span>2</span><span>+</span></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Distractors</span>
+                <div class="choice-chips">
+                  <span class="choice-chip">Library</span>
+                  <span class="choice-chip">Collection</span>
+                  <span class="choice-chip on">AI batch</span>
+                  <span class="choice-chip">Count 4</span>
+                </div>
+                <span class="muted">AI distractors are prepared once at session start · fallback: library random</span>
+              </div>
+              <div class="preview-box">
+                <div class="row between"><span class="preview-label">Live preview · real matching entry</span><span class="muted">น้ำ</span></div>
+                <div class="row" style="gap:7px">
+                  <span class="waveform"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:5px"></i><i style="height:12px"></i></span>
+                  <span class="speaker-btn">▶ audio clip</span>
+                </div>
+                <div class="small"><strong>What does this mean?</strong></div>
+                <div class="row wrap">
+                  <span class="chip">water / liquid</span>
+                  <span class="chip">thank you</span>
+                  <span class="chip">fire</span>
+                  <span class="chip">pad thai</span>
+                </div>
+              </div>
+              <div class="wire-note">Validation: prompt/answer required; insufficient distractors warning; empty field values; preview placeholder when no entry matches.</div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn soft">Cancel</button>
+              <button class="btn primary grow">Save rule</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-20. No AI calls during setup; preview renders actual flashcard/quiz question; AI batch note sets expectation for session-start preparation.</div>
+      </div>
+
+      <!-- F4.3 -->
+      <div class="frame">
+        <div class="frame-title">F4.3 · S14 Course builder — Study plan step</div>
+        <div class="frame-sub">Defaults prefilled; summary estimates session length.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>New course</span></div>
+              <span class="muted">3 of 3</span>
+            </div>
+            <div class="content tight">
+              <div class="row wrap" style="gap:5px">
+                <span class="chip">1 Content</span><span class="muted">—</span>
+                <span class="chip">2 Rules</span><span class="muted">—</span>
+                <span class="chip strong">3 Study plan</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Course name <span class="req">*</span></span>
+                <div class="input strong"><span>Thai daily 10</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Selection strategy</span>
+                <div class="list-row selected">
+                  <div class="main"><strong>Spaced repetition (FSRS)</strong><span class="muted">Due reviews first, then new up to caps</span></div>
+                  <span>●</span>
+                </div>
+                <div class="list-row"><div class="main"><strong>Cycle / random</strong><span class="muted">Even rotation, no due dates</span></div><span>○</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Time budget <span class="muted">optional</span></span>
+                <div class="choice-chips">
+                  <span class="choice-chip">None</span>
+                  <span class="choice-chip">5 min</span>
+                  <span class="choice-chip on">10 min</span>
+                  <span class="choice-chip">15 min</span>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Cadence</span>
+                <div class="choice-chips"><span class="choice-chip on">Daily</span><span class="choice-chip">Weekdays</span><span class="choice-chip">Every N days</span></div>
+                <div class="row between" style="margin-top:2px"><span class="small">Reminder</span><span class="chip strong">09:00</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">End</span>
+                <div class="choice-chips"><span class="choice-chip on">Ongoing</span><span class="choice-chip">End date</span><span class="choice-chip">Session goal</span></div>
+              </div>
+              <div class="card soft">
+                <div class="strong-title">Summary</div>
+                <div class="small">2 rules · 6 flashcards + 4 multiple choice</div>
+                <div class="muted">~8 min/session · appears on Today when due</div>
+              </div>
+              <div class="wire-note">Schedule edits apply from next slot; paused state available in detail; validation prevents untitled course/empty rules.</div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn soft">Back</button>
+              <button class="btn primary grow">Save course</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-21, UX-20. SRS is default; cycle/random option available; cadence options; optional reminder/end; summary estimates.</div>
+      </div>
+
+      <!-- F4.4 -->
+      <div class="frame">
+        <div class="frame-title">F4.4 · S16 Flashcard session — front</div>
+        <div class="frame-sub">Full-screen; audio/TTS auto-play once; tap/Show answer reveals.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="session-top">
+              <div class="bar">
+                <button class="icon-btn">✕</button>
+                <span>3 / 5</span>
+                <span>09:05</span>
+                <button class="icon-btn">⋯</button>
+              </div>
+              <div class="progress-track"><i style="width:60%"></i></div>
+              <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+            </div>
+            <div class="content">
+              <div class="prompt-card" style="min-height:220px; justify-content:center;">
+                <span class="thai">น้ำ</span>
+                <span class="speaker-btn">▶ TTS · replay</span>
+                <span class="muted">Tap card or Show answer to reveal</span>
+              </div>
+              <div class="spacer"></div>
+              <div class="wire-note">Front has no grading controls yet. Audio prompt auto-plays once when card appears (replay always visible). Close ✕ confirms keeping answered progress. ⋯ holds Undo last answer.</div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn primary block">Show answer</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-25, UX-27. States: audio playing; reveal; time budget warning; undo available/used; close confirmation; resume prompt (F4.6).</div>
+      </div>
+
+      <!-- F4.5 -->
+      <div class="frame">
+        <div class="frame-title">F4.5 · S16 Flashcard session — revealed / grade</div>
+        <div class="frame-sub">Explicit four-button FSRS self-grade advances immediately.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="session-top">
+              <div class="bar">
+                <button class="icon-btn">✕</button>
+                <span>3 / 5</span>
+                <span>08:57</span>
+                <button class="icon-btn">⋯</button>
+              </div>
+              <div class="progress-track"><i style="width:60%"></i></div>
+              <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+            </div>
+            <div class="content">
+              <div class="prompt-card" style="min-height:190px; justify-content:flex-start; text-align:left; align-items:stretch;">
+                <div class="row between">
+                  <span class="thai sm">น้ำ</span>
+                  <span class="speaker-btn">▶ TTS</span>
+                </div>
+                <div class="divider"></div>
+                <span class="section-label">Answer</span>
+                <div class="strong-title" style="font-size:16px">water / liquid</div>
+                <span class="muted">Combined values · 2 English values</span>
+                <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+              </div>
+              <div class="spacer"></div>
+              <div class="muted center">Grade updates FSRS for this course · undo in ⋯</div>
+            </div>
+            <div class="bottom-bar" style="flex-direction:column; align-items:stretch; gap:5px">
+              <div class="grade-bar">
+                <div class="grade">Again<small>1</small></div>
+                <div class="grade">Hard<small>2</small></div>
+                <div class="grade">Good<small>3</small></div>
+                <div class="grade">Easy<small>4</small></div>
+              </div>
+              <span class="muted center">Tap advances immediately · Again/Easy used sparingly</span>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-25. Four explicit grade buttons; no accidental one-tap grading before reveal; labels + rating numbers are illustrative only, not final UI.</div>
+      </div>
+
+      <!-- F4.6 -->
+      <div class="frame">
+        <div class="frame-title">F4.6 · S1/S16 Resume interrupted session prompt</div>
+        <div class="frame-sub">App reopened with an unfinished course session.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+            <div class="content dimmed">
+              <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><span class="chip">tag: food</span></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+            </div>
+            <div class="sheet-wrap center">
+              <div class="sheet dialog">
+                <div class="sheet-head"><strong>Continue study session?</strong></div>
+                <div class="card soft">
+                  <div class="strong-title">Thai daily 10</div>
+                  <div class="small">3 questions left · 2 answered</div>
+                  <div class="muted">Answered progress is already saved to this course.</div>
+                </div>
+                <button class="btn primary block">Resume session</button>
+                <button class="btn soft block">End session (keep progress)</button>
+                <span class="muted center">Quick cram sessions can also be resumed or discarded until finished.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-25, UX-27, UX-23. Resume prompt appears on reopen after interruption; ending keeps answered progress; quick sessions offer resume/discard. No lost grades.</div>
+      </div>
+
+    </div>
+    <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+        <div class="frame tablet-frame">
+          <div class="frame-title">T4 · S14 Tablet — Rule editor beside live preview</div>
+          <div class="frame-sub">Preview stays visible while editing key rule fields on the left.</div>
+          <div class="tablet-device">
+            <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+            <div class="tablet-screen">
+              <div class="appbar">
+                <div class="left"><button class="icon-btn">←</button><span>New course · Edit rule 2 of 2</span></div>
+                <span class="muted">Step 2 Rules</span>
+              </div>
+              <div class="content tight" style="padding-bottom:0">
+                <div class="row wrap" style="gap:5px">
+                  <span class="chip">1 Content</span><span class="muted">—</span>
+                  <span class="chip strong">2 Rules</span><span class="muted">—</span>
+                  <span class="chip">3 Study plan</span>
+                </div>
+              </div>
+              <div class="two-pane equal" style="padding-top:8px">
+                <div class="pane">
+                  <div class="field">
+                    <span class="field-label">Modality</span>
+                    <div class="seg"><span>Flashcard</span><span class="on">Multiple choice</span></div>
+                  </div>
+                  <div class="field">
+                    <span class="field-label">Prompt fields</span>
+                    <div class="input"><span>≡ Audio clip</span><span class="row"><span class="chip strong">random ▾</span><button class="x-btn">✕</button></span></div>
+                  </div>
+                  <div class="field">
+                    <span class="field-label">Answer fields</span>
+                    <div class="input"><span>≡ Thai script</span><button class="x-btn">✕</button></div>
+                  </div>
+                  <div class="row" style="gap:8px">
+                    <div class="field grow"><span class="field-label">Quota / session</span><div class="stepper"><span>−</span><span>4</span><span>+</span></div></div>
+                    <div class="field grow"><span class="field-label">New-item cap</span><div class="stepper"><span>−</span><span>2</span><span>+</span></div></div>
+                  </div>
+                  <div class="field">
+                    <span class="field-label">Distractors</span>
+                    <div class="choice-chips">
+                      <span class="choice-chip">Library</span><span class="choice-chip">Collection</span><span class="choice-chip on">AI batch</span><span class="choice-chip">Count 4</span>
+                    </div>
+                    <span class="muted">Prepared at session start · fallback library</span>
+                  </div>
+                </div>
+                <div class="pane divider-left">
+                  <div class="preview-box">
+                    <div class="row between"><span class="preview-label">Live preview · real matching entry</span><span class="muted">น้ำ</span></div>
+                    <div class="row" style="gap:7px">
+                      <span class="waveform"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:5px"></i><i style="height:12px"></i></span>
+                      <span class="speaker-btn">▶ audio clip</span>
+                    </div>
+                    <div class="small"><strong>What does this mean?</strong></div>
+                    <div class="row wrap"><span class="chip">water / liquid</span><span class="chip">thank you</span><span class="chip">fire</span><span class="chip">pad thai</span></div>
+                  </div>
+                  <div class="notice">Preview stays pinned/visible in the right pane while fields change on the left; empty collection shows placeholder + edit content prompt.</div>
+                  <div class="wire-note">Validation appears against the offending field; no AI calls during setup.</div>
+                </div>
+              </div>
+              <div class="bottom-bar">
+                <button class="btn soft">Cancel</button>
+                <button class="btn primary grow">Save rule</button>
+              </div>
+            </div>
+          </div>
+          <div class="note"><b>Stories:</b> UX-20, UX-21, UX-32. Same rule editor content and validation as phone; tablet uses side-by-side preview to reduce scroll and keep cause/effect visible. Study plan step and validation states unchanged.</div>
+        </div>
+
+        <div class="frame tablet-frame">
+          <div class="frame-title">T5 · S16 Tablet — Focused flashcard session (centered content)</div>
+          <div class="frame-sub">Session gets generous space but content keeps a comfortable reading column.</div>
+          <div class="tablet-device">
+            <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+            <div class="tablet-screen">
+              <div class="session-top">
+                <div class="bar">
+                  <button class="icon-btn">✕</button>
+                  <span>3 / 5</span>
+                  <span>08:57</span>
+                  <button class="icon-btn">⋯</button>
+                </div>
+                <div class="progress-track"><i style="width:60%"></i></div>
+                <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+              </div>
+              <div class="tablet-session-content">
+                <div class="session-col">
+                  <div class="prompt-card" style="min-height:210px; text-align:left; align-items:stretch;">
+                    <div class="row between"><span class="thai sm">น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+                    <div class="divider"></div>
+                    <span class="section-label">Answer</span>
+                    <div class="strong-title" style="font-size:18px">water / liquid</div>
+                    <span class="muted">Combined values · 2 English values</span>
+                    <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                  </div>
+                  <div class="grade-bar">
+                    <div class="grade">Again<small>1</small></div>
+                    <div class="grade">Hard<small>2</small></div>
+                    <div class="grade">Good<small>3</small></div>
+                    <div class="grade">Easy<small>4</small></div>
+                  </div>
+                  <span class="muted center">Focused centered column (max-width) · same session chrome and states as phone</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="note"><b>Stories:</b> UX-25, UX-27, UX-32. No split pane: study content uses comfortable max-width centered column, large touch targets, same progress/time/close/undo/resume rules. Front state shows Show answer; slide/tap reveal remains.</div>
+        </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="flow-3-quick-revision.html">← 3 · Quick revision</a> <a href="flow-5-sync-conflicts.html">5 · Sync conflicts →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

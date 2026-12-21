@@ -8,8 +8,9 @@
 
 - **Audience:** whoever produces UI wireframes, interaction designs, or implementation tickets.
 - **Use:** for each surface, wireframes should demonstrate the stated goal, required information, primary actions, and key states. User stories define what users must be able to accomplish; acceptance criteria define minimum behavior.
-- **Design target:** phone portrait is canonical; tablet reuses the same screens with simple adaptive choices (wider max-width, two-pane library list/detail where useful, larger study content). Web remains functional only and is not a wireframe target in v1.
+- **Design target:** three explicit device classes. **Phone portrait** is canonical. **Folding phones (Samsung Galaxy Z Fold 6 and later)** use the compact phone hierarchy on the cover display and, when unfolded, the adaptive inner-display layout: two-pane layouts where they reduce navigation or scrolling (Home Collect + Today, photo canvas beside drafts, collections hub + selected collection, rule editor beside live preview, conflict list beside diff) with focused study content centered at a comfortable max-width; fold/unfold is a window-size change that preserves state. **Tablet landscape** uses the same adaptive two-pane/centered rules; portrait tablets fall back to the single-column phone hierarchy with wider max-width. Foldable cover display is treated as the narrowest compact target. Web remains functional only and is not a wireframe target in v1.
 - **Out of scope here:** brand/visual design, exact iconography, animation details, and final responsive measurements.
+- **Companion artifact:** split wireframe pages start at `docs/wireframes/index.html`, including `foldable.html` for Galaxy Z Fold 6+ cover/unfolded states, with coverage/review notes in `docs/wireframes/review.md`.
 
 ### 1.1 Experience goals (priority order)
 
@@ -31,6 +32,7 @@
 - **Deliberate study.** Explicit reveal/feedback, progress and time orientation, undo, exit confirmation, and resumable sessions.
 - **Trust and clarity.** Field schema guardrail messages, duplicate warnings, unsaved-change guards, sync conflict review, and secure-secret handling must be visible and understandable.
 - **Accessible by default.** Sufficient touch targets, contrast in light/dark themes, screen-reader labels, large text handling, and not relying on color alone for feedback (correct/incorrect, selection, status).
+- **Fold/unfold is a resize, not navigation.** Cover/unfolded foldable transitions, rotation, and multi-window resizing preserve the current screen, scroll, edits, open sheets/dialogs, capture selections, and session state without reload or lost work.
 
 ---
 
@@ -40,7 +42,7 @@ The exact navigation chrome (tabs, FAB, header actions) is a wireframe/design ch
 
 ### 2.1 Must be reachable
 
-- **Launch / Collect (home):** primary destination on open. Must expose capture actions (Text, Photo, Audio), a visible target collection/entry-type selector, collection tools (open collections, new/edit collection), and a secondary Today/due study section.
+- **Home / Collect (launch):** primary destination on open. Must expose capture actions (Text, Photo, Audio), a visible target collection/entry-type selector, collection tools (open collections, new/edit collection), and a secondary Today/due study section. First launch routing: onboarding incomplete → onboarding; complete with 0 entries → empty Home; complete with entries → populated Home; onboarding is not repeated on later opens.
 - **Collections/Library hub:** browse collections, all entries, search; create/edit/add entries; entry type management; start Quick Revision or New course from a collection.
 - **Entry detail/edit:** accessible from collections, search, All entries, capture review.
 - **Courses:** list, course detail, course creation/edit builder.
@@ -111,6 +113,16 @@ Every list/surface must define:
 - Failed AI jobs show per-job error with Retry; where applicable fallback is explicit (e.g. library distractors instead of AI batch; manual fields instead of OCR).
 - API keys are entered via masked secure fields and never displayed after save; sync status/setup never shows keys.
 
+### 3.7 Foldable phones & window-size continuity (Galaxy Z Fold 6+)
+
+- **Target device class:** Samsung Galaxy Z Fold 6 and later book-style foldables (cover display + unfolded inner display), plus similar foldables where feasible. Layout responds to available window width, not device model.
+- **Cover display:** compact phone-class width (~360dp-class); single-column phone hierarchy and capture-first order; test narrowest width and large text for no horizontal overflow, clipped controls, or truncated critical labels.
+- **Unfolded inner display:** adaptive layout; use two-pane where both panes remain usable (Home Collect + Today, photo canvas + drafts, collections hub + detail, rule editor + preview, conflict list + diff) and centered max-width for study sessions; fall back to single-column phone hierarchy when constrained.
+- **Continuity:** folding/unfolding, rotation, or multi-window resizing is a window-size change, not navigation. Preserve screen/back stack, scroll position, form/draft values, open sheet/dialog (repositioned/expanded), capture selections/processing state, and session state (current question, reveal/answer, timer, undo, answered progress). No reload or lost edits.
+- **Keyboard/IME:** resizing keeps the focused field visible; forms scroll; sheets adapt or become centered dialogs when height/width changes.
+- **Capture interruption:** if camera/audio recording is interrupted by fold/lifecycle, keep captured media/draft or show clear recovery; never silently lose recording or draft.
+- **Postures:** half-folded/Flex Mode uses the same responsive fallback in v1 (constrained window, controls reachable); dedicated dual-half Flex Mode layouts are deferred.
+
 ---
 
 ## 4. User stories
@@ -128,9 +140,9 @@ As a user, I want to see and start Text, Photo, and Audio capture and open/manag
 
 **UX-02 — See due study without competing with collection**
 As a user, I want a compact Today/due section on launch, so I can start studying in one tap after I finish collecting.
-- Launch shows due course(s) with time estimate and a one-tap Start, plus Quick boost access; if no courses exist, a light prompt to create a quick session/course.
-- The Today section is secondary to capture/collection and does not push capture below the fold.
-- Tapping a due course starts its scheduled session; tapping a card body opens course detail.
+- Launch shows a compact Today/due section: one primary due-course card with name, time estimate, one-tap Start, and Quick boost; additional due courses are summarized with a count/link (e.g. "+N more due") rather than stacked full cards. If no courses exist, a light prompt offers Quick revise / New course; when nothing is due, show a compact next-due/empty message.
+- The Today section is secondary to capture/collection and does not push capture below the fold; capture actions, target selector, and collection tools remain above it.
+- Tapping Start begins the scheduled session directly; tapping a card body opens course detail. At most one due course card is expanded to protect launch density.
 
 **UX-03 — Glanceable sync and inbox health**
 As a user, I want to see pending capture drafts and sync status at a glance from the collect area, so I know whether work is waiting or stored safely.
@@ -148,7 +160,7 @@ As a user, I want the capture form to remember/show my target collection or entr
 
 **UX-05 — Understand collection filter requirements while capturing**
 As a user, I want to see what is needed for my entry to appear in the targeted filtered collection, so I am not surprised when it doesn't show up there.
-- If target collection has tag/field-presence/value rules, the capture form shows lightweight requirements (e.g. "Add tag: food", "Needs a picture") with one-tap apply where possible.
+- If target collection has tag/field-presence/value rules, capture shows lightweight requirements (e.g. "Add tag: food", "Needs a picture") with one-tap apply where possible. In photo/audio draft review, requirements apply to each draft or selected batch (e.g. "Apply tag food to 3 drafts") with the same non-blocking behavior.
 - Saving without satisfying them is allowed; a non-blocking notice says "Saved to library; not in Thai food yet" with a way to view why/matching requirements.
 - Requirements never auto-apply without the user's action; they are dismissible and clearly worded.
 
@@ -171,6 +183,7 @@ As a user, I want to tap or draw regions on the photo and re-run extraction for 
 - Photo and draft list are linked: selecting/toggling a region updates draft selection and vice versa; auto-detected regions are tappable; dragging defines a new region.
 - `Select all` / `Clear` and per-draft selection controls exist; manual region extraction shows per-region loading/retry without blocking other drafts.
 - Cropped region attaches to an image field by default with an option to use the full photo; user can edit crop/fields.
+- On a phone, the photo canvas can collapse/pin to a compact strip while editing draft cards, keeping selected count and region status visible; expanding restores region targeting.
 
 **UX-09 — Finish photo review in place**
 As a user, I want to review and save photo drafts immediately, so I can keep the capture context and avoid accumulating unreviewed drafts.
@@ -283,18 +296,18 @@ As a user, I want Quick boost on a course to review only due items with a quick 
 As a user, I want a distraction-free flashcard flow with explicit reveal and FSRS grading, so studying feels deliberate and controllable.
 - Full-screen session shows minimal chrome: progress (`n/N`), optional time budget, modality/rule label, close; navigation/capture hidden.
 - Audio/TTS prompts auto-play once when shown with visible replay; flashcard tap or Show answer reveals back; `Again / Hard / Good / Easy` buttons grade and advance immediately.
-- Undo last answer available in overflow; close confirmation explains answered progress is kept; interrupted sessions can resume.
+- Undo last answer available via overflow and as a brief post-grade Undo affordance when safe; close confirmation explains answered progress is kept; interrupted sessions show a resume prompt with course/collection, answered/remaining counts, and Resume / End session (keep progress).
 
 **UX-26 — Multiple-choice interaction with feedback**
 As a user, I want to choose an answer, see clear feedback, and move on when ready, so I actually learn from mistakes.
 - MCQ displays shuffled options as large tap targets; tapping selects/locks; correct/incorrect feedback shows icon+text plus correct answer/entry context; explicit Next button advances.
-- Multiple-choice auto-grades Good/Again via FSRS; no network wait; audio/TTS controls work.
+- Feedback uses plain language (e.g. "Marked missed for this session", "Will come back sooner") rather than exposing internal FSRS rating names; in SRS courses, correct auto-grades Good and wrong Again; quick cram records session correctness only and writes no SRS state.
 - If AI batch preparation is still running, show preparing state before session; failure shows fallback notice and library distractors.
 
 **UX-27 — End session and review summary**
 As a user, I want a clear summary after finishing, so I know how I did and what's next.
 - Summary shows accuracy, time, items answered, missed entries list (tappable), and course/quick-session status; actions Done/Back to Today, Review missed (where applicable), Retry or Save as course for quick cram.
-- Time-budget sessions end cleanly after current question; early close keeps answered progress; interrupted session resumable prompt appears next time.
+- Time-budget sessions end cleanly after current question; collection runs ending early due to exhausted entries are stated in the summary; early close keeps answered progress; interrupted session resumable prompt appears next time.
 - Course summary notes progress updated; boost summary notes scheduled session unaffected.
 
 ### Epic J — Sync, conflicts, settings, connections
@@ -307,8 +320,8 @@ As a user, I want visible, low-noise sync status and a place to manage sync, so 
 
 **UX-29 — Resolve sync conflicts per record**
 As a user, I want to review conflicting edits per record and choose local/remote/both, with an apply-to-all option, so I stay in control of merged data.
-- Persistent conflict banner shows count and opens conflict review; each conflicted record card displays local vs remote summary/field diff and actions Keep local / Keep remote / Keep both (when meaningful).
-- Apply to all conflicts in this sync control lets me choose one policy across all pending conflicts.
+- Persistent conflict banner shows count and opens conflict review; each conflicted record card displays device + timestamp labels, local vs remote summary with changed fields expanded and unchanged fields collapsed, and actions Keep local / Keep remote / Keep both (when meaningful for that record kind).
+- Apply to all conflicts in this sync control lets me choose one policy across all pending conflicts; applying a bulk choice is explicit and records where “Keep both” is unavailable are handled clearly.
 - Non-conflicting records sync independently; resolving updates progress and shows completion; unresolved conflicts remain flagged.
 
 **UX-30 — Configure connections with graceful fallback**
@@ -331,7 +344,17 @@ As a new user, I want lightweight starter setup and contextual empty states, so 
 As a user, I want the interface to remain usable with accessibility settings and larger tablet screens, so I can study and collect comfortably.
 - Interactive targets meet mobile minimum touch size; feedback and status never rely on color alone; controls have meaningful screen-reader labels; text scales without clipping critical actions.
 - Light/dark themes maintain contrast; audio has visible playback state and captions/transcript where AI transcript exists.
-- Tablet reuses phone flows with wider max-width and optional two-pane library list/detail; session player remains focused and full-screen.
+- Tablet reuses phone flows, copy, and states without hiding functionality: landscape may use two-pane layouts (Collect + Today beside each other, photo canvas beside drafts, collections hub beside selected collection, rule editor beside live preview, conflict list beside diff detail) and keeps study content centered at a comfortable reading width. Portrait tablet falls back to the single-column phone hierarchy with wider max-width; phone remains the canonical wireframe target.
+
+### Epic M — Foldables and adaptive windows
+
+**UX-33 — Use the app seamlessly on a folding phone (Galaxy Z Fold 6+)**
+As a foldable phone user, I want the app to adapt between the cover and unfolded displays and preserve what I'm doing, so I can collect and study comfortably in either form.
+- Cover display uses compact single-column phone hierarchy and remains usable at narrowest supported width with large text (no horizontal overflow/clipped controls).
+- Unfolded inner display uses adaptive two-pane layouts where they reduce navigation/scrolling (Home Collect + Today, photo review canvas + drafts, collections hub + detail, rule editor + preview, conflict list + diff) and centers study sessions at comfortable max-width; constrained widths fall back to single-column.
+- Folding/unfolding, rotation, and multi-window resizing preserve current screen/back stack, scroll, form/draft values, open sheet/dialog, capture/draft selection/processing state, and session state (question, reveal/answer, timer, undo, answered progress) without reload or lost edits.
+- Keyboard/IME resizing keeps focused field visible; camera/audio interruption by fold/lifecycle preserves captured media/draft or offers clear recovery; half-folded posture uses responsive fallback (no dedicated split layout in v1).
+- Large text and accessibility states remain usable on both displays; verify on Galaxy Z Fold 6+ cover/unfolded or equivalent resizable emulator.
 
 ---
 
@@ -339,7 +362,7 @@ As a user, I want the interface to remain usable with accessibility settings and
 
 Each surface lists its job, required information, primary actions, key states, and interaction rules. Wireframes should express these requirements without assuming a fixed layout.
 
-### S1 — Launch / Collect + Today
+### S1 — Home (Collect-first) / Launch + Today
 
 - **Job:** prioritize collecting; make collection tools immediate; keep daily study one tap away.
 - **Entry points:** app open; return from save/session; back navigation.
@@ -348,19 +371,19 @@ Each surface lists its job, required information, primary actions, key states, a
   - Visible current/target collection or entry-type selector with change action; recent/pinned target context.
   - Collection tools: open Collections/Library, Create/Edit collection/filter, entry type access.
   - Capture Inbox pending count/badge with entry point.
-  - Secondary Today/due section: due course cards (name, time estimate, Start), Quick boost entry, streak/progress hint; if no courses, light prompt to start Quick revise / New course; recent session summary hint optional.
-  - Sync status chip (`Synced/Syncing/Offline/Needs attention/Error`) and persistent banners for conflicts/errors/queued captures.
+  - Secondary Today/due section: one primary due-course card (name, time estimate, Start, Quick boost) plus compact count/link for additional due courses (e.g. "+N more due"); streak/progress hint optional; if no courses, light prompt for Quick revise / New course; compact next-due/empty message when nothing is due.
+  - Sync status chip (`Synced/Syncing/Offline/Needs attention/Error`) and persistent banners for conflicts/errors/queued captures; banners sit above main content without hiding capture actions.
 - **Primary actions:** start Text/Photo/Audio capture; open/change target; open collections or filter tools; start due course/boost.
-- **States:** fresh install/empty library; no collections; no courses; due course; nothing due; offline with populated library; offline with queued captures; AI unconfigured; sync conflict/error; AI preparing (if returning from capture); tablet wide layout.
-- **Interaction rules:** collection/capture visually dominant; Today secondary; banners non-blocking with relevant action; target change persists as recent; launch never waits on sync or AI.
+- **States:** fresh install/first open (onboarding incomplete); onboarding complete with 0 entries (empty Home); populated Home; no collections; no courses; due course; multiple due (one card + count/link); all caught up; first-entry hints; returning with interrupted session; offline with populated library; offline with queued captures; AI unconfigured; sync conflict/error; AI preparing (if returning from capture); tablet wide/portrait layout; foldable cover (compact) and unfolded (two-pane) layouts.
+- **Interaction rules:** collection/capture visually dominant; Today secondary and capped to one expanded due card so capture + target + collection tools remain above the fold; banners non-blocking with relevant action; target change persists as recent; launch never waits on sync or AI; tablet landscape may place Today beside the wider Collect pane, while portrait tablet stacks phone-like; foldable cover uses compact single-column phone hierarchy, unfolded inner display may place Today beside wider Collect pane; fold/unfold preserves Home state/scroll without reload.
 
 ### S2 — Capture target selector & collection requirements
 
 - **Job:** let the user choose/confirm where an entry goes and understand filter requirements without blocking.
-- **Must display:** target header (collection or entry type + entry type label); change target picker (recent collections, all collections, entry types); collection filter requirements relevant to the capture (e.g. tag chips, field needs) with one-tap apply where possible.
+- **Must display:** target header (collection or entry type + entry type label); change target picker (recent collections, all collections, entry types); collection filter requirements relevant to the capture (e.g. tag chips, field needs) with one-tap apply where possible. In photo/audio draft review, the same requirements are available per draft or for the selected batch ("Apply tag: food to 3 drafts").
 - **Actions:** change target; apply requirement tag/field prompt; dismiss/understand requirement note; proceed/save.
-- **States:** target = entry type only; target = unfiltered collection; target = filtered collection with unmet requirements; all requirements satisfied; requirement not auto-applicable (e.g. needs picture → action opens image attach); saved-outside notice.
-- **Interaction rules:** selecting a collection locks entry type; choosing entry type only leaves collection membership automatic; requirements never auto-applied; saving remains allowed and non-blocking notice explains membership.
+- **States:** target = entry type only; target = unfiltered collection; target = filtered collection with unmet requirements; all requirements satisfied; requirement not auto-applicable (e.g. needs picture → action opens image attach); saved-outside notice; draft-level/batch requirement state in photo/audio review.
+- **Interaction rules:** selecting a collection locks entry type; choosing entry type only leaves collection membership automatic; requirements never auto-applied; saving remains allowed and non-blocking notice explains membership; batch apply only affects currently selected drafts and is revocable before save; target picker sheet adapts/repositions on fold/unfold and preserves selection.
 
 ### S3 — Text capture
 
@@ -368,23 +391,23 @@ Each surface lists its job, required information, primary actions, key states, a
 - **Must display:** target header (§S2); entry type fields with required markers, multi-value add/remove/reorder controls, media attach/record/replace, tags input, TTS speaker for speakable fields where present; duplicate warning; validation errors.
 - **Actions:** Save; Save & add another; change target; cancel/back (confirm if dirty); duplicate actions (Open existing / Add anyway); undo after save.
 - **States:** clean form; validation errors; duplicate detected; saving/offline save confirmation; AI unconfigured not relevant.
-- **Interaction rules:** save direct without Inbox; offline works; required validation inline; multiple values ordered.
+- **Interaction rules:** save direct without Inbox; offline works; required validation inline; multiple values ordered; fold/unfold/rotation preserves form values, focus, scroll, and dirty state; sheet/dialog repositions.
 
 ### S4 — Photo capture & Review drafts
 
 - **Job:** capture photo → auto suggestions with region control → confirm selected drafts in place.
-- **Must display:** capture/import source controls; processing state (progress/cancel); photo canvas with detected region overlays, selection outlines, drag-new-region affordance; draft list linked to regions with checkboxes, editable fields, crop/full-photo choice; `Select all` / `Clear`; per-region loading/retry; primary `Save selected`; `Keep in Inbox`; discard.
+- **Must display:** capture/import source controls; processing state (progress/cancel); photo canvas with detected region overlays, selection outlines, drag-new-region affordance; draft list linked to regions with checkboxes, editable fields, crop/full-photo choice; `Select all` / `Clear`; per-region loading/retry; target collection requirements per draft or selected batch where relevant; primary `Save selected`; `Keep in Inbox`; discard.
 - **Actions:** tap region to include/exclude; drag region to extract/translate; edit draft fields; re-run region; save selected; keep in inbox; cancel; retry failed region; merge with existing entry where applicable.
 - **States:** camera/import; permission error; processing; all drafts selected default; partial region processing; region re-run failure; zero selected; offline queued; completed/saved confirmation.
-- **Interaction rules:** photo/draft linked in both directions; nothing saved until explicit Save selected; crops default attached to image field, full photo optional; per-region work non-blocking; offline photo queued for later.
+- **Interaction rules:** photo/draft linked in both directions; photo canvas collapsible/pinnable while editing drafts with selected count/status visible; on tablet landscape or unfolded foldable canvas and drafts may sit side-by-side; foldable cover uses single-column phone flow; fold/unfold preserves selected drafts, processing state, and scroll; nothing saved until explicit Save selected; crops default attached to image field, full photo optional; per-region work non-blocking; offline photo queued for later; requirement hints non-blocking.
 
 ### S5 — Audio capture & Trim sheet
 
 - **Job:** record/import audio → timestamped transcript drafts → trim/extract clips → confirm.
-- **Must display:** recording controls (timer, pause/resume, stop, cancel, permission prompt); processing progress; draft cards with text fields, range, play button, Trim; focused trim sheet with waveform, large handles, loop/play preview, split/merge controls, save/cancel; `Save selected`; `Keep in Inbox`.
+- **Must display:** recording controls (timer, pause/resume, stop, cancel, permission prompt); processing progress; draft cards with text fields, range, play button, Trim; focused trim sheet with waveform, large handles, loop/play preview, split/merge controls, save/cancel; target collection requirements per draft/selected batch where relevant; `Save selected`; `Keep in Inbox`.
 - **Actions:** record/import; pause/stop/cancel; play clip; trim; split/merge; edit fields; save selected/keep in inbox; retry transcription.
 - **States:** idle/recording/paused/processing/queued/offline; trim editing dirty/cancel; long-recording chunking indication; failure/retry; multiple drafts.
-- **Interaction rules:** clip extraction local; waveform only for focused clip; draft cards remain editable; explicit save; offline queue.
+- **Interaction rules:** clip extraction local; waveform only for focused clip; draft cards remain editable; explicit save; offline queue; fold/unfold preserves recording/processing/trim state; if camera/audio is interrupted by fold/lifecycle preserve captured media/draft or offer clear recovery.
 
 ### S6 — Capture Inbox
 
@@ -400,7 +423,7 @@ Each surface lists its job, required information, primary actions, key states, a
 - **Must display:** global search entry; All entries entry; collection cards with name, entry type, live count, filter summary, quick actions (Open, Quick revise, New course); New collection action; entry types management action; sync/launch context optional.
 - **Actions:** open collection; quick revise; new course; new/edit collection; open All entries/search; manage entry types.
 - **States:** empty library (prompt create collection/capture); no collections but entries exist; filtered empty; many collections; offline; search active.
-- **Interaction rules:** live counts reflect filters; collection tools visible; filter summary understandable plain language.
+- **Interaction rules:** live counts reflect filters; collection tools visible; filter summary understandable plain language; foldable cover uses push navigation like phone; unfolded inner display may show collections hub + selected collection two-pane while preserving selected collection/filter/scroll across fold/unfold.
 
 ### S8 — Collection detail
 
@@ -455,8 +478,8 @@ Each surface lists its job, required information, primary actions, key states, a
 - **Job:** guided configuration of content, rules, study plan with live preview and validation.
 - **Must display:** step indicator (Content → Rules → Study plan for course; Content → Rules → Limit for quick setup); Content step with collection selector, optional filter/tags, live match count, MCQ feasibility warning; Rules step with rule cards ("6× Thai script → English flashcards") and Add rule; focused rule editor with modality choice, ordered prompt/answer field pickers, multi-value mode controls (only when needed), quota, new-item cap, distractor settings (library/collection/AI batch + count/fallback); live example question preview; validation errors; summary step fields (name, strategy SRS/cycle, time budget, cadence, reminder, end) + estimated session length; Save/Cancel.
 - **Actions:** add/edit/remove rule; reorder; change modality/fields/modes; adjust quotas/caps; live preview; next/back; save; cancel with dirty confirm.
-- **States:** no matching entries; insufficient MCQ distractors warning; missing prompt/answer fields; AI distractors note; prefilled edit mode; dirty.
-- **Interaction rules:** guided steps, defaults prefilled; AI never called during setup; preview uses real matching entry; validation inline; quick revision reuses steps 1–2 + limit.
+- **States:** no matching entries (preview placeholder + prompt to adjust collection/filter); insufficient MCQ distractors warning; missing prompt/answer fields; AI distractors note; prefilled edit mode; dirty; validation near the offending field.
+- **Interaction rules:** guided steps, defaults prefilled; live example preview remains visible/expandable while editing key rule fields so changes can be compared (side-by-side on unfolded foldable/tablet); AI never called during setup; preview uses real matching entry; validation inline; summary estimate notes actual session may be shorter when fewer due/new items are available; quick revision reuses steps 1–2 + limit; fold/unfold preserves current step, field values, preview, and scroll.
 
 ### S15 — Quick Revision setup & Quick boost
 
@@ -470,10 +493,10 @@ Each surface lists its job, required information, primary actions, key states, a
 ### S16 — Study session player
 
 - **Job:** focused flashcard / multiple-choice session with deliberate feedback and recovery.
-- **Must display:** top progress `n/N`, optional time budget, rule/modality label, close; question content (prompt fields, media/audio, TTS/replay); flashcard states (front with Show answer/tap; back with answer + Again/Hard/Good/Easy); MCQ options, locked selection, feedback (icon+text, correct answer/context), Next; overflow/undo; AI preparing screen when batch generating; resume prompt when interrupted.
+- **Must display:** top progress `n/N`, optional time budget, rule/modality label, close; question content (prompt fields, media/audio, TTS/replay); flashcard states (front with Show answer/tap; back with answer + Again/Hard/Good/Easy); MCQ options, locked selection, feedback (icon+text, correct answer/context, plain-language outcome), Next; overflow/undo plus brief post-grade Undo affordance when safe; AI preparing screen when batch generating; resume prompt with session name, answered/remaining counts, Resume / End session (keep progress).
 - **Actions:** reveal; play/replay audio/TTS; grade; select option; next; undo; close/end (confirm keeps progress); resume.
 - **States:** loading/preparing AI distractors; front/back; MCQ unselected/selected correct/selected wrong; undo available/used; time budget warning; offline; session interrupted/resume; exit confirm.
-- **Interaction rules:** no navigation/capture; buttons advance immediately for flashcards, explicit Next for MCQ; audio autoplay once; feedback not color-only; answered progress preserved on exit.
+- **Interaction rules:** no navigation/capture; buttons advance immediately for flashcards, explicit Next for MCQ; audio autoplay once; feedback not color-only and avoids raw SRS rating labels (quick cram has no SRS state; SRS courses auto-grade Good/Again internally); answered progress preserved on exit; resume prompt appears next open; tablet and unfolded foldable session content stays centered at a comfortable max-width rather than stretching across the screen; fold/unfold mid-question preserves current card, reveal/selected answer, timer, undo, and answered progress without reload.
 
 ### S17 — Session summary
 
@@ -486,10 +509,10 @@ Each surface lists its job, required information, primary actions, key states, a
 ### S18 — Sync status & conflict review
 
 - **Job:** make sync state legible and resolve conflicts safely.
-- **Must display:** ambient status chip; Sync screen with configured state/setup, last synced, Sync now, pending changes/media, error detail/retry; conflict banner/count; conflict review with card per conflicted record showing local vs remote summary/field diff, actions Keep local/Keep remote/Keep both (where applicable), apply-to-all-conflicts control, remaining count, completion state; non-conflicting sync status note.
+- **Must display:** ambient status chip; Sync screen with configured state/setup, last synced, Sync now, pending changes/media, error detail/retry; conflict banner/count; conflict review with card per conflicted record showing device + timestamp labels, changed fields expanded with local vs remote values and unchanged fields collapsed, actions Keep local/Keep remote/Keep both (where applicable), explicit apply-to-all-conflicts control, remaining count, completion state; non-conflicting sync status note.
 - **Actions:** Sync now; setup/edit S3; retry; open conflict; choose resolution per record; apply to all; finish.
 - **States:** unconfigured; synced; syncing; offline; error/retry; conflicts pending; resolving; conflict copy created; multiple conflicts; resolved.
-- **Interaction rules:** manual conflict resolution explicit; non-conflicting records sync separately; no data loss; secrets never shown.
+- **Interaction rules:** manual conflict resolution explicit; non-conflicting records sync separately; no data loss; secrets never shown; Keep both unavailable for record kinds where duplication is not meaningful; bulk apply is a deliberate choice and clearly lists which conflicts it affects; tablet landscape and unfolded foldable may show conflict list beside selected diff detail, with the same per-record and apply-to-all behavior; fold/unfold preserves selected conflict and resolution state.
 
 ### S19 — Settings & Connections
 
@@ -637,6 +660,7 @@ Use this consistent sample across wireframes so states and copy feel real:
 | S19 | Settings & Connections | optional setup + prefs + data | unconfigured; connected; error/test fail; masked secrets; offline | UX-30 |
 | S20 | Onboarding | starter setup + skip | template selection; connections optional; skip; first capture empty prompt | UX-31 |
 | S21 | Import/export | safe data movement | export options; import mapping/preview; invalid file; completion report | UX-19 |
+| FOLD | Foldable target (Galaxy Z Fold 6+) | cover + unfolded layouts & continuity | cover Home/capture; unfolded Home/photo/library/rule/session/conflict; fold/unfold mid-edit/session; half-folded fallback; large text | UX-33, UX-32 |
 
 ---
 
@@ -644,4 +668,5 @@ Use this consistent sample across wireframes so states and copy feel real:
 
 - Pixel-level layout system, typography scales, brand identity, exact navigation chrome/tab bar composition (wireframe/layout decision, must satisfy §2).
 - Visual/interaction design for deferred product features: image-occlusion quiz modality, typing/cloze inputs, pronunciation scoring, Anki `.apkg` import/export, sharing/publishing, bulk edit/merge-duplicates screen, client-side E2E encryption.
+- Dedicated Flex Mode dual-half layouts for half-folded foldables (v1 treats half-folded posture as a constrained responsive window).
 - Web-specific responsive/desktop interaction design beyond functional Expo fallback.

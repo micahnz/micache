@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility & tablet portrait — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html" class="active" aria-current="page">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="accessibility">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 3 · ACCESSIBILITY &amp; TABLET PORTRAIT</div>
+    <h2>Large text, screen-reader/focus states, and tablet portrait fallback</h2>
+    <p>Goal: show how critical flows remain usable with accessibility settings and when a tablet is held in portrait. Touch targets, focus order, labels, and non-color feedback must hold up without hiding actions.</p>
+    <div class="stories">Stories: UX-32 · Surfaces: S1, S16, S18 (cross-cutting)</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- XA1 -->
+    <div class="frame">
+      <div class="frame-title">XA1 · Large text — Home &amp; session flashcard</div>
+      <div class="frame-sub">Larger text scales; primary actions remain visible; content wraps/scrolls.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span style="font-size:17px">Collect</span><span class="chip">Synced ✓</span></div>
+          <div class="content tight" style="font-size:14px">
+            <div class="target-box"><div class="line1"><strong style="font-size:15px">Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile" style="min-height:84px; font-size:13px"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile" style="min-height:84px; font-size:13px"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile" style="min-height:84px; font-size:13px"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            <div class="divider"></div>
+            <div class="card strong">
+              <div class="row between top"><div class="col grow"><span class="strong-title" style="font-size:15px">Thai daily 10</span><span class="muted">Due now · ~8 min</span></div><button class="btn primary" style="font-size:12px; padding:9px 12px">Start</button></div>
+            </div>
+            <div class="wire-note">Large Dynamic Type: text wraps, card heights grow, scroll allowed; capture tiles/buttons keep ≥44pt targets; Today still below capture; no truncated critical labels.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-32. Large-text Home example; session card text wraps/scrolls with grade bar fixed; labels don't rely on truncation; controls meet minimum touch size.</div>
+    </div>
+
+    <!-- XA2 -->
+    <div class="frame">
+      <div class="frame-title">XA2 · Screen-reader labels &amp; focus order (annotated)</div>
+      <div class="frame-sub">Visible focus outline + reading order labels on flashcard session controls.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar focus-ring"><button class="icon-btn">✕</button><span>3 / 5</span><span>08:57</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card focus-ring" style="min-height:150px; justify-content:center;">
+              <span class="thai">น้ำ</span>
+              <span class="speaker-btn">▶ TTS</span>
+              <span class="sr-label">Read order 1 · “Flashcard front: Thai script น้ำ. Button: play pronunciation.”</span>
+            </div>
+            <div class="col" style="gap:6px">
+              <div class="btn primary block focus-ring">Show answer <span class="sr-label">order 2</span></div>
+              <div class="grade-bar">
+                <div class="grade focus-ring">Again<span class="sr-label">3</span></div>
+                <div class="grade">Hard<span class="sr-label">4</span></div>
+                <div class="grade">Good<span class="sr-label">5</span></div>
+                <div class="grade">Easy<span class="sr-label">6</span></div>
+              </div>
+            </div>
+            <div class="wire-note">Reading/focus order: close → progress/time → prompt/audio → Show answer → grades; screen-reader labels include field role and value; MCQ feedback announced via live region (“Correct. น้ำ means water / liquid.”); status not color-only.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-32. Focus ring and screen-reader label examples; grade buttons have role/label (“Again, interval…”); feedback and timer changes announced; focus returns predictably after dialogs/next card.</div>
+    </div>
+
+  </div>
+
+  <h2 class="device-heading">Tablet landscape &amp; portrait — adaptive views <span class="tagline">portrait falls back to single-column hierarchy</span></h2>
+  <div class="frames">
+
+    <!-- XAT1 -->
+    <div class="frame tablet-frame portrait-tablet">
+      <div class="frame-title">XAT1 · Tablet portrait fallback — Home single column</div>
+      <div class="frame-sub">Portrait tablet reuses phone hierarchy with wider max-width; no two-pane squeeze.</div>
+      <div class="tablet-device portrait">
+        <div class="tablet-status"><span>9:41</span><span>Tablet portrait · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">2</span></span><span class="chip good">Synced ✓</span></div></div>
+          <div class="content tight" style="max-width:520px; width:100%; margin:0 auto;">
+            <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">1 due</span></div>
+            <div class="card strong"><div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min</span></div><button class="btn primary">Start</button></div></div>
+            <div class="wire-note">Portrait tablet: single column with wider max-width (no two-pane). Capture-first order preserved; Today below capture like phone. Rotate to landscape for two-pane TH1.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-32. Tablet portrait fallback example: phone hierarchy with wider max-width; capture first, Today secondary; no cramped two-pane; rotation reflows to landscape TH1.</div>
+    </div>
+
+    <!-- XAT2 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">XAT2 · Tablet large text + focus in session</div>
+      <div class="frame-sub">Centered session column scales with large text; controls stay reachable.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>08:57</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="tablet-session-content">
+            <div class="session-col" style="max-width:620px; font-size:14px;">
+              <div class="prompt-card focus-ring" style="min-height:190px; text-align:left; align-items:stretch;">
+                <div class="row between"><span class="thai" style="font-size:30px">น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+                <div class="divider"></div>
+                <span class="section-label">Answer</span>
+                <div class="strong-title" style="font-size:20px">water / liquid</div>
+                <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                <span class="sr-label">Read order 1 · front Thai script น้ำ · play pronunciation · answer water / liquid</span>
+              </div>
+              <div class="grade-bar">
+                <div class="grade focus-ring">Again<span class="sr-label">2</span></div>
+                <div class="grade">Hard<span class="sr-label">3</span></div>
+                <div class="grade">Good<span class="sr-label">4</span></div>
+                <div class="grade">Easy<span class="sr-label">5</span></div>
+              </div>
+              <div class="wire-note">Large text + focus rings in centered tablet session; content wraps/scrolls if needed, grade controls remain visible; same labels/live-region feedback as phone XA2.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-32. Tablet accessibility example: centered session column with large text/focus outlines; actions reachable; contrast/feedback not color-only; reading order documented.</div>
+    </div>
+
+  </div>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="stress-states.html">← Stress states</a> <a href="foldable.html">Foldable — Z Fold 6+ →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

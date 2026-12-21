@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync & connections — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html" class="active" aria-current="page">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="connections">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · SYNC, SETTINGS &amp; CONNECTIONS</div>
+    <h2>Sync status → Settings/Connections → contextual AI setup → failure states</h2>
+    <p>Goal: keep optional services legible and non-blocking. Users can configure/test S3 and AI in one place, understand sync health, get contextual setup only when needed, and recover from failures with clear fallbacks.</p>
+    <div class="stories">Stories: UX-28, UX-30, UX-03 · Surfaces: S18, S19</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A5.1 -->
+    <div class="frame">
+      <div class="frame-title">A5.1 · S18 Sync screen — connected &amp; synced</div>
+      <div class="frame-sub">Last synced time, pending work, Sync now; setup/test entry points.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Sync</span></div><button class="icon-btn">Edit connection</button></div>
+          <div class="content">
+            <div class="card strong">
+              <div class="row between"><span class="strong-title">Synced ✓</span><span class="chip good">Connected</span></div>
+              <div class="muted">Last synced just now · auto-sync on foreground and edits</div>
+              <button class="btn soft block" style="margin-top:7px">Sync now</button>
+            </div>
+            <div class="card">
+              <div class="section-label">Storage</div>
+              <div class="row between"><span class="small">Bucket</span><span class="muted">my-micache / phone prefix</span></div>
+              <div class="row between"><span class="small">Pending changes</span><span class="chip">0 records</span></div>
+              <div class="row between"><span class="small">Pending media</span><span class="chip">0 files</span></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Conflicts</strong></span><span class="chip">None</span></div>
+              <div class="muted">If conflicts occur, a non-blocking banner opens per-record review (F5.2–F5.3).</div>
+            </div>
+            <div class="notice">Protection: private bucket, TLS, S3 server-side encryption, least-privilege credentials stored in OS secure storage. Local changes queue when offline.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">States to design: unconfigured (setup CTA + skip), offline (queued count, local works), syncing (progress/cancel?), error (message + Retry/Edit connection), conflicts pending (count → review). Normal sync is silent.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-28, UX-03. Sync screen is reachable from status chip/banner and Settings. Auto-sync foreground/debounced edits + manual Sync now. No secrets displayed; endpoint/bucket display only.</div>
+    </div>
+
+    <!-- A5.2 -->
+    <div class="frame">
+      <div class="frame-title">A5.2 · S19 Settings &amp; Connections hub</div>
+      <div class="frame-sub">Connections status prominent; preferences, data, entry types grouped below.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Settings</span><span class="muted">Local-first</span></div>
+          <div class="content tight">
+            <div class="section-label">Connections</div>
+            <div class="card strong">
+              <div class="row between"><div class="col"><strong>S3 sync &amp; backup</strong><span class="muted">Connected · synced just now</span></div><span>→</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><div class="col"><strong>AI provider</strong><span class="muted">Connected · OpenAI-compatible · text/vision/transcribe/TTS</span></div><span>→</span></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><div class="col"><strong>TTS defaults</strong><span class="muted">Language th · voice default · autoplay once</span></div><span>→</span></div>
+            </div>
+
+            <div class="section-label">Capture &amp; study</div>
+            <div class="card soft">
+              <div class="row between"><span class="small">Default language</span><span class="chip">th</span></div>
+              <div class="row between"><span class="small">TTS playback</span><span class="chip">On</span></div>
+              <div class="row between"><span class="small">Reminder defaults</span><span class="chip">09:00</span></div>
+            </div>
+
+            <div class="section-label">Data &amp; content</div>
+            <div class="list-row"><span>Capture Inbox</span><span class="badge">2</span></div>
+            <div class="list-row"><span>Import / Export</span><span>→</span></div>
+            <div class="list-row"><span>Entry types</span><span>→</span></div>
+            <div class="list-row"><span>Storage &amp; cache</span><span class="muted">42 MB ›</span></div>
+            <div class="card soft">
+              <span class="small muted">Provider keys are masked and never synced/exported. Tap a connection to configure, test, or disconnect.</span>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Connection detail forms (annotated): S3 endpoint/region/bucket/prefix/access key/secret + Test connection + status; AI base URL, masked API key, text/vision/transcription/TTS model fields, default language, TTS voice + Test connection + status. Never show saved keys.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30, UX-28. State variants: AI/S3 Not configured, Connected, Error; test failure message; offline; deep link from contextual setup/banner. Saving applies to device only.</div>
+    </div>
+
+    <!-- A5.3 -->
+    <div class="frame">
+      <div class="frame-title">A5.3 · S19 Contextual AI setup — first AI-dependent action</div>
+      <div class="frame-sub">Short opt-in sheet on Photo capture when AI is not configured; manual path remains.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip">Synced</span></div>
+          <div class="content dimmed tight">
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Photo capture needs an AI provider</strong><button class="icon-btn">✕</button></div>
+              <div class="small">AI reads text from photos, translates, and suggests fields for drafts. You can configure an OpenAI-compatible endpoint in Settings; keys stay on this device and are never synced.</div>
+              <div class="notice">Without AI you can still attach this photo to an entry manually, or keep it locally to process later.</div>
+              <button class="btn primary block">Configure AI</button>
+              <button class="btn soft block">Continue without AI / attach manually</button>
+              <button class="btn soft block">Keep photo locally for later</button>
+              <button class="btn link block" style="border:0;background:transparent">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30, UX-07, UX-15. Applies to any first AI-dependent action (photo/audio capture, TTS, AI distractors in session setup). Continue manually never blocked. Choosing Configure opens AI form (A5.2).</div>
+    </div>
+
+    <!-- A5.4 -->
+    <div class="frame">
+      <div class="frame-title">A5.4 · S18/S19 Connection &amp; AI failure states</div>
+      <div class="frame-sub">State callout sheet: S3 test error, failed AI job, TTS unavailable, offline.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Failure states</span><span class="muted">callouts</span></div>
+          <div class="content tight">
+            <div class="card bad">
+              <div class="row between"><strong>S3 connection failed</strong><span class="chip">Error</span></div>
+              <div class="small" style="margin:4px 0">Access denied for bucket my-micache. Check key permissions or bucket name.</div>
+              <div class="row wrap"><button class="btn sm primary">Retry test</button><button class="btn sm soft">Edit connection</button></div>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>AI transcription failed</strong><span class="chip warn">Retry</span></div>
+              <div class="small">Audio is kept locally. Check connection or retry.</div>
+              <div class="row wrap"><button class="btn sm primary">Retry</button><button class="btn sm soft">Open settings</button><button class="btn sm soft">Keep in Inbox</button></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><strong>TTS unavailable</strong><span class="speaker-btn">▶ disabled</span></div>
+              <div class="small muted">Set up an AI provider to use TTS. Recorded audio still plays.</div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><strong>Offline</strong><span class="chip warn">Offline</span></div>
+              <div class="small muted">Local capture and study still work. Changes queue for sync; captures queue for AI processing.</div>
+            </div>
+            <div class="wire-note">Banners are persistent and non-blocking; failures state whether data is safe and offer Retry / Fallback / Settings. Never display secrets or raw provider errors without readable summary.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30, UX-28, UX-03. Failure states across surfaces; normal sync silent. AI distractor failure falls back to library distractors in-session (A7.2) with notice. Offline chip shows in Collect/Settings.</div>
+    </div>
+
+  </div>
+
+    <!-- A5.5 -->
+    <div class="frame">
+      <div class="frame-title">A5.5 · S19 S3 sync connection form — test success state</div>
+      <div class="frame-sub">Endpoint/bucket/prefix + masked credentials; Test connection inline result.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>S3 sync &amp; backup</span></div><button class="link">Save</button></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Endpoint</span><div class="input strong"><span>https://s3.example.com</span></div></div>
+            <div class="row" style="gap:8px"><div class="field grow"><span class="field-label">Region</span><div class="input"><span>auto</span></div></div><div class="field grow"><span class="field-label">Bucket</span><div class="input"><span>my-micache</span></div></div></div>
+            <div class="field"><span class="field-label">Prefix</span><div class="input"><span>micache/phone</span></div></div>
+            <div class="field"><span class="field-label">Access key</span><div class="input"><span>AKIA••••••••••••</span></div></div>
+            <div class="field"><span class="field-label">Secret key</span><div class="input"><span>••••••••••••••••••••</span></div></div>
+            <div class="card good">
+              <div class="row between"><strong>Connection successful ✓</strong><span class="chip good">Connected</span></div>
+              <div class="small">Test read/write succeeded · credentials stored in OS secure storage · never synced/exported.</div>
+            </div>
+            <div class="row"><button class="btn soft grow">Test connection</button><button class="btn primary grow">Save connection</button></div>
+            <div class="wire-note">Credentials masked after entry and never displayed again; Test connection validates read/write; failure state A5.4/A5.6 shows error summary + Retry/Edit; skip/disconnect options annotated.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-28, UX-30. S3 form with masked credentials and test success; private bucket/TLS/SSE guidance; save stores device-only credentials.</div>
+    </div>
+
+    <!-- A5.6 -->
+    <div class="frame">
+      <div class="frame-title">A5.6 · S19 AI provider form — test failure state</div>
+      <div class="frame-sub">OpenAI-compatible endpoint, masked key, model fields, TTS voice; inline failure guidance.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>AI provider</span></div><button class="link">Save</button></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Base URL</span><div class="input strong"><span>https://api.openai.com/v1</span></div></div>
+            <div class="field"><span class="field-label">API key</span><div class="input"><span>sk-••••••••••••••••</span></div></div>
+            <div class="field"><span class="field-label">Models</span>
+              <div class="row between"><span class="small">Text / Vision</span><span class="chip">gpt-4.1-mini</span></div>
+              <div class="row between" style="margin-top:3px"><span class="small">Transcription</span><span class="chip">gpt-4o-mini-transcribe</span></div>
+              <div class="row between" style="margin-top:3px"><span class="small">TTS</span><span class="chip">tts-1 · voice default</span></div>
+            </div>
+            <div class="field"><span class="field-label">Default language</span><div class="input"><span>Thai (th)</span></div></div>
+            <div class="card bad">
+              <div class="row between"><strong>Connection test failed</strong><span class="chip">Error</span></div>
+              <div class="small">Invalid API key or endpoint rejected the request (401). Check key and base URL, then try again.</div>
+              <div class="row wrap" style="margin-top:4px"><button class="btn sm primary">Retry test</button><button class="btn sm soft">Clear key</button></div>
+            </div>
+            <div class="row"><button class="btn soft grow">Test connection</button><button class="btn primary grow">Save anyway?</button></div>
+            <div class="wire-note">Success state mirrors A5.5 green card; Save allowed with warning? Recommended require passing test or explicit confirm; keys never shown after save; provider errors summarized plainly.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30. AI provider form with masked key/models/default language/TTS voice; test success/failure states; failure explains 401 plainly and offers Retry/Clear key; secrets local only.</div>
+    </div>
+
+    <!-- A5.7 -->
+    <div class="frame">
+      <div class="frame-title">A5.7 · S19 TTS settings detail</div>
+      <div class="frame-sub">Default language/voice, autoplay preference, test playback, cache clear.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>TTS defaults</span></div><span class="chip good">AI connected</span></div>
+          <div class="content">
+            <div class="field"><span class="field-label">Default language</span><div class="input"><span>Thai (th)</span><span class="link quiet">Change</span></div></div>
+            <div class="field"><span class="field-label">Default voice</span><div class="input"><span>Provider default</span><span class="link quiet">Change</span></div></div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Auto-play audio/TTS prompts once</strong></span><span class="chip strong">On</span></div>
+              <div class="row between" style="margin-top:5px"><span class="small">Replay button always visible</span><span class="chip">On</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>Test voice</strong><span class="speaker-btn">▶ Play sample</span></div>
+              <div class="muted">Uses “น้ำ” · first play uses provider (cached after).</div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small">Cached TTS audio</span><span class="chip">12 files · 1.8 MB</span></div>
+              <button class="btn sm soft" style="margin-top:5px">Clear TTS cache</button>
+            </div>
+            <div class="notice">If AI provider unavailable, TTS buttons disabled with explanation; recorded audio still plays. Per-field speakable overrides live in entry type builder (A3.4).</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30, UX-32. TTS settings: language/voice defaults, autoplay once, test sample, cache size/clear; per-field speakable settings in entry types; unavailable state non-blocking.</div>
+    </div>
+
+    <!-- A5.8 -->
+    <div class="frame">
+      <div class="frame-title">A5.8 · S18 Sync screen — unconfigured state</div>
+      <div class="frame-sub">Setup CTA + what sync does; optional and skippable.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Sync</span></div><span class="chip">Not configured</span></div>
+          <div class="content">
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="strong-title">Sync across devices with your own storage</div>
+              <div class="small muted" style="margin:5px 0 8px">Connect an S3-compatible bucket to back up and sync entries, courses, progress, and media. No app account or backend.</div>
+              <button class="btn primary block">Set up S3 sync</button>
+            </div>
+            <div class="card soft">
+              <div class="small"><strong>Without sync:</strong> everything works locally on this device. You can export/import CSV/JSON anytime (A6).</div>
+            </div>
+            <div class="notice">Credentials stored in OS secure storage and never synced/exported. Private bucket + TLS + server-side encryption recommended.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-28, UX-30. Sync unconfigured screen; setup CTA opens S3 form A5.5; optional local-first reassurance; no dead end.</div>
+    </div>
+
+    <!-- A5.9 -->
+    <div class="frame">
+      <div class="frame-title">A5.9 · S18 Sync status states — offline / error / conflict-pending</div>
+      <div class="frame-sub">State callout sheet: distinct statuses and recovery actions.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Sync states</span><span class="muted">callouts</span></div>
+          <div class="content tight">
+            <div class="card soft">
+              <div class="row between"><strong>Offline</strong><span class="chip warn">Offline</span></div>
+              <div class="small">3 local changes queued · sync resumes automatically when online.</div>
+              <div class="row" style="margin-top:4px"><button class="btn sm soft">Retry now</button></div>
+            </div>
+            <div class="card bad">
+              <div class="row between"><strong>Sync error</strong><span class="chip">Error</span></div>
+              <div class="small">Couldn't write manifest: 403 Forbidden. Local data is safe. Check bucket credentials or retry.</div>
+              <div class="row" style="margin-top:4px"><button class="btn sm primary">Retry</button><button class="btn sm soft">Edit connection</button></div>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>Conflicts pending</strong><span class="chip warn">2 conflicts</span></div>
+              <div class="small">Other records synced. Resolve conflicts per record or apply one choice to all.</div>
+              <div class="row" style="margin-top:4px"><button class="btn sm primary">Review conflicts</button></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><strong>Syncing</strong><span class="chip">Syncing…</span></div>
+              <div class="small">Uploading 2 media files · progress indicator; local use unaffected.</div>
+            </div>
+            <div class="wire-note">Normal synced state A5.1. Banners on Home reflect these statuses non-blockingly; errors never delete local data; conflict review F5.2/T7.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-28, UX-29, UX-03. Offline/error/conflict-pending/syncing statuses with clear recovery; no secret details; local data safe; normal sync silent.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A5T · S19/S18 Tablet — Settings sidebar + Connection details</div>
+        <div class="frame-sub">Settings categories on the left; connections status and detail on the right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Settings</span><div class="row"><span class="chip good">Synced ✓</span><button class="btn sm soft">Sync now</button></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">Settings</div>
+                <div class="list-row selected"><div class="main"><strong>Connections</strong><span class="muted">S3, AI, TTS</span></div><span>✓</span></div>
+                <div class="list-row"><div class="main"><strong>Capture &amp; study</strong><span class="muted">Language, TTS playback, reminders</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>Data &amp; content</strong><span class="muted">Inbox, import/export, entry types, storage</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>Sync</strong><span class="muted">Last synced just now · 0 pending</span></div><span>→</span></div>
+                <div class="wire-note">Sidebar mirrors phone Settings sections; selecting a section shows details in right pane. Deep links from contextual setup/banner open right section.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="section-label">Connections</span><span class="muted">Secrets masked · not synced</span></div>
+                <div class="card strong">
+                  <div class="row between"><div class="col"><strong>S3 sync &amp; backup</strong><span class="muted">Connected · synced just now</span></div><span class="chip good">Connected</span></div>
+                  <div class="row between" style="margin-top:4px"><span class="small muted">my-micache · phone prefix · last synced just now</span><button class="link quiet">Edit / test</button></div>
+                </div>
+                <div class="card">
+                  <div class="row between"><div class="col"><strong>AI provider</strong><span class="muted">OpenAI-compatible endpoint · text/vision/transcribe/TTS</span></div><span class="chip good">Connected</span></div>
+                  <div class="row between" style="margin-top:4px"><span class="small muted">Key masked · stored in OS secure storage</span><button class="link quiet">Edit / test</button></div>
+                </div>
+                <div class="card soft">
+                  <div class="row between"><span class="small"><strong>TTS defaults</strong></span><span class="muted">Language th · voice default · autoplay once</span></div>
+                </div>
+                <div class="notice">Normal sync is silent. Problems appear as banners with Retry/Open settings. Provider keys never displayed after save, never synced or exported.</div>
+                <div class="wire-note">Detail forms for S3 and AI open within right pane; test success/failure and unconfigured states follow A5.2/A5.4. Contextual AI setup sheet is phone A5.3; on tablet same form appears as centered dialog.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-28, UX-30, UX-32. Tablet Settings uses sidebar + detail; connections statuses, masked secrets, sync/test actions, and failure/recovery behavior match phone A5.1–A5.4.</div>
+      </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">A5T2 · S19 Tablet — S3/AI connection form in settings detail pane</div>
+        <div class="frame-sub">Sidebar left; provider form with test success/failure right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Settings</span><div class="row"><span class="chip">Connections</span></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">Settings</div>
+                <div class="list-row selected"><div class="main"><strong>Connections</strong><span class="muted">S3, AI, TTS</span></div><span>✓</span></div>
+                <div class="list-row"><div class="main"><strong>Capture &amp; study</strong><span class="muted">Language, TTS playback, reminders</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>Data &amp; content</strong><span class="muted">Inbox, import/export, entry types, storage</span></div><span>→</span></div>
+                <div class="notice">Detail forms open in right pane; deep links from contextual setup/banner jump directly here. Keys masked and never synced/exported.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="strong-title" style="font-size:13px">S3 sync &amp; backup</span><span class="chip good">Test successful</span></div>
+                <div class="field"><span class="field-label">Endpoint</span><div class="input strong"><span>https://s3.example.com</span></div></div>
+                <div class="row" style="gap:8px"><div class="field grow"><span class="field-label">Region</span><div class="input"><span>auto</span></div></div><div class="field grow"><span class="field-label">Bucket</span><div class="input"><span>my-micache</span></div></div></div>
+                <div class="field"><span class="field-label">Prefix</span><div class="input"><span>micache/phone</span></div></div>
+                <div class="row" style="gap:8px"><div class="field grow"><span class="field-label">Access key</span><div class="input"><span>AKIA••••••••••</span></div></div><div class="field grow"><span class="field-label">Secret key</span><div class="input"><span>••••••••••••••</span></div></div></div>
+                <div class="card good"><strong>Connection successful ✓</strong><div class="small">Test read/write succeeded; credentials stored in OS secure storage.</div></div>
+                <div class="card bad"><strong>AI provider test failure variant</strong><div class="small">401 invalid key/endpoint — Retry test / Clear key; plain-language error; Save requires passing test or explicit confirm.</div></div>
+                <div class="row"><button class="btn soft grow">Test connection</button><button class="btn primary grow">Save connection</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-28, UX-30, UX-32. Tablet connection forms in right pane; masked credentials, test success/failure, save/disconnect rules same as phone A5.5/A5.6.</div>
+      </div>
+
+      <div class="frame tablet-frame">
+        <div class="frame-title">A5T3 · S19/S18 Tablet — TTS settings + sync status states</div>
+        <div class="frame-sub">TTS preferences left; sync unconfigured/offline/error/conflict states right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Settings</span><div class="row"><span class="chip warn">Needs attention</span><span class="chip">Inbox <span class="badge">2</span></span></div></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="section-label">TTS defaults</div>
+                <div class="field"><span class="field-label">Default language</span><div class="input"><span>Thai (th)</span></div></div>
+                <div class="field"><span class="field-label">Default voice</span><div class="input"><span>Provider default</span></div></div>
+                <div class="card soft"><div class="row between"><span class="small"><strong>Auto-play prompts once</strong></span><span class="chip strong">On</span></div><div class="row between" style="margin-top:4px"><span class="small">Replay always visible</span><span class="chip">On</span></div></div>
+                <div class="card"><div class="row between"><strong>Test voice</strong><span class="speaker-btn">▶ Play sample</span></div><div class="muted">“น้ำ” · first play provider, cached after.</div></div>
+                <div class="card soft"><div class="row between"><span class="small">Cached TTS audio</span><span class="chip">12 files · 1.8 MB</span></div><button class="btn sm soft" style="margin-top:4px">Clear TTS cache</button></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Sync status states</div>
+                <div class="card soft"><div class="row between"><strong>Unconfigured</strong><span class="chip">Not configured</span></div><div class="small">Set up S3 sync CTA; local-first reassurance; export/import available.</div><button class="btn sm primary" style="margin-top:4px">Set up S3 sync</button></div>
+                <div class="card warn"><div class="row between"><strong>Offline / error</strong><span class="chip warn">Offline</span><span class="chip">Error</span></div><div class="small">Queued changes; error message + Retry/Edit connection; local data safe.</div></div>
+                <div class="card"><div class="row between"><strong>Conflicts pending</strong><span class="chip warn">2 conflicts</span></div><div class="small">Other records synced; Review conflicts → F5.2/T7; apply-to-all available.</div></div>
+                <div class="wire-note">TTS unavailable shows disabled speaker with explanation; normal sync silent; banner on Home mirrors status.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-28, UX-30, UX-32. Tablet TTS settings + sync state callouts; same options/statuses as phone A5.7–A5.9.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="onboarding.html">← Onboarding</a> <a href="import-export.html">Import / export →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

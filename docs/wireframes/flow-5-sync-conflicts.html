@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow 5 — Sync conflicts — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html" class="active" aria-current="page">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="flow-5">
+    <div class="flow-head">
+      <div class="eyebrow">GOLDEN PATH 5</div>
+      <h2>Sync conflict: ambient banner → per-record diff → apply to all</h2>
+      <p>Goal: conflicts are visible but not blocking; each record is resolved manually with local/remote/both; a bulk apply-to-all control is available; non-conflicting changes already sync.</p>
+      <div class="stories">Stories: UX-03, UX-28, UX-29 · Surfaces: S1, S18</div>
+    </div>
+    <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+    <div class="frames">
+
+      <!-- F5.1 -->
+      <div class="frame">
+        <div class="frame-title">F5.1 · S1/S18 Launch — conflict banner state</div>
+        <div class="frame-sub">Collection still works; sync status persistently visible.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar"><span>Collect</span><span class="chip warn">Needs attention</span></div>
+            <div class="content tight">
+              <div class="banner">
+                <span>Sync needs attention · 2 conflicts</span>
+                <button class="btn">Review</button>
+              </div>
+              <div class="target-box">
+                <div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div>
+                <div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div>
+              </div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row">
+                <div class="tool-chip">Collections →</div>
+                <div class="tool-chip">New collection</div>
+                <div class="tool-chip">Inbox <span class="badge">2</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between"><span class="section-label">Today</span><span class="muted">1 due</span></div>
+              <div class="card strong">
+                <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min</span></div><button class="btn primary">Start</button></div>
+              </div>
+              <div class="wire-note">Conflict banner is persistent but non-blocking; capture and study continue. Other sync errors show Error + Retry; sync screen accessible by tapping status chip/banner detail.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-03, UX-28. Ambient sync chip states: Synced, Syncing, Offline, Needs attention/conflicts, Error. Errors offer Retry/Open settings; normal sync is silent.</div>
+      </div>
+
+      <!-- F5.2 -->
+      <div class="frame">
+        <div class="frame-title">F5.2 · S18 Conflict review — per-record diff</div>
+        <div class="frame-sub">Manual per-record choice; non-conflicting records synced already.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Resolve conflicts</span></div>
+              <span class="chip">1 of 2</span>
+            </div>
+            <div class="content tight">
+              <div class="muted">Other changes synced independently. Only conflicted records wait for a decision.</div>
+              <div class="card strong">
+                <div class="row between">
+                  <div class="col"><span class="section-label">Entry</span><span class="strong-title">น้ำ</span></div>
+                  <span class="chip">Thai vocabulary</span>
+                </div>
+                <div class="divider"></div>
+                <div class="diff-grid">
+                  <div class="diff-col winner">
+                    <div class="who"><span>This phone</span><span class="muted">10:02</span></div>
+                    <div class="val">English: water</div>
+                    <div class="val">Picture: —</div>
+                  </div>
+                  <div class="diff-col">
+                    <div class="who"><span>Tablet</span><span class="muted">10:05</span></div>
+                    <div class="val">English: water / liquid</div>
+                    <div class="val">Picture: crop of sign</div>
+                  </div>
+                </div>
+                <div class="muted" style="margin-top:5px">Unchanged: Thai script · phonetic · audio · tags</div>
+              </div>
+              <div class="row wrap">
+                <button class="btn grow">Keep local</button>
+                <button class="btn grow">Keep remote</button>
+                <button class="btn grow">Keep both</button>
+              </div>
+              <div class="notice">Keep both saves the losing content version as a duplicate labeled “(conflict copy — from Phone, Dec 21)”. Progress/config state records offer local/remote only.</div>
+              <button class="btn soft block">Apply to all 2 conflicts…</button>
+              <div class="spacer"></div>
+              <div class="wire-note">Resolving shows remaining count and advances to next conflict; completion state returns to Synced. Unresolved conflicts stay flagged until chosen.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-29. Diff must be readable without technical field IDs; device + timestamp labels; Keep both availability depends on record kind. No “auto-merge” silent action.</div>
+      </div>
+
+      <!-- F5.3 -->
+      <div class="frame">
+        <div class="frame-title">F5.3 · S18 Conflict review — apply-to-all sheet (card 2 behind)</div>
+        <div class="frame-sub">One decision can apply to all pending conflicts in this sync.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Resolve conflicts</span></div>
+              <span class="chip">2 of 2</span>
+            </div>
+            <div class="content dimmed tight">
+              <div class="card strong">
+                <div class="row between"><div class="col"><span class="section-label">Course rule</span><span class="strong-title">Thai daily 10</span></div><span class="chip">MC quota</span></div>
+                <div class="diff-grid" style="margin-top:7px">
+                  <div class="diff-col"><div class="who"><span>Phone</span><span class="muted">10:02</span></div><div class="val">Quota: 4</div></div>
+                  <div class="diff-col"><div class="who"><span>Tablet</span><span class="muted">10:05</span></div><div class="val">Quota: 6</div></div>
+                </div>
+              </div>
+              <button class="btn soft block">Apply to all 2 conflicts…</button>
+            </div>
+            <div class="sheet-wrap">
+              <div class="sheet">
+                <div class="sheet-head"><strong>Apply to all 2 conflicts in this sync</strong><button class="icon-btn">✕</button></div>
+                <div class="muted">This resolves all pending conflicts at once. Non-conflicting records are already synced.</div>
+                <div class="list-row"><span>Keep local for all</span><span>→</span></div>
+                <div class="list-row"><span>Keep remote for all</span><span>→</span></div>
+                <div class="list-row" style="opacity:.55"><span>Keep both for all</span><span class="muted">where available</span></div>
+                <button class="btn soft block">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-29. After resolution: completion message and sync chip returns to Synced. Apply-to-all is an explicit bulk choice, not a default; records where “both” is unavailable are handled clearly.</div>
+      </div>
+
+    </div>
+    <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+        <div class="frame tablet-frame">
+          <div class="frame-title">T7 · S18 Tablet — Conflict list + selected diff detail</div>
+          <div class="frame-sub">Two-pane conflict review keeps remaining records visible while diffing one record.</div>
+          <div class="tablet-device">
+            <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+            <div class="tablet-screen">
+              <div class="appbar">
+                <div class="left"><button class="icon-btn">←</button><span>Resolve conflicts</span></div>
+                <span class="chip warn">2 pending</span>
+              </div>
+              <div class="two-pane">
+                <div class="pane">
+                  <span class="section-label">Conflicts</span>
+                  <div class="list-row selected">
+                    <div class="main"><strong>Entry · น้ำ</strong><span class="muted">English / Picture changed</span></div>
+                    <span>1 of 2</span>
+                  </div>
+                  <div class="list-row">
+                    <div class="main"><strong>Course rule · Thai daily 10</strong><span class="muted">MC quota 4 vs 6</span></div>
+                    <span>2 of 2</span>
+                  </div>
+                  <button class="btn soft block">Apply to all 2 conflicts…</button>
+                  <div class="notice">Non-conflicting records are already synced. Pending conflicts stay flagged until each has a decision or a bulk choice is applied.</div>
+                  <div class="wire-note">Apply-to-all opens a confirmation sheet listing affected conflicts and available policies; “Keep both” unavailable records are explained.</div>
+                </div>
+                <div class="pane divider-left">
+                  <div class="card strong">
+                    <div class="row between">
+                      <div class="col"><span class="section-label">Entry</span><span class="strong-title">น้ำ</span></div>
+                      <span class="chip">Thai vocabulary</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="diff-grid">
+                      <div class="diff-col">
+                        <div class="who"><span>This phone</span><span class="muted">10:02</span></div>
+                        <div class="val">English: water</div>
+                        <div class="val">Picture: —</div>
+                      </div>
+                      <div class="diff-col winner">
+                        <div class="who"><span>Tablet</span><span class="muted">10:05</span></div>
+                        <div class="val">English: water / liquid</div>
+                        <div class="val">Picture: crop of sign</div>
+                      </div>
+                    </div>
+                    <div class="muted" style="margin-top:5px">Unchanged: Thai script · phonetic · audio · tags</div>
+                  </div>
+                  <div class="row wrap">
+                    <button class="btn grow">Keep local</button>
+                    <button class="btn grow">Keep remote</button>
+                    <button class="btn grow">Keep both</button>
+                  </div>
+                  <div class="notice">Keep both saves losing content version as “(conflict copy — from Phone, Dec 21)”; progress/config state records offer local/remote only.</div>
+                  <div class="row between">
+                    <span class="muted">1 of 2 unresolved</span>
+                    <button class="btn primary">Next conflict →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="note"><b>Stories:</b> UX-29, UX-32. Per-record decisions and apply-to-all behave identically to phone; tablet shows remaining conflicts alongside detail. Completion returns to Synced and clears badge/banner.</div>
+        </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="flow-4-courses-session.html">← 4 · Course & session</a> <a href="revision-setup.html">Revision setup →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow 2 — Photo regions & Capture Inbox — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html" class="active" aria-current="page">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="flow-2">
+    <div class="flow-head">
+      <div class="eyebrow">GOLDEN PATH 2</div>
+      <h2>Photo capture: linked regions & drafts → refine → Capture Inbox states</h2>
+      <p>Goal: one photo produces editable drafts; detected regions and drafts stay linked; manual region targeting reruns extraction per region; deferred/offline work is visible and recoverable in the Inbox.</p>
+      <div class="stories">Stories: UX-07, UX-08, UX-09, UX-12 · Surfaces: S4, S6</div>
+    </div>
+    <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+    <div class="frames">
+
+      <!-- F2.1 -->
+      <div class="frame">
+        <div class="frame-title">F2.1 · S4 Photo review — detected drafts selected by default</div>
+        <div class="frame-sub">Explicit final Save selected; linked photo + drafts.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Photo · Review drafts</span></div>
+              <span class="chip">Thai food</span>
+            </div>
+            <div class="content tight">
+              <div class="photo-box">
+                <span class="ph-label">photo placeholder · menu/sign</span>
+                <div class="region" style="left:8px; top:34px;"><span class="num">1</span>ผัดไทย</div>
+                <div class="region" style="right:12px; top:70px;"><span class="num">2</span>ต้มยำ</div>
+                <div class="region" style="left:34px; bottom:18px;"><span class="num">3</span>ส้มตำ</div>
+              </div>
+              <div class="row between">
+                <span class="muted">Tap region to toggle · drag to add region</span>
+                <span class="row"><span class="chip">Collapse photo ▾</span><span class="chip">Select all</span><span class="chip">Clear</span></span>
+              </div>
+              <div class="req-card">
+                <div class="row between">
+                  <span class="small"><strong>To appear in Thai food</strong> · tag: food</span>
+                  <span class="chip strong">Apply to 3 drafts</span>
+                </div>
+                <span class="muted">Non-blocking; drafts save to library if skipped</span>
+              </div>
+              <div class="draft selected">
+                <span class="checkbox checked">✓</span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 1 · region 1</strong><span class="muted">Crop ✓</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ผัดไทย</span><span class="chip">English: pad thai</span></div>
+                  <span class="muted">Picture: crop of region 1 · use full photo?</span>
+                </div>
+              </div>
+              <div class="draft selected">
+                <span class="checkbox checked">✓</span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 2 · region 2</strong><span class="muted">Crop ✓</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ต้มยำ</span><span class="chip">English: tom yum</span></div>
+                </div>
+              </div>
+              <div class="draft selected">
+                <span class="checkbox checked">✓</span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 3 · region 3</strong><span class="muted">Crop ✓</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ส้มตำ</span><span class="chip">English: som tam</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="bottom-bar stack">
+              <button class="btn primary block">Save selected (3)</button>
+              <div class="row">
+                <button class="btn soft grow">Keep in Inbox</button>
+                <button class="btn soft">Discard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-07, UX-09, UX-05. Required states: processing/cancel; all detected drafts pre-selected; target collection requirements per draft/batch; zero selected; offline queued; photo canvas collapse/pin while editing; per-region failure/retry; nothing saved without Save selected.</div>
+      </div>
+
+      <!-- F2.2 -->
+      <div class="frame">
+        <div class="frame-title">F2.2 · S4 Photo review — refine & per-region loading</div>
+        <div class="frame-sub">Toggle off unwanted draft; drag new region; per-item work non-blocking.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Photo · Review drafts</span></div>
+              <span class="chip">Thai food</span>
+            </div>
+            <div class="content tight">
+              <div class="photo-box">
+                <span class="ph-label">photo placeholder · menu/sign</span>
+                <div class="region" style="left:8px; top:34px;"><span class="num">1</span>ผัดไทย</div>
+                <div class="region off" style="right:12px; top:70px;"><span class="num">2</span>ต้มยำ</div>
+                <div class="region" style="left:34px; bottom:18px;"><span class="num">3</span>ส้มตำ</div>
+                <div class="region dashed" style="right:18px; bottom:12px;"><span class="num">+</span><span class="spinner"></span> Extracting…</div>
+              </div>
+              <div class="row between">
+                <span class="muted">Tap region to toggle · drag to add region</span>
+                <span class="chip">Save selected updates live</span>
+              </div>
+              <div class="draft selected">
+                <span class="checkbox checked">✓</span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 1 · region 1</strong><span class="muted">Crop ✓</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ผัดไทย</span><span class="chip">English: pad thai</span></div>
+                </div>
+              </div>
+              <div class="draft off">
+                <span class="checkbox"></span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 2 · region 2</strong><span class="muted">Excluded</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ต้มยำ</span><span class="chip">English: tom yum</span></div>
+                </div>
+              </div>
+              <div class="draft selected">
+                <span class="checkbox checked">✓</span>
+                <div class="grow col">
+                  <div class="row between"><strong>Draft 3 · region 3</strong><span class="muted">Crop ✓</span></div>
+                  <div class="row wrap"><span class="chip">Thai: ส้มตำ</span><span class="chip">English: som tam</span></div>
+                </div>
+              </div>
+              <div class="draft">
+                <span class="checkbox"></span>
+                <div class="grow col">
+                  <div class="row between"><strong>Region 4 · new</strong><span class="spinner"></span></div>
+                  <div class="skeleton" style="width:70%"></div>
+                  <div class="row between"><span class="muted">Extracting text &amp; translation…</span><button class="link quiet">Cancel</button></div>
+                </div>
+              </div>
+              <div class="wire-note">Failure state: draft shows “Couldn't extract · Retry”; other drafts remain editable and saveable.</div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn primary grow">Save selected (2)</button>
+              <button class="btn soft">Keep in Inbox</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-08. Interaction rules: linked selection in both directions; dragged region triggers extraction only for that region; loading/error/retry states are per-region; photo canvas may collapse while editing draft fields (review refinement).</div>
+      </div>
+
+      <!-- F2.3 -->
+      <div class="frame">
+        <div class="frame-title">F2.3 · S6 Capture Inbox — ready / queued / failed</div>
+        <div class="frame-sub">Deferred and offline work is safe, visible, and retryable.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Capture Inbox</span></div>
+              <span class="badge">3</span>
+            </div>
+            <div class="content tight">
+              <div class="card">
+                <div class="row top">
+                  <div class="thumb">PHOTO</div>
+                  <div class="grow col">
+                    <div class="row between"><strong>Photo · menu</strong><span class="chip good">Ready · 2 drafts</span></div>
+                    <span class="muted">Target: Thai food · Thai vocabulary</span>
+                    <div class="row"><button class="btn sm primary">Review drafts</button><button class="btn sm soft">Discard</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row top">
+                  <div class="thumb">AUDIO</div>
+                  <div class="grow col">
+                    <div class="row between"><strong>Audio recording · 0:18</strong><span class="chip warn">Queued</span></div>
+                    <span class="muted">Offline · will transcribe when online</span>
+                    <div class="row"><button class="btn sm soft">Cancel</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card bad">
+                <div class="row top">
+                  <div class="thumb">PHOTO</div>
+                  <div class="grow col">
+                    <div class="row between"><strong>Photo · street sign</strong><span class="chip">Failed</span></div>
+                    <span class="muted">Network error · photo kept locally</span>
+                    <div class="row"><button class="btn sm primary">Retry</button><button class="btn sm soft">Open manually</button><button class="btn sm soft">Discard</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="notice">Captures in the Inbox are never saved to the library until you confirm them in review. Processing resumes automatically when network/AI is available.</div>
+              <div class="spacer"></div>
+              <div class="wire-note">States: empty with explanation; queued offline; processing; ready; failed/retry; partial; badge count on Collect/collection tools.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-12, UX-03. Inbox is the safety net for deferred/offline/unfinished captures; finish-in-place review remains primary for online captures.</div>
+      </div>
+
+    </div>
+    <!-- P1 -->
+    <div class="frame">
+      <div class="frame-title">F2.0a · S4 Photo capture — start / camera-import + permission prompt</div>
+      <div class="frame-sub">Two capture paths; first camera use asks permission with context.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Photo capture</span></div><span class="chip">Thai food</span></div>
+          <div class="content">
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><span class="muted">AI suggestions → Capture Inbox review</span></div>
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="glyph" style="width:40px;height:40px;margin:0 auto 8px;border:2px solid var(--line-strong);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--panel)">▣</div>
+              <div class="strong-title">Take or import a photo</div>
+              <div class="small muted" style="margin:4px 0 8px">AI detects text regions and suggests drafts you can review.</div>
+              <button class="btn primary block">Take photo</button>
+              <button class="btn soft block" style="margin-top:5px">Import image</button>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>Allow camera access?</strong><span class="chip warn">first use</span></div>
+              <div class="small">Used only to capture entry photos; images stay local until you choose to run AI enrichment.</div>
+              <div class="row" style="margin-top:5px"><button class="btn sm primary">Allow</button><button class="btn sm soft">Not now</button></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">System permission dialog follows in real app; this wireframe shows explanatory pre-permission state. Not now keeps Import image available. AI unconfigured → A5.3 sheet.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-07, UX-10, UX-30. Photo capture start state with camera/import choices and permission explanation; no dead-end if camera denied.</div>
+    </div>
+
+    <!-- P2 -->
+    <div class="frame">
+      <div class="frame-title">F2.0b · S4 Photo capture — camera permission denied</div>
+      <div class="frame-sub">Explain recovery: Settings or import image; manual attach still works.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Photo capture</span></div><span class="chip">Thai food</span></div>
+          <div class="content">
+            <div class="card bad">
+              <div class="strong-title">Camera access is off</div>
+              <div class="small" style="margin:4px 0">Enable camera in device settings to take photos, or import an image from Files/Photos instead.</div>
+              <div class="row wrap"><button class="btn sm primary">Open Settings</button><button class="btn sm soft">Try again</button></div>
+            </div>
+            <button class="btn soft block">Import image instead</button>
+            <div class="card soft">
+              <div class="small"><strong>Or keep collecting another way</strong></div>
+              <div class="row" style="margin-top:5px"><button class="btn sm soft grow">Text capture</button><button class="btn sm soft grow">Audio capture</button></div>
+            </div>
+            <div class="wire-note">Permission denied state never blocks other capture modes; returning from Settings with permission granted resumes camera. AI unconfigured path remains separate.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-07, UX-30. Camera permission denied recovery; Import image / Settings / Try again / alternate capture modes; no dead end.</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="frame">
+      <div class="frame-title">F2.0c · S4 Photo capture — processing progress / offline queue</div>
+      <div class="frame-sub">Progress and cancel; offline queued and failure states explicit.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Photo · Processing</span></div><span class="chip">Thai food</span></div>
+          <div class="content">
+            <div class="photo-box" style="height:130px"><span class="ph-label">photo preview · menu</span></div>
+            <div class="card strong">
+              <div class="row between"><span class="strong-title">Processing photo…</span><span class="muted">40%</span></div>
+              <div class="progress-track" style="margin-top:6px"><i style="width:40%"></i></div>
+              <div class="muted" style="margin-top:4px">Compressing → uploading → detecting text regions &amp; suggesting drafts</div>
+              <button class="btn soft sm" style="margin-top:6px">Cancel</button>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>Offline variant</strong><span class="chip warn">Queued</span></div>
+              <div class="small">Photo saved locally; processing starts automatically when online. Visible in Capture Inbox.</div>
+            </div>
+            <div class="card bad">
+              <div class="row between"><strong>Failure variant</strong><span class="chip">Retry</span></div>
+              <div class="small">Network/AI error — photo kept locally. Retry or open manually.</div>
+              <div class="row wrap" style="margin-top:4px"><button class="btn sm primary">Retry</button><button class="btn sm soft">Open manually</button></div>
+            </div>
+            <div class="wire-note">Cancel keeps local photo? Confirm: cancel processing returns to capture with photo retained as draft/Inbox option. Processing runs one pass; no per-question network.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-07, UX-12, UX-28. Processing progress/cancel, offline queued, failure retry variants; image compressed locally before upload; nothing auto-saved to library.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+        <div class="frame tablet-frame">
+          <div class="frame-title">T2 · S4 Tablet — Photo review side-by-side</div>
+          <div class="frame-sub">Photo canvas and editable draft cards stay visible together; linked selection persists.</div>
+          <div class="tablet-device">
+            <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+            <div class="tablet-screen">
+              <div class="appbar">
+                <div class="left"><button class="icon-btn">←</button><span>Photo · Review drafts</span></div>
+                <span class="chip">Thai food</span>
+              </div>
+              <div class="two-pane wide-left">
+                <div class="pane">
+                  <div class="photo-box" style="height:248px">
+                    <span class="ph-label">photo placeholder · menu/sign</span>
+                    <div class="region" style="left:20px; top:44px;"><span class="num">1</span>ผัดไทย</div>
+                    <div class="region" style="right:26px; top:94px;"><span class="num">2</span>ต้มยำ</div>
+                    <div class="region" style="left:64px; bottom:28px;"><span class="num">3</span>ส้มตำ</div>
+                  </div>
+                  <div class="row between">
+                    <span class="muted">Tap region to toggle · drag to add region</span>
+                    <span class="row"><span class="chip">Select all</span><span class="chip">Clear</span></span>
+                  </div>
+                  <div class="req-card">
+                    <div class="row between">
+                      <span class="small"><strong>To appear in Thai food</strong> · tag: food</span>
+                      <span class="chip strong">Apply to 3 drafts</span>
+                    </div>
+                    <span class="muted">Non-blocking; drafts save to library if skipped</span>
+                  </div>
+                </div>
+                <div class="pane divider-left">
+                  <div class="row between"><span class="section-label">Selected drafts (3)</span><span class="chip">All selected</span></div>
+                  <div class="draft selected">
+                    <span class="checkbox checked">✓</span>
+                    <div class="grow col">
+                      <div class="row between"><strong>Draft 1 · region 1</strong><span class="muted">Crop ✓</span></div>
+                      <div class="row wrap"><span class="chip">Thai: ผัดไทย</span><span class="chip">English: pad thai</span></div>
+                    </div>
+                  </div>
+                  <div class="draft selected">
+                    <span class="checkbox checked">✓</span>
+                    <div class="grow col">
+                      <div class="row between"><strong>Draft 2 · region 2</strong><span class="muted">Crop ✓</span></div>
+                      <div class="row wrap"><span class="chip">Thai: ต้มยำ</span><span class="chip">English: tom yum</span></div>
+                    </div>
+                  </div>
+                  <div class="draft selected">
+                    <span class="checkbox checked">✓</span>
+                    <div class="grow col">
+                      <div class="row between"><strong>Draft 3 · region 3</strong><span class="muted">Crop ✓</span></div>
+                      <div class="row wrap"><span class="chip">Thai: ส้มตำ</span><span class="chip">English: som tam</span></div>
+                    </div>
+                  </div>
+                  <div class="wire-note">Per-region loading/failure appears inline on both the photo region and its draft card. Layout supports collapsing the photo pane if desired; linked selection rule unchanged.</div>
+                </div>
+              </div>
+              <div class="bottom-bar">
+                <button class="btn primary grow">Save selected (3)</button>
+                <button class="btn soft">Keep in Inbox</button>
+                <button class="btn soft">Discard</button>
+              </div>
+            </div>
+          </div>
+          <div class="note"><b>Stories:</b> UX-07, UX-08, UX-09, UX-05, UX-32. Side-by-side reduces scroll; all states (all selected, refine/loading, failure/retry, zero selected, queued) behave like phone.</div>
+        </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">T2b · S4 Tablet — Photo capture start, permission &amp; processing</div>
+        <div class="frame-sub">Camera/import + permission left; processing queue/progress/failure right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Photo capture</span></div><span class="chip">Thai food</span></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><span class="muted">AI suggestions → Capture Inbox review</span></div>
+                <div class="card strong center" style="padding:18px 12px;">
+                  <div class="strong-title">Take or import a photo</div>
+                  <div class="small muted" style="margin:4px 0 8px">AI detects text regions and suggests drafts you can review.</div>
+                  <div class="row"><button class="btn primary grow">Take photo</button><button class="btn soft grow">Import image</button></div>
+                </div>
+                <div class="card warn"><div class="row between"><strong>Camera permission</strong><span class="chip warn">prompt / denied variants</span></div><div class="small">Explain why camera is used; denied shows Open Settings / Try again / Import image / alternate capture modes. Never a dead-end.</div></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Processing / queue</div>
+                <div class="card strong"><div class="row between"><strong>Processing photo…</strong><span class="muted">40%</span></div><div class="progress-track" style="margin-top:6px"><i style="width:40%"></i></div><div class="muted" style="margin-top:4px">Compressing → uploading → detecting regions &amp; suggestions</div><div class="row" style="margin-top:6px"><button class="btn sm soft">Cancel</button></div></div>
+                <div class="card warn"><div class="row between"><strong>Offline queued</strong><span class="chip warn">Queued</span></div><div class="small">Photo kept locally; starts automatically when online; visible in Capture Inbox.</div></div>
+                <div class="card bad"><div class="row between"><strong>Failure</strong><span class="chip">Retry</span></div><div class="small">Network/AI error; photo kept locally. Retry / Open manually.</div></div>
+                <div class="wire-note">Tablet shows capture controls and processing/queue states side-by-side; review results then use T2 side-by-side canvas/drafts layout. AI unconfigured uses A5.3.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-07, UX-12, UX-30, UX-32. Tablet photo start/permission/processing states; same recovery and queue rules as phone F2.0a–c; review uses T2.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="flow-1-collect.html">← 1 · Collect & capture</a> <a href="flow-3-quick-revision.html">3 · Quick revision →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

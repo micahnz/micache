@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow 1 — Collect-first launch & filtered capture — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html" class="active" aria-current="page">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="flow-1">
+    <div class="flow-head">
+      <div class="eyebrow">GOLDEN PATH 1</div>
+      <h2>Collect-first launch → filtered text capture → collection result</h2>
+      <p>Goal: from app open, collect a new entry quickly into a filtered smart collection with clear targeting and immediate collection tools, while the daily study loop remains visible as a secondary block.</p>
+      <div class="stories">Stories: UX-01, UX-02, UX-03, UX-04, UX-05, UX-06, UX-15 · Surfaces: S1, S2, S3, S8</div>
+    </div>
+    <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+    <div class="frames">
+
+      <!-- F1.1 -->
+      <div class="frame">
+        <div class="frame-title">F1.1 · S1 Launch / Collect — populated</div>
+        <div class="frame-sub">Primary job: start collecting; Today is secondary.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <span>Collect</span>
+              <span class="chip good">Synced ✓</span>
+            </div>
+            <div class="content">
+              <div class="row between">
+                <span class="section-label">Next capture target</span>
+                <button class="link">Change</button>
+              </div>
+              <div class="target-box">
+                <div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div>
+                <div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div>
+              </div>
+
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+
+              <div class="tool-row">
+                <div class="tool-chip">Collections →</div>
+                <div class="tool-chip">New collection</div>
+                <div class="tool-chip">Entry types</div>
+                <div class="tool-chip">Inbox <span class="badge">2</span></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="row between">
+                <span class="section-label">Today</span>
+                <span class="muted">1 due · 1 paused</span>
+              </div>
+              <div class="card strong">
+                <div class="row between top">
+                  <div class="col grow">
+                    <span class="strong-title">Thai daily 10</span>
+                    <span class="muted">Due now · ~8 min · SRS</span>
+                  </div>
+                  <button class="btn primary">Start</button>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <button class="btn sm">Quick boost</button>
+                  <span class="muted">6 flashcard · 4 MC</span>
+                </div>
+              </div>
+              <div class="card soft">
+                <div class="row between">
+                  <span class="small">Thai listening</span>
+                  <span class="muted">Next due tomorrow 09:00</span>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <div class="wire-note">Wireframe note: capture block + target + collection tools live above the fold. Today/due strip is compact; at most one due course card is shown with a “more due” link.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-01, UX-02, UX-03, UX-04. <b>States to design:</b> fresh install/empty library; no courses; no due today; offline with queued capture; AI unconfigured; persistent conflict/error banner; multiple due courses. <b>Review focus:</b> does capture + collection priority stay dominant without hiding Today?</div>
+      </div>
+
+      <!-- F1.2 -->
+      <div class="frame">
+        <div class="frame-title">F1.2 · S2 Capture target picker (sheet)</div>
+        <div class="frame-sub">Recent/pinned target default; selecting a collection locks its entry type.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+            <div class="content dimmed">
+              <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><span class="chip">tag: food</span></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            </div>
+            <div class="sheet-wrap">
+              <div class="sheet">
+                <div class="sheet-head"><strong>Choose capture target</strong><button class="icon-btn">✕</button></div>
+                <div class="section-label">Recent collections</div>
+                <div class="list-row selected">
+                  <div class="main"><strong>Thai food</strong><span class="muted">Thai vocab · tag: food</span></div>
+                  <span>✓</span>
+                </div>
+                <div class="list-row">
+                  <div class="main"><strong>All Thai</strong><span class="muted">Thai vocab · no filter</span></div>
+                  <span>→</span>
+                </div>
+                <div class="list-row">
+                  <div class="main"><strong>Thai with pictures</strong><span class="muted">Thai vocab · Picture present</span></div>
+                  <span>→</span>
+                </div>
+                <div class="section-label" style="margin-top:3px">Entry type only</div>
+                <div class="list-row">
+                  <div class="main"><strong>Thai vocabulary</strong><span class="muted">Saved to library; collection membership follows filters</span></div>
+                  <span>→</span>
+                </div>
+                <div class="row">
+                  <button class="btn soft grow">New collection…</button>
+                  <button class="btn soft grow">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-04, UX-05. Required states: collection filtered / entry-type-only; recent/pinned ordering; new collection shortcut; selected target visible before capture starts. Requirements are evaluated per capture/draft, not only when starting.</div>
+      </div>
+
+      <!-- F1.3 -->
+      <div class="frame">
+        <div class="frame-title">F1.3 · S3 Text capture — filtered target requirements</div>
+        <div class="frame-sub">Direct save; requirements are inline but never blocking.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>New entry</span></div>
+              <span class="chip">Thai food · Thai vocab</span>
+            </div>
+            <div class="content tight">
+              <div class="req-card">
+                <div class="row between">
+                  <span class="small"><strong>To appear in Thai food</strong></span>
+                  <span class="muted">Filter: tag food</span>
+                </div>
+                <div class="row wrap">
+                  <span class="tag add">+ Add tag: food</span>
+                  <span class="muted">Saved to library even if skipped</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Thai script <span class="req">*</span></span>
+                <div class="input strong"><span>น้ำ</span><span class="muted">1 value</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Thai phonetic</span>
+                <div class="input"><span>náam</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">English <span class="req">*</span> <span class="muted">· multi-value</span></span>
+                <div class="value-row"><div class="value-box">water</div><button class="x-btn">✕</button></div>
+                <div class="value-row"><div class="value-box">liquid</div><button class="x-btn">✕</button></div>
+                <button class="link quiet">+ Add value</button>
+              </div>
+              <div class="field">
+                <span class="field-label">Audio clip</span>
+                <div class="input"><span>▶ 0:01 · record / attach</span><span class="link quiet">Replace</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Picture</span>
+                <div class="input placeholder"><span>+ Attach or take picture</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">Tags</span>
+                <div class="row wrap">
+                  <span class="tag on">basic</span>
+                  <span class="tag add">+ food</span>
+                  <span class="tag add">+ Add tag</span>
+                </div>
+              </div>
+            </div>
+            <div class="bottom-bar stack">
+              <button class="btn primary block">Save</button>
+              <div class="row">
+                <button class="btn soft grow">Save &amp; add another</button>
+                <button class="btn soft">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-05, UX-06, UX-17. <b>Other required states:</b> inline required-field errors; duplicate warning (Open existing / Add anyway); saved-without-requirement notice “Saved to library; not in Thai food yet”; offline save confirmation; unsaved-change prompt.</div>
+      </div>
+
+      <!-- F1.4 -->
+      <div class="frame">
+        <div class="frame-title">F1.4 · S8 Collection detail — entry appears by filter</div>
+        <div class="frame-sub">Dynamic membership; study/context actions live with the collection.</div>
+        <div class="phone">
+          <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+          <div class="screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Thai food</span></div>
+              <button class="icon-btn">Edit filter</button>
+            </div>
+            <div class="content">
+              <div class="row between">
+                <span class="muted">Thai vocabulary · filter: tag food</span>
+                <span class="chip">2 entries</span>
+              </div>
+              <div class="row">
+                <button class="btn primary grow">Quick revise</button>
+                <button class="btn soft grow">New course</button>
+                <button class="btn soft">+ Add</button>
+              </div>
+              <div class="divider"></div>
+              <div class="card">
+                <div class="row top">
+                  <div class="thumb">IMG</div>
+                  <div class="grow col">
+                    <div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div>
+                    <span class="small">water / liquid</span>
+                    <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row top">
+                  <div class="thumb">IMG</div>
+                  <div class="grow col">
+                    <div class="row between"><strong>ผัดไทย</strong><span class="speaker-btn">▶ TTS</span></div>
+                    <span class="small">pad thai</span>
+                    <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="wire-note">Wireframe note: just-saved entry appears immediately if its values satisfy the filter. Entries lacking the filter tag (e.g. ขอบคุณ) are visible in All Thai / search, not here.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-15, UX-13. Required states: filtered empty with explanation + Edit filter/Add entry; offline; membership updates on edit; entry tap → S10 detail/edit.</div>
+      </div>
+
+    </div>
+    <!-- F1.5 -->
+    <div class="frame">
+      <div class="frame-title">F1.5 · S3 Text capture — duplicate warning dialog</div>
+      <div class="frame-sub">Warn when same-type entry already has a key value; saving can continue.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New entry</span></div><span class="chip">Thai food · Thai vocab</span></div>
+          <div class="content dimmed tight">
+            <div class="field"><span class="field-label">Thai script <span class="req">*</span></span><div class="input strong"><span>น้ำ</span></div></div>
+            <div class="field"><span class="field-label">English <span class="req">*</span></span><div class="value-row"><div class="value-box">water</div></div></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Possible duplicate</strong></div>
+              <div class="small">An entry in <strong>Thai vocabulary</strong> already has Thai script <strong>น้ำ</strong>.</div>
+              <div class="card soft"><div class="row between"><strong>น้ำ</strong><span class="muted">water / liquid</span></div><div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div></div>
+              <button class="btn primary block">Open existing entry</button>
+              <div class="row"><button class="btn soft grow">Add anyway</button><button class="btn soft grow">Cancel</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-06, UX-17. Duplicate warning on save for text capture; Open existing / Add anyway / Cancel; non-blocking; same-type key field match (e.g. Thai script).</div>
+    </div>
+
+    <!-- F1.6 -->
+    <div class="frame">
+      <div class="frame-title">F1.6 · S3 Saved-outside notice — requirement skipped</div>
+      <div class="frame-sub">Entry saved to library; explains why it is not in targeted collection and offers one-tap fix.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="banner" style="align-items:flex-start"><div><strong>Saved to library</strong><div class="small">Not in Thai food yet — missing tag “food”.</div></div><button class="btn">View</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div></div>
+            <div class="card soft">
+              <div class="strong-title" style="font-size:12px">Want it in Thai food?</div>
+              <div class="row" style="margin-top:5px"><button class="btn sm primary">Add tag “food”</button><button class="btn sm soft">Edit entry</button></div>
+            </div>
+            <div class="wire-note">Non-blocking notice/toast after save; one-tap add missing tag updates membership immediately; dismiss keeps entry in library; banner variant on Home if user navigated away.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-05, UX-06. Saved-outside notice drawn as persistent banner + one-tap fix; saved entry remains in library and matching collections; no auto-tag without action.</div>
+    </div>
+
+    <!-- F1.7 -->
+    <div class="frame">
+      <div class="frame-title">F1.7 · S2 Capture target picker — no recent collections + New collection shortcut</div>
+      <div class="frame-sub">Empty target picker still allows entry-type capture or creating a collection inline.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip">Synced ✓</span></div>
+          <div class="content dimmed tight">
+            <div class="target-box"><div class="line1"><strong>Thai vocabulary</strong><span class="muted">entry type only</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Choose capture target</strong><button class="icon-btn">✕</button></div>
+              <div class="section-label">Recent collections</div>
+              <div class="card soft center" style="padding:14px 10px;"><div class="small muted">No recent collections yet</div><div class="muted" style="margin-top:3px">Create a collection to group entries automatically, or capture to an entry type now.</div></div>
+              <div class="section-label">Entry type only</div>
+              <div class="list-row selected"><div class="main"><strong>Thai vocabulary</strong><span class="muted">Saved to library; collection membership follows filters</span></div><span>✓</span></div>
+              <div class="list-row"><div class="main"><strong>Q&amp;A fact</strong><span class="muted">Other entry type</span></div><span>→</span></div>
+              <button class="btn primary block">+ New collection…</button>
+              <button class="btn soft block">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-04, UX-14. No recent collections state; New collection shortcut opens filter builder then returns to capture with new target selected; entry type-only selection remains available.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+        <div class="frame tablet-frame">
+          <div class="frame-title">T1 · S1 Tablet — Collect workspace + Today side by side</div>
+          <div class="frame-sub">Collection-first hierarchy preserved; Today moves beside capture instead of below.</div>
+          <div class="tablet-device">
+            <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+            <div class="tablet-screen">
+              <div class="appbar">
+                <span>Collect</span>
+                <div class="row"><span class="chip">Inbox <span class="badge">2</span></span><span class="chip good">Synced ✓</span></div>
+              </div>
+              <div class="two-pane">
+                <div class="pane">
+                  <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+                  <div class="target-box">
+                    <div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div>
+                    <div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div>
+                  </div>
+                  <div class="tile-row">
+                    <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                    <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                    <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+                  </div>
+                  <div class="tool-row">
+                    <div class="tool-chip">Collections →</div>
+                    <div class="tool-chip">New collection</div>
+                    <div class="tool-chip">Entry types</div>
+                    <div class="tool-chip">Search entries</div>
+                  </div>
+                  <div class="wire-note">Wider primary pane: capture actions, target, and collection tools remain immediately accessible and dominant. On portrait tablet the layout stacks like phone with wider max-width.</div>
+                </div>
+                <div class="pane divider-left">
+                  <div class="row between"><span class="section-label">Today</span><span class="muted">1 due · 1 paused</span></div>
+                  <div class="card strong">
+                    <div class="row between top">
+                      <div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div>
+                      <button class="btn primary">Start</button>
+                    </div>
+                    <div class="row" style="margin-top:8px"><button class="btn sm">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+                  </div>
+                  <div class="card soft">
+                    <div class="row between"><span class="small">Thai listening</span><span class="muted">Next due tomorrow 09:00</span></div>
+                  </div>
+                  <div class="notice">If more courses are due, show one primary card + “+N more due” link — same density rule as phone. Conflict/error banners span both panes above this content without hiding capture.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="note"><b>Stories:</b> UX-01, UX-02, UX-03, UX-32. Two-pane reflows to single column in portrait tablet. Capture pane always wider/dominant; Today secondary.</div>
+        </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">T1b · S2/S3 Tablet — Text capture with requirements + saved-outside notice</div>
+        <div class="frame-sub">Form left; target requirements, duplicate/saved-outside states and collection context right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New entry</span></div><span class="chip">Thai food · Thai vocabulary</span></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="field"><span class="field-label">Thai script <span class="req">*</span></span><div class="input strong"><span>น้ำ</span><span class="speaker-btn">▶ TTS</span></div></div>
+                <div class="field"><span class="field-label">Thai phonetic</span><div class="input"><span>náam</span></div></div>
+                <div class="field"><span class="field-label">English <span class="req">*</span></span><div class="value-row"><div class="value-box">water</div><button class="x-btn">✕</button></div><div class="value-row"><div class="value-box">liquid</div><button class="x-btn">✕</button></div><button class="link quiet">+ Add value</button></div>
+                <div class="field"><span class="field-label">Tags</span><div class="row wrap"><span class="tag on">basic ✕</span><span class="tag add">+ Add tag</span></div></div>
+                <div class="row"><button class="btn soft grow">Save &amp; add another</button><button class="btn primary grow">Save</button></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Target &amp; requirements</div>
+                <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+                <div class="req-card"><div class="row between"><span class="small"><strong>To appear in Thai food</strong></span><span class="chip strong">+ Add tag: food</span></div><span class="muted">Non-blocking; saved to library if skipped</span></div>
+                <div class="banner" style="align-items:flex-start"><div><strong>Saved-outside state</strong><div class="small">“Saved to library; not in Thai food yet” · Add tag food / Edit entry / Dismiss</div></div></div>
+                <div class="notice">Duplicate warning appears as centered dialog (F1.5) over the form; same Open existing / Add anyway / Cancel actions. Target picker empty state (F1.7) appears as sheet over this layout.</div>
+                <div class="wire-note">Tablet text capture keeps form and target/requirements side-by-side; no auto-apply; saved-outside notice one-tap fix updates membership immediately.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-04, UX-05, UX-06, UX-32. Tablet text capture with requirements and saved-outside notice; duplicate warning and empty target picker behave like phone F1.5–F1.7.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="home.html">← Home & first open</a> <a href="flow-2-photo-inbox.html">2 · Photo & Inbox →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

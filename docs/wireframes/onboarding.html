@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html" class="active" aria-current="page">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="onboarding">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · ONBOARDING</div>
+    <h2>Starter template → optional connections → first empty Collect workspace</h2>
+    <p>Goal: get a new user to their first entry in under a minute, understand entry types/collections lightly, and make AI/S3 setup clearly optional and skippable.</p>
+    <div class="stories">Stories: UX-31, UX-01, UX-30 · Surfaces: S20, S1, S19</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A4.1 -->
+    <div class="frame">
+      <div class="frame-title">A4.1 · S20 Onboarding — welcome + starter entry type</div>
+      <div class="frame-sub">Pick a starter template or blank; all editable later.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Welcome</span><span class="muted">1 of 2</span></div>
+          <div class="content">
+            <div class="card soft center">
+              <div class="strong-title" style="font-size:16px">Collect anything you want to remember</div>
+              <div class="small muted" style="margin-top:4px">Start with an entry type. It defines the fields for your entries — you can change or add types anytime.</div>
+            </div>
+            <div class="section-label">Starter templates</div>
+            <div class="list-row selected">
+              <div class="main"><strong>Thai vocabulary</strong><span class="muted">Thai script, phonetic, English, audio, picture · TTS-ready</span></div>
+              <span>●</span>
+            </div>
+            <div class="list-row">
+              <div class="main"><strong>Sentence / phrase</strong><span class="muted">Target text, translation, audio, notes</span></div>
+              <span>○</span>
+            </div>
+            <div class="list-row">
+              <div class="main"><strong>Q&amp;A fact</strong><span class="muted">Question, answer, source, picture</span></div>
+              <span>○</span>
+            </div>
+            <div class="list-row">
+              <div class="main"><strong>Blank entry type</strong><span class="muted">Define your own fields from scratch</span></div>
+              <span>○</span>
+            </div>
+            <div class="spacer"></div>
+            <div class="notice">Templates only prefill field names/kinds; nothing is locked. You can rename/add/remove fields later with guardrails.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary block">Continue</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31. Template selection required to continue; template descriptions explain purpose; selecting Blank opens minimal name field. Back preserves selection. No account/login step.</div>
+    </div>
+
+    <!-- A4.2 -->
+    <div class="frame">
+      <div class="frame-title">A4.2 · S20 Onboarding — optional connections (skippable)</div>
+      <div class="frame-sub">AI and S3 are clearly optional; manual collect/study works without them.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Connect services</span><span class="muted">2 of 2 · optional</span></div>
+          <div class="content">
+            <div class="card strong">
+              <div class="row between"><strong>AI provider</strong><span class="chip">Not configured</span></div>
+              <div class="small muted" style="margin:4px 0 6px">Photo OCR/translation, audio transcription, AI suggestions, AI distractors, and TTS. Bring your own OpenAI-compatible endpoint + key.</div>
+              <button class="btn soft block">Set up AI</button>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>S3 sync &amp; backup</strong><span class="chip">Not configured</span></div>
+              <div class="small muted" style="margin:4px 0 6px">Sync library, courses, and progress across devices via your own S3-compatible bucket + API credentials.</div>
+              <button class="btn soft block">Set up sync</button>
+            </div>
+            <div class="notice">Both can be skipped and configured later in Settings. Everything works locally without them; keys stay in OS secure storage and are never synced.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">If user sets one up now, inline connection form opens (A5.2/Settings fields) with Test connection; success returns here with Connected status. Skip goes straight to Collect.</div>
+          </div>
+          <div class="bottom-bar stack">
+            <button class="btn primary block">Start collecting</button>
+            <button class="btn soft block">Skip for now</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-30. Skippable; connection forms validated/tested; optional status not scolding. Auth/account not required. First landing after this is A4.3.</div>
+    </div>
+
+    <!-- A4.3 -->
+    <div class="frame">
+      <div class="frame-title">A4.3 · S1 First landing — empty Collect workspace</div>
+      <div class="frame-sub">Auto “All &lt;type&gt;” collection created; capture + empty states guide first entry.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">0</span></span><span class="chip">Synced</span></div></div>
+          <div class="content tight">
+            <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+            <div class="target-box">
+              <div class="line1"><strong>All Thai</strong><span class="muted">Thai vocabulary</span></div>
+              <span class="muted">Auto-created collection · 0 entries</span>
+            </div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-chip">Collections →</div>
+              <div class="tool-chip">New collection</div>
+              <div class="tool-chip">Entry types</div>
+              <div class="tool-chip">Inbox 0</div>
+            </div>
+            <div class="divider"></div>
+            <div class="card soft center" style="padding:14px 10px;">
+              <div class="strong-title">Add your first entry</div>
+              <div class="small muted" style="margin:3px 0 7px">Type a word, photograph a sign, or record audio.</div>
+              <div class="row wrap" style="justify-content:center"><span class="chip">Text</span><span class="chip">Photo</span><span class="chip">Audio</span></div>
+            </div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">Nothing yet</span></div>
+            <div class="card soft"><span class="small muted">After your first entries, start Quick revise or create a course here.</span></div>
+            <div class="spacer"></div>
+            <div class="wire-note">Contextual hint appears after first save (“Create a collection? Try a filter” / “Start studying”). Capture tools and target remain available/dominant; empty Today is deliberately quiet.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-01, UX-02. First landing creates “All &lt;entry type&gt;” collection; no courses yet prompts appear lightly. Settings/AI/S3 remain accessible. Contextual hints only after relevant actions, not a long tour.</div>
+    </div>
+
+  </div>
+
+    <!-- A4.4 -->
+    <div class="frame">
+      <div class="frame-title">A4.4 · S20 Onboarding — blank entry type setup</div>
+      <div class="frame-sub">Name + first field; add more fields later or continue.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Welcome</span><span class="muted">1 of 2 · blank type</span></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Entry type name <span class="req">*</span></span><div class="input strong"><span>My study notes</span></div></div>
+            <div class="card">
+              <div class="row between"><strong>Field 1</strong><span class="chip">required</span></div>
+              <div class="field" style="margin-top:5px"><span class="field-label">Label</span><div class="input"><span>Question</span></div></div>
+              <div class="field"><span class="field-label">Kind</span><div class="choice-chips"><span class="choice-chip on">Text</span><span class="choice-chip">Long text</span><span class="choice-chip">Audio</span><span class="choice-chip">Image</span><span class="choice-chip">Video</span></div></div>
+              <div class="row between" style="margin-top:4px"><span class="small">Required</span><span class="chip strong">On</span></div>
+            </div>
+            <button class="btn soft block">+ Add another field</button>
+            <div class="notice">You can rename/add/remove fields later with guardrails; start with one field to get going.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Blank template opens this minimal form; Continue requires name + at least one field label. Save creates type and proceeds to A4.2 optional connections.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Back</button><button class="btn primary grow">Continue</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-16. Blank entry type setup during onboarding; name + first field kind/required; add field; validation; later editable with guardrails.</div>
+    </div>
+
+    <!-- A4.5 -->
+    <div class="frame">
+      <div class="frame-title">A4.5 · S20 Onboarding — inline AI/S3 connection form + test result</div>
+      <div class="frame-sub">Setup opens inline in onboarding; success/failure shown before returning.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Connect AI provider</span></div><span class="muted">optional</span></div>
+          <div class="content tight">
+            <div class="seg"><span class="on">AI provider</span><span>S3 sync</span></div>
+            <div class="field"><span class="field-label">Base URL</span><div class="input strong"><span>https://api.openai.com/v1</span></div></div>
+            <div class="field"><span class="field-label">API key</span><div class="input"><span>sk-••••••••••••••••</span></div></div>
+            <div class="card good">
+              <div class="row between"><strong>Connection successful ✓</strong><span class="chip good">Connected</span></div>
+              <div class="small">Models detected/validated; key stored in OS secure storage and never synced.</div>
+            </div>
+            <div class="card bad">
+              <div class="row between"><strong>Failure state</strong><span class="chip">Error</span></div>
+              <div class="small">401 invalid key or endpoint — Retry test / Clear key. You can also skip and configure later.</div>
+            </div>
+            <div class="row"><button class="btn soft grow">Test connection</button><button class="btn primary grow">Save</button></div>
+            <button class="btn soft block">Skip for now</button>
+            <div class="wire-note">Segmented AI/S3 switches form fields (S3: endpoint/region/bucket/prefix/access/secret). Test success/failure shown inline; success returns to A4.2 with Connected status; skip returns unchanged.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-30, UX-31. Inline connection form during onboarding with test success/failure; skip allowed; keys secure; success returns with Connected status; failure does not block proceeding.</div>
+    </div>
+
+    <!-- A4.6 -->
+    <div class="frame">
+      <div class="frame-title">A4.6 · First-run reminder permission prompt</div>
+      <div class="frame-sub">Contextual opt-in for study reminders; skippable and configurable later.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Reminders</span><span class="muted">optional</span></div>
+          <div class="content">
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="glyph" style="width:36px;height:36px;margin:0 auto 8px;border:2px solid var(--line-strong);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--panel)">◔</div>
+              <div class="strong-title">Want a reminder when a course session is due?</div>
+              <div class="small muted" style="margin-top:5px">Local notifications only — no server. You can change or turn off reminders per course and in Settings.</div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small">Default reminder time</span><span class="chip strong">09:00</span></div>
+            </div>
+            <div class="row"><button class="btn primary grow">Allow notifications</button><button class="btn soft grow">Not now</button></div>
+            <div class="notice">If denied at OS level, courses still work; due sessions show on Home/Courses and Settings links to system settings.</div>
+            <div class="wire-note">Asked contextually at first course creation or onboarding completion; not forced before first entry. Permission denied state shows non-blocking explanation; local notifications only.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-31, UX-02. Reminder permission opt-in; default time; skippable; denied state non-blocking; per-course reminder still configurable in settings.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A4T · S20 Tablet — Starter templates + optional connections preview</div>
+        <div class="frame-sub">Wider template grid and a clear view that AI/S3 setup comes next and is skippable.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Welcome</span><div class="row"><span class="muted">Step 1 of 2 · starter type</span><span class="chip">Optional connections next</span></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="card soft">
+                  <div class="strong-title" style="font-size:15px">Collect anything you want to remember</div>
+                  <div class="small muted">Choose a starter entry type — all fields stay editable later.</div>
+                </div>
+                <div class="row wrap" style="gap:8px">
+                  <div class="card strong" style="flex:1 1 46%"><div class="row between"><strong>Thai vocabulary</strong><span>●</span></div><span class="muted">Thai script, phonetic, English, audio, picture · TTS-ready</span></div>
+                  <div class="card" style="flex:1 1 46%"><div class="row between"><strong>Sentence / phrase</strong><span>○</span></div><span class="muted">Target text, translation, audio, notes</span></div>
+                  <div class="card" style="flex:1 1 46%"><div class="row between"><strong>Q&amp;A fact</strong><span>○</span></div><span class="muted">Question, answer, source, picture</span></div>
+                  <div class="card" style="flex:1 1 46%"><div class="row between"><strong>Blank entry type</strong><span>○</span></div><span class="muted">Define your own fields from scratch</span></div>
+                </div>
+                <div class="notice">Templates prefill field names/kinds only; rename/add/remove later with guardrails. No account or login step.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Next (skippable)</div>
+                <div class="card">
+                  <div class="row between"><strong>AI provider</strong><span class="chip">Not configured</span></div>
+                  <span class="small muted">Photo OCR/translation, audio transcription, AI suggestions, TTS — your own OpenAI-compatible endpoint + key.</span>
+                </div>
+                <div class="card">
+                  <div class="row between"><strong>S3 sync &amp; backup</strong><span class="chip">Not configured</span></div>
+                  <span class="small muted">Sync library/courses/progress across devices via your S3-compatible bucket + credentials.</span>
+                </div>
+                <div class="wire-note">Both optional and can be skipped now; kept in Settings. Everything works locally without them; keys stay in OS secure storage and are never synced.</div>
+              </div>
+            </div>
+            <div class="bottom-bar">
+              <button class="btn soft">Skip optional setup</button>
+              <button class="btn primary grow">Continue to optional connections</button>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-31, UX-30, UX-32. Tablet onboarding uses wider template grid and previews optional connections; phone shows sequential steps A4.1/A4.2, both end at first empty Collect workspace A4.3. Connection setup never blocks first entry.</div>
+      </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">A4T2 · S20 Tablet — Blank type, inline connection &amp; reminder prompt</div>
+        <div class="frame-sub">Onboarding additions on tablet: type form left; connection test + reminder permission right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><span>Welcome · Setup</span><div class="row"><span class="muted">Blank entry type</span><span class="chip">Optional connections</span></div></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="field"><span class="field-label">Entry type name <span class="req">*</span></span><div class="input strong"><span>My study notes</span></div></div>
+                <div class="card"><div class="row between"><strong>Field 1</strong><span class="chip">required</span></div><div class="field" style="margin-top:5px"><span class="field-label">Label</span><div class="input"><span>Question</span></div></div><div class="field"><span class="field-label">Kind</span><div class="choice-chips"><span class="choice-chip on">Text</span><span class="choice-chip">Long text</span><span class="choice-chip">Audio</span><span class="choice-chip">Image</span><span class="choice-chip">Video</span></div></div></div>
+                <button class="btn soft block">+ Add another field</button>
+                <div class="row"><button class="btn soft grow">Back</button><button class="btn primary grow">Continue</button></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Inline connection form (optional)</div>
+                <div class="seg"><span class="on">AI provider</span><span>S3 sync</span></div>
+                <div class="field"><span class="field-label">Base URL</span><div class="input"><span>https://api.openai.com/v1</span></div></div>
+                <div class="field"><span class="field-label">API key</span><div class="input"><span>sk-••••••••••••••••</span></div></div>
+                <div class="card good"><strong>Connection successful ✓</strong><div class="small">Key stored secure; never synced. Failure variant: 401 error + Retry test / Clear key; skip always available.</div></div>
+                <div class="card soft"><div class="row between"><strong>Reminder permission prompt</strong><span class="chip">optional</span></div><div class="small">Default time 09:00 · Allow notifications / Not now; denied non-blocking; asked contextually at first course/onboarding.</div></div>
+                <div class="wire-note">Tablet onboarding additions mirror phone A4.4–A4.6; success returns to A4T/A4.2 with Connected status; skip returns unchanged.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-30, UX-31, UX-32. Tablet blank type setup, inline connection test success/failure, reminder permission prompt; same optional/skip/security rules as phone A4.4–A4.6.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="entry-types.html">← Entry types</a> <a href="settings-connections.html">Sync & connections →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

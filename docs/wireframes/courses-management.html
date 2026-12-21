@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses & boost — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html" class="active" aria-current="page">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="courses-mgmt">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · COURSE MANAGEMENT</div>
+    <h2>Courses list → course detail → Quick boost → session summaries</h2>
+    <p>Goal: see course status at a glance, start due sessions in one tap, inspect rules/stats/cadence, manage pause/edit/end safely, run due-only boosts without touching scheduled sessions, and read clear course/boost summaries.</p>
+    <div class="stories">Stories: UX-22, UX-24, UX-27, UX-28 · Surfaces: S12, S13, S15, S17</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A2.1 -->
+    <div class="frame">
+      <div class="frame-title">A2.1 · S12 Courses list — due / not due / paused</div>
+      <div class="frame-sub">Status obvious with text + icon; due card starts in one tap; card body opens detail.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Courses</span><button class="icon-btn">+ New course</button></div>
+          <div class="content tight">
+            <div class="section-label">Due now</div>
+            <div class="card strong">
+              <div class="row between top">
+                <div class="col grow">
+                  <span class="strong-title">Thai daily 10</span>
+                  <span class="muted">Due now · ~8 min · SRS</span>
+                  <div class="row wrap"><span class="chip">6 flashcards</span><span class="chip">4 MC</span></div>
+                </div>
+                <button class="btn primary">Start</button>
+              </div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft">Quick boost</button><span class="muted">Streak 4 · 82% recent</span></div>
+            </div>
+            <div class="section-label">Upcoming</div>
+            <div class="card">
+              <div class="row between"><div class="col"><span class="strong-title">Thai listening</span><span class="muted">Next due tomorrow 09:00 · ~5 min</span></div><span>→</span></div>
+            </div>
+            <div class="section-label">Paused</div>
+            <div class="card soft">
+              <div class="row between"><div class="col"><span class="strong-title">Thai writing</span><span class="muted">Paused · progress kept</span></div><button class="btn sm soft">Open</button></div>
+            </div>
+            <div class="wire-note">Empty state: “No courses yet” with New course and Quick revise from a collection. If multiple due, list all due cards here (Today on launch shows one + “+N more due”).</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-22. Statuses due / next due / paused; Start one-tap on due; card body → course detail. Paused cards show no Start until resumed. Course creation from collection header or New course → guided builder F4.1.</div>
+    </div>
+
+    <!-- A2.2 -->
+    <div class="frame">
+      <div class="frame-title">A2.2 · S13 Course detail — rules, cadence, stats, actions</div>
+      <div class="frame-sub">Plain-language rule summary + primary start/boost + safe management actions.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Thai daily 10</span></div>
+            <button class="icon-btn">⋯</button>
+          </div>
+          <div class="content tight">
+            <div class="card strong">
+              <div class="row between">
+                <div class="col"><span class="strong-title">Due now · ~8 min</span><span class="muted">Next due after completion · Daily at 09:00</span></div>
+                <span class="chip good">SRS</span>
+              </div>
+              <div class="row" style="margin-top:7px"><button class="btn primary grow">Start session</button><button class="btn soft">Quick boost</button></div>
+            </div>
+
+            <div class="card">
+              <div class="section-label">Rules</div>
+              <div class="small" style="margin-top:3px"><strong>6×</strong> Flashcard · Thai script → English · new cap 3</div>
+              <div class="small"><strong>4×</strong> Multiple choice · Audio → Thai script · new cap 2 · library distractors (4)</div>
+              <button class="link" style="margin-top:4px">Edit rules</button>
+            </div>
+
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Spaced repetition (FSRS)</strong></span><span class="muted">Selection strategy</span></div>
+              <div class="row between"><span class="small">Collection: All Thai · filter basic</span><span class="muted">Edit</span></div>
+              <div class="row between"><span class="small">Cadence: Daily · reminder 09:00</span><span class="muted">Ongoing</span></div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat"><div class="v">82%</div><div class="k">Recent accuracy</div></div>
+              <div class="stat"><div class="v">12</div><div class="k">Sessions</div></div>
+              <div class="stat"><div class="v">4</div><div class="k">Day streak</div></div>
+            </div>
+
+            <div class="row wrap">
+              <button class="btn soft grow">Pause</button>
+              <button class="btn soft grow">End course…</button>
+            </div>
+            <div class="notice">Pausing stops reminders and keeps all progress. Ending confirms what stops while history remains visible in course history.</div>
+            <div class="wire-note">Overflow ⋯ contains Edit rules, Pause/Resume, End course; actions mirrored contextual. Course stats/history can list recent sessions and missed items.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-22, UX-24. States: due / not due / paused (Start disabled or hidden, Resume primary); no progress yet (0% / —); offline local; AI batch note; edit reuses prefilled builder; pause/end confirmations.</div>
+    </div>
+
+    <!-- A2.3 -->
+    <div class="frame">
+      <div class="frame-title">A2.3 · S15 Quick boost sheet — due items only</div>
+      <div class="frame-sub">No rule editing; schedules remain untouched; writes due-item answers back.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai daily 10</span></div><span class="muted">Today</span></div>
+          <div class="content dimmed tight">
+            <div class="card strong"><span class="strong-title">Due now · ~8 min</span><div class="row" style="margin-top:7px"><button class="btn primary grow">Start session</button><button class="btn soft">Quick boost</button></div></div>
+            <div class="card">Rules summary…</div>
+            <div class="card soft">Progress stats…</div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Quick boost</strong><button class="icon-btn">✕</button></div>
+              <div class="card soft">
+                <div class="strong-title">Thai daily 10</div>
+                <div class="small">4 due items now · uses course rules</div>
+                <div class="muted">Due items only — no new items</div>
+              </div>
+              <div class="col">
+                <span class="section-label">Limit</span>
+                <div class="choice-chips">
+                  <span class="choice-chip on">5 min</span>
+                  <span class="choice-chip">10 min</span>
+                  <span class="choice-chip">Item count…</span>
+                </div>
+              </div>
+              <div class="notice">This boost writes answers to this course's SRS. The scheduled session is not marked complete or changed; it remains due with remaining items and new-item cap.</div>
+              <button class="btn primary block">Start boost</button>
+              <button class="btn soft block">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-24. States: zero due → sheet disabled/explained (“No due items right now”); AI distractor rule → preparing state at boost start; time/item limit; boost summary notes scheduled session unaffected.</div>
+    </div>
+
+    <!-- A2.4 -->
+    <div class="frame">
+      <div class="frame-title">A2.4 · S17 Course session summary (boost variant annotated)</div>
+      <div class="frame-sub">Confirms course progress updated; boost variant shows scheduled session unchanged.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Session complete</span><span class="chip">Thai daily 10</span></div>
+          <div class="content">
+            <div class="card soft center">
+              <div class="strong-title">Course session complete</div>
+              <div class="muted">Progress updated in this course · Next due tomorrow 09:00</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><div class="v">80%</div><div class="k">Accuracy · 4/5</div></div>
+              <div class="stat"><div class="v">7:42</div><div class="k">Time</div></div>
+              <div class="stat"><div class="v">5</div><div class="k">Answered</div></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Missed items (1)</span>
+              <div class="list-row"><div class="main"><strong>น้ำ</strong><span class="muted">water / liquid</span></div><span>View →</span></div>
+            </div>
+            <div class="notice"><strong>Boost variant:</strong> title “Quick boost complete”; note “Scheduled session unchanged — still due with remaining items and new-item slots.” Cleared and missed items listed.</div>
+            <div class="wire-note">Early exit: partial summary + Resume/Discard for quick sessions; course sessions keep answered progress and can resume. Time-budget end notes ended cleanly after current question.</div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar stack">
+            <button class="btn primary block">Done</button>
+            <button class="btn soft block">Back to Today</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-27. Course summary states progress updated and next due; boost variant states scheduled session unaffected; missed items tappable; early-exit resume prompt for course sessions.</div>
+    </div>
+
+  </div>
+
+    <!-- A2.5 -->
+    <div class="frame">
+      <div class="frame-title">A2.5 · S14 Course edit — prefilled builder + dirty cancel</div>
+      <div class="frame-sub">Editing reuses guided builder with existing rules/schedule prefilled; leaving dirty confirms.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Edit course · Rules</span></div><span class="muted">2 of 3</span></div>
+          <div class="content dimmed tight">
+            <div class="row wrap"><span class="chip">1 Content ✓</span><span class="muted">—</span><span class="chip strong">2 Rules</span><span class="muted">—</span><span class="chip">3 Study plan</span></div>
+            <div class="card strong"><div class="row between"><strong>≡ Flashcard · 6/session</strong><span class="chip">new 3</span></div><div class="small muted">Thai script → English</div></div>
+            <div class="card"><div class="row between"><strong>≡ Multiple choice · 4/session</strong><span class="chip">new 2</span></div><div class="small muted">Audio (random) → Thai script</div></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Discard changes?</strong></div>
+              <div class="small">You changed the MC quota from 4 to 6 and added a rule. Existing course schedule and progress will stay unchanged if you discard.</div>
+              <div class="row"><button class="btn soft grow">Keep editing</button><button class="btn danger grow">Discard</button></div>
+              <button class="btn primary block">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-21, UX-22. Edit mode prefilled with current collection/filter/rules/plan; dirty cancel confirms; schedule edits apply from next slot; saved changes keep existing progress.</div>
+    </div>
+
+    <!-- A2.6 -->
+    <div class="frame">
+      <div class="frame-title">A2.6 · S13 Pause / Resume / End course confirmations</div>
+      <div class="frame-sub">State callout sheet: pause keeps progress/reminders off; end states history retained.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Course confirmations</span><span class="muted">states</span></div>
+          <div class="content tight">
+            <div class="card strong">
+              <div class="strong-title">Pause “Thai daily 10”?</div>
+              <div class="small" style="margin:4px 0">Reminders stop and no sessions become due until you resume. All progress, history, and rules are kept.</div>
+              <div class="row"><button class="btn sm primary">Pause course</button><button class="btn sm soft">Cancel</button></div>
+            </div>
+            <div class="card soft">
+              <div class="strong-title">Resume course</div>
+              <div class="small">Resume is immediate (no confirmation). If due items exist, course shows Due now; otherwise next cadence slot applies.</div>
+            </div>
+            <div class="card bad">
+              <div class="strong-title">End “Thai daily 10”?</div>
+              <div class="small" style="margin:4px 0">Ending stops all future sessions and reminders. Past sessions, stats, and SRS history remain visible in course history; this cannot be resumed.</div>
+              <div class="row"><button class="btn sm danger">End course</button><button class="btn sm soft">Cancel</button></div>
+            </div>
+            <div class="wire-note">Pause from detail/list; End from detail overflow. Confirmation copy distinguishes reversible pause vs irreversible end. No hidden progress deletion.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-22. Pause confirm states reminders stop/progress kept; Resume immediate; End confirm states future sessions stop/history retained/irreversible.</div>
+    </div>
+
+    <!-- A2.7 -->
+    <div class="frame">
+      <div class="frame-title">A2.7 · S14 Study plan — end date &amp; session goal picker states</div>
+      <div class="frame-sub">Optional end condition with date picker or session-count stepper.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit course · Study plan</span></div><span class="muted">3 of 3</span></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">End condition</span>
+              <div class="choice-chips"><span class="choice-chip">Ongoing</span><span class="choice-chip on">End date</span><span class="choice-chip">Session goal</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><span class="small"><strong>End date</strong></span><span class="chip strong">Mar 31, 2027</span></div>
+              <div class="row between" style="margin-top:5px"><span class="muted">Weekday</span><span class="muted">Weekend</span></div>
+              <div class="row wrap" style="margin-top:4px"><span class="chip">Mon</span><span class="chip">Tue</span><span class="chip">Wed</span><span class="chip">Thu</span><span class="chip">Fri</span><span class="chip">Sat</span><span class="chip">Sun</span></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft grow">Cancel</button><button class="btn sm primary grow">Set date</button></div>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Session goal variant</strong></span><span class="stepper"><span>−</span><span>20 sessions</span><span>+</span></span></div>
+              <div class="muted">Course ends after 20 completed sessions; paused/missed days do not count.</div>
+            </div>
+            <div class="notice">End condition optional; summary updates (“Ends Mar 31” or “20 sessions”). Editing applies from next slot; past history retained.</div>
+            <div class="wire-note">Date picker uses platform picker; invalid past date disabled. Ongoing default. Session goal counts completed scheduled sessions, not boosts.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Back</button><button class="btn primary grow">Save course</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-21. End date picker/session goal states; optional ongoing default; summary updates; past dates disabled; applies from next slot.</div>
+    </div>
+
+    <!-- A2.8 -->
+    <div class="frame">
+      <div class="frame-title">A2.8 · S13 Course history / weak-items detail</div>
+      <div class="frame-sub">Recent sessions, accuracy trend, weak entries; tap through to entry detail.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai daily 10</span></div><span class="chip">History</span></div>
+          <div class="content tight">
+            <div class="stat-row">
+              <div class="stat"><div class="v">82%</div><div class="k">Recent accuracy</div></div>
+              <div class="stat"><div class="v">12</div><div class="k">Sessions</div></div>
+              <div class="stat"><div class="v">4</div><div class="k">Day streak</div></div>
+            </div>
+            <div class="card soft">
+              <div class="section-label">Accuracy trend</div>
+              <div class="row" style="align-items:flex-end; gap:3px; height:44px; margin-top:5px">
+                <i style="width:12px;height:18px;background:var(--line);display:block"></i><i style="width:12px;height:26px;background:var(--line);display:block"></i><i style="width:12px;height:22px;background:var(--line);display:block"></i><i style="width:12px;height:32px;background:var(--line-strong);display:block"></i><i style="width:12px;height:28px;background:var(--line);display:block"></i><i style="width:12px;height:36px;background:var(--line-strong);display:block"></i>
+              </div>
+              <span class="muted">Last 6 sessions (illustrative bars)</span>
+            </div>
+            <div class="field"><span class="field-label">Weak items (2)</span>
+              <div class="list-row"><div class="main"><strong>น้ำ</strong><span class="muted">English recall · 2 lapses · due soon</span></div><span>→</span></div>
+              <div class="list-row"><div class="main"><strong>ขอบคุณ</strong><span class="muted">Audio → Thai script · 1 lapse</span></div><span>→</span></div>
+            </div>
+            <div class="field"><span class="field-label">Recent sessions</span>
+              <div class="list-row"><span class="small">Today · 5 answered · 80% · 7:42</span><span>→</span></div>
+              <div class="list-row"><span class="small">Yesterday · 10 answered · 90% · 9:05</span><span>→</span></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Weak items tap opens entry detail; session row could open summary/history detail. Stats local/synced; no server analytics.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-27, UX-22. Course history/weak-items detail; recent sessions, accuracy trend, weak entries tappable; stats stored locally/synced; no server analytics.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A2T · S12/S13 Tablet — Courses list + selected course detail two-pane</div>
+        <div class="frame-sub">Keep due/upcoming/paused list visible beside selected course rules, stats, and actions.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar">
+              <span>Courses</span>
+              <div class="row"><button class="btn sm primary">+ New course</button></div>
+            </div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">Due now</div>
+                <div class="list-row selected">
+                  <div class="main"><strong>Thai daily 10</strong><span class="muted">Due now · ~8 min · SRS</span></div>
+                  <button class="btn sm primary">Start</button>
+                </div>
+                <div class="section-label">Upcoming</div>
+                <div class="list-row">
+                  <div class="main"><strong>Thai listening</strong><span class="muted">Next due tomorrow 09:00 · ~5 min</span></div>
+                  <span>→</span>
+                </div>
+                <div class="section-label">Paused</div>
+                <div class="list-row">
+                  <div class="main"><strong>Thai writing</strong><span class="muted">Paused · progress kept</span></div>
+                  <span>→</span>
+                </div>
+                <div class="notice">Due card has one-tap Start; selecting a card shows detail on right. Empty state offers New course / Quick revise from collection.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between">
+                  <div class="col"><span class="strong-title" style="font-size:14px">Thai daily 10</span><span class="muted">Due now · ~8 min · Spaced repetition (FSRS)</span></div>
+                  <span class="chip good">SRS</span>
+                </div>
+                <div class="row"><button class="btn primary grow">Start session</button><button class="btn soft">Quick boost</button><button class="btn soft">Edit rules</button></div>
+                <div class="card">
+                  <div class="section-label">Rules</div>
+                  <div class="small"><strong>6×</strong> Flashcard · Thai script → English · new cap 3</div>
+                  <div class="small"><strong>4×</strong> Multiple choice · Audio → Thai script · new cap 2 · library distractors (4)</div>
+                </div>
+                <div class="card soft">
+                  <div class="row between"><span class="small">Collection: All Thai · filter basic</span><span class="muted">Edit</span></div>
+                  <div class="row between"><span class="small">Cadence: Daily · reminder 09:00</span><span class="muted">Ongoing</span></div>
+                </div>
+                <div class="stat-row">
+                  <div class="stat"><div class="v">82%</div><div class="k">Recent accuracy</div></div>
+                  <div class="stat"><div class="v">12</div><div class="k">Sessions</div></div>
+                  <div class="stat"><div class="v">4</div><div class="k">Day streak</div></div>
+                </div>
+                <div class="row wrap"><button class="btn soft grow">Pause</button><button class="btn soft grow">End course…</button></div>
+                <div class="wire-note">Same pause/end/edit confirmations and boost/summary rules as phone A2.1–A2.4. Selecting paused/upcoming updates right pane with appropriate primary action (Resume / Start disabled).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-22, UX-24, UX-32. Tablet courses page pairs list and selected detail; due/not-due/paused statuses, one-tap Start, boost sheet, and management confirmations remain identical to phone.</div>
+      </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">A2T2 · S14 Tablet — Course edit + end-condition picker</div>
+        <div class="frame-sub">Rules/builder left; study plan with end date/session goal right; dirty-cancel dialog.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit course · Thai daily 10</span></div><div class="row"><button class="btn sm soft">Cancel</button><button class="btn sm primary">Save changes</button></div></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="row between"><span class="section-label">Rules (prefilled)</span><button class="btn sm soft">+ Add rule</button></div>
+                <div class="card strong"><div class="row between"><strong>≡ Flashcard · 6/session</strong><span class="chip">new 3</span></div><div class="small muted">Thai script → English · combine</div></div>
+                <div class="card"><div class="row between"><strong>≡ Multiple choice · 4/session</strong><span class="chip">new 2</span></div><div class="small muted">Audio (random) → Thai script · library distractors</div></div>
+                <div class="notice">Editing reuses guided builder; changes apply from next slot; existing progress kept. Dirty cancel opens “Discard changes?” dialog (A2.5) with Keep editing / Discard / Save changes.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Study plan</div>
+                <div class="field"><span class="field-label">Selection strategy</span><div class="list-row selected"><div class="main"><strong>Spaced repetition (FSRS)</strong><span class="muted">Default</span></div><span>●</span></div></div>
+                <div class="field"><span class="field-label">End condition</span><div class="choice-chips"><span class="choice-chip">Ongoing</span><span class="choice-chip on">End date</span><span class="choice-chip">Session goal</span></div></div>
+                <div class="card"><div class="row between"><strong>End date</strong><span class="chip strong">Mar 31, 2027</span></div><div class="row wrap" style="margin-top:5px"><span class="chip">Mon</span><span class="chip">Tue</span><span class="chip">Wed</span><span class="chip">Thu</span><span class="chip">Fri</span><span class="chip">Sat</span><span class="chip">Sun</span></div><div class="row" style="margin-top:5px"><button class="btn sm soft grow">Cancel</button><button class="btn sm primary grow">Set date</button></div></div>
+                <div class="card soft"><div class="row between"><span class="small"><strong>Session goal variant</strong></span><span class="stepper"><span>−</span><span>20 sessions</span><span>+</span></span></div><div class="muted">Counts completed scheduled sessions; boosts/missed days don't count.</div></div>
+                <div class="wire-note">Pause/End confirmations follow phone A2.6; date picker platform control; past dates disabled.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-21, UX-22, UX-32. Tablet course edit with rules left/plan right; dirty-cancel dialog; end date/session goal picker; changes apply next slot and keep progress.</div>
+      </div>
+
+      <div class="frame tablet-frame">
+        <div class="frame-title">A2T3 · S13 Tablet — Course history + weak items</div>
+        <div class="frame-sub">Stats/trend and weak items left; recent sessions/selected detail right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai daily 10 · History</span></div><span class="chip">SRS</span></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="stat-row"><div class="stat"><div class="v">82%</div><div class="k">Recent accuracy</div></div><div class="stat"><div class="v">12</div><div class="k">Sessions</div></div><div class="stat"><div class="v">4</div><div class="k">Day streak</div></div></div>
+                <div class="card soft"><div class="section-label">Accuracy trend</div><div class="row" style="align-items:flex-end; gap:4px; height:54px; margin-top:6px"><i style="width:14px;height:22px;background:var(--line);display:block"></i><i style="width:14px;height:30px;background:var(--line);display:block"></i><i style="width:14px;height:26px;background:var(--line);display:block"></i><i style="width:14px;height:38px;background:var(--line-strong);display:block"></i><i style="width:14px;height:34px;background:var(--line);display:block"></i><i style="width:14px;height:44px;background:var(--line-strong);display:block"></i></div></div>
+                <div class="field"><span class="field-label">Weak items (2)</span><div class="list-row selected"><div class="main"><strong>น้ำ</strong><span class="muted">English recall · 2 lapses · due soon</span></div><span>→</span></div><div class="list-row"><div class="main"><strong>ขอบคุณ</strong><span class="muted">Audio → Thai script · 1 lapse</span></div><span>→</span></div></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Recent sessions</div>
+                <div class="list-row selected"><div class="main"><strong>Today · 5 answered</strong><span class="muted">80% · 7:42 · 1 missed</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>Yesterday · 10 answered</strong><span class="muted">90% · 9:05 · 1 missed</span></div><span>→</span></div>
+                <div class="card soft"><div class="section-label">Selected: Today</div><div class="small" style="margin-top:4px">Missed: น้ำ (English recall). Tap weak item/entry to open detail; session summary can open read-only.</div></div>
+                <div class="wire-note">Stats local/synced; no server analytics. Weak-item definition from lapses/low stability annotated.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-27, UX-22, UX-32. Tablet course history/weak items two-pane; tappable weak entries/recent sessions; same data and privacy as phone A2.8.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="audio-capture.html">← Audio capture</a> <a href="entry-types.html">Entry types →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

@@ -30,6 +30,10 @@ Users capture words, sentences, facts, images, and audio; enrich them with AI su
 ### 1.2 Platform and data ownership
 
 - Mobile-first Expo/React Native app (Android and iOS).
+- **Explicit device targets:**
+  - **Phone portrait** — canonical compact layout.
+  - **Folding phones — Samsung Galaxy Z Fold 6 and later (book-style inward-folding phones)** — both cover display and unfolded inner display, with continuous state across fold/unfold and window resizing.
+  - **Tablets** — landscape adaptive layouts; portrait tablet falls back to the single-column phone hierarchy with wider max-width.
 - **Personal multi-device** usage in v1: one person, multiple devices sharing a library through S3 sync.
 - No app-operated server, account system, or subscription.
 - User supplies:
@@ -393,6 +397,18 @@ Settings hold an S3-compatible endpoint/region/bucket/prefix plus API credential
 - Course sessions never repeat the same entry × direction within one session unless rules intentionally target different directions/values.
 - In-progress quick sessions survive interruption and can be resumed or discarded.
 
+### 4.12 Foldable phones (Galaxy Z Fold 6+)
+
+Target: **Samsung Galaxy Z Fold 6 and newer book-style foldables** (plus similar large foldables where feasible). Layout adapts to available window width rather than device model; the same library and state are available on the cover and inner displays.
+
+- **Cover display (compact):** narrow/tall phone-class width; uses the phone single-column hierarchy and capture-first order. Verify no horizontal overflow, clipped controls, or truncated critical labels at the narrowest supported width (approx. 360dp-class) including large text.
+- **Unfolded inner display (medium/adaptive):** near-square/tablet-class width; when enough width exists, use two-pane layouts where they reduce navigation or scrolling — Home Collect + Today, photo canvas + drafts, collections hub + selected collection, rule editor + live preview, conflict list + diff detail — and keep focused study sessions centered at a comfortable max-width. If the window is constrained, fall back to single-column phone hierarchy with wider max-width.
+- **Fold/unfold & window-resize continuity:** folding/unfolding, rotating, or entering multi-window is a window-size change, not navigation. Preserve current screen, scroll position, form/draft values, open sheets/dialogs (repositioned/expanded as needed), in-progress capture and draft selection, and study-session state (current question, reveal/answer state, timer, undo availability, answered progress). No reload or lost edits; back stack preserved.
+- **Keyboard/IME:** keyboard-driven resizing keeps the focused field visible; forms scroll; bottom sheets adapt or become centered dialogs when height/width changes.
+- **Capture interruption:** if camera/recording is interrupted by fold/unfold or system lifecycle, preserve already-captured media/draft or present clear recovery; never silently lose recorded audio, photo, or draft.
+- **Postures:** half-folded/Flex Mode is treated in v1 as a constrained window using the same responsive rules (controls remain reachable; no special split layout). Dedicated Flex Mode dual-half layouts (e.g. camera preview top/controls bottom, study prompt top/controls bottom) are deferred.
+- **Testing:** verify on Galaxy Z Fold 6+ cover and unfolded displays (or equivalent resizable Android emulator/window sizes) for fold/unfold mid-session, mid-capture, mid-rule-edit, with open sheets/dialogs, large text, rotation, and multi-window resizing.
+
 ---
 
 ## 5. Key workflows
@@ -690,6 +706,15 @@ As a new user, I want a short setup path, so that I can start capturing quickly.
 - Offer starter entry type or blank; create first collection; optional AI and S3 setup steps with skip.
 - Guide to capture first entry and start a quick session or course.
 
+### Epic 9 — Foldable & adaptive devices
+
+**US-9.1 Foldable continuity and layouts**
+As a foldable phone user, I want the app to adapt smoothly between the cover and inner displays and preserve my state, so I can collect and study comfortably in either form.
+- Cover display uses compact single-column phone hierarchy; unfolded inner display uses adaptive two-pane/centered layouts when width allows and falls back cleanly when constrained.
+- Folding/unfolding, rotating, or multi-window resizing preserves screen, scroll, form/draft values, open sheets/dialogs, capture selections, and session state (question, reveal/answer, timer, undo, answered progress) without reload.
+- Camera/audio capture interruption by fold or lifecycle preserves captured media/draft or offers clear recovery; half-folded posture uses responsive fallback in v1.
+- Large text/accessibility states remain usable on both displays; verified on Galaxy Z Fold 6+ cover/unfolded (or equivalent resizable emulator).
+
 ---
 
 ## 7. Lightweight data shapes (appendix)
@@ -863,5 +888,6 @@ Conflicts compare the local and remote versions of the same entity; resolution i
 - Sharing/publishing collections or courses.
 - Bulk edit / merge-duplicates screen.
 - Client-side end-to-end encryption for S3 sync (payload envelope kept encryption-ready).
+- Dedicated Flex Mode dual-half layouts (camera/study split) for half-folded foldables — v1 treats half-folded posture as a constrained responsive window.
 - Additional selection strategies and distractor rules (semantic/confusable/rule-based); cycle strategies beyond basic rotation/shuffle.
 - Web app/desktop-specific features beyond Expo universal basics.

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldable target — Galaxy Z Fold 6+ — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html" class="active" aria-current="page">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="foldable">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 4 · FOLDABLE TARGET</div>
+    <h2>Foldable phones — Samsung Galaxy Z Fold 6+ (cover + unfolded inner display)</h2>
+    <p>Goal: treat book-style folding phones as a specific target. Layout responds to available window width: the cover display uses the compact single-column phone hierarchy; the unfolded inner display uses adaptive two-pane layouts where they reduce navigation/scrolling and keeps focused study sessions centered. Folding/unfolding, rotation, and multi-window resizing are window-size changes that preserve state without reload. Half-folded/Flex Mode uses the responsive fallback in v1; dedicated dual-half layouts are deferred.</p>
+    <div class="stories">Stories: UX-33, UX-32, UX-01, UX-04, UX-07, UX-15, UX-20, UX-25, UX-29 · Surfaces: S1, S2, S4, S7/S8, S14, S16, S18, S19</div>
+  </div>
+
+  <h2 class="device-heading">Cover display — compact phone-like <span class="tagline">narrow/tall · ~360dp-class</span></h2>
+  <div class="frames">
+
+    <!-- FD1 -->
+    <div class="frame">
+      <div class="frame-title">FD1 · Cover display Home — populated, compact</div>
+      <div class="frame-sub">Phone hierarchy preserved at narrowest target width; capture + collection tools dominant.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>Cover · ● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Collect</span><span class="chip good">Synced ✓</span></div>
+          <div class="content tight">
+            <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+            <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+            <div class="tile-row">
+              <div class="capture-tile"><div class="glyph">T</div>Text</div>
+              <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+              <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+            </div>
+            <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Inbox <span class="badge">2</span></div></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="section-label">Today</span><span class="muted">1 due · 1 paused</span></div>
+            <div class="card strong">
+              <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div><button class="btn primary">Start</button></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm soft">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+            </div>
+            <div class="card soft"><div class="row between"><span class="small">Thai listening</span><span class="muted">Next due tomorrow 09:00</span></div></div>
+            <div class="wire-note">Cover display narrow-width test: 3 capture tiles fit; tool chips wrap; no horizontal overflow/clipped actions; Today compact below capture. Large-text variant verified in XA1. Unfold → FD4 keeps same state/scroll.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-01, UX-02. Cover display uses phone hierarchy; capture/collection dominant; compact Today; test narrowest width + large text; folding/unfolding preserves Home state.</div>
+    </div>
+
+    <!-- FD2 -->
+    <div class="frame">
+      <div class="frame-title">FD2 · Cover display Text capture — fold/unfold continuity</div>
+      <div class="frame-sub">Draft values, focus, scroll, requirements preserved across fold/unfold; IME keeps field visible.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>Cover · ● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New entry</span></div><span class="chip">Thai food</span></div>
+          <div class="content tight">
+            <div class="req-card"><div class="row between"><span class="small"><strong>To appear in Thai food</strong></span><span class="chip strong">+ Add tag: food</span></div></div>
+            <div class="field"><span class="field-label">Thai script <span class="req">*</span></span><div class="input strong"><span>น้ำ</span><span class="speaker-btn">▶ TTS</span></div></div>
+            <div class="field"><span class="field-label">English <span class="req">*</span></span><div class="value-row"><div class="value-box">water</div><button class="x-btn">✕</button></div><div class="value-row"><div class="value-box">liquid</div><button class="x-btn">✕</button></div><button class="link quiet">+ Add value</button></div>
+            <div class="field"><span class="field-label">Tags</span><div class="row wrap"><span class="tag on">basic ✕</span><span class="tag add">+ food</span></div></div>
+            <div class="card soft">
+              <div class="small"><strong>Continuity:</strong> unfolding keeps this draft, cursor/focus, scroll, target, and requirement state; form becomes two-pane FD3. Rotating/multi-window behaves the same. No reload.</div>
+            </div>
+            <div class="wire-note">Keyboard/IME resizing keeps focused field visible; form scrolls; bottom sheet/dialog repositions or becomes centered dialog when unfolded. Capture target picker preserves selection.</div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-04, UX-05, UX-06. Cover text capture continuity: preserve values/focus/scroll/requirements across fold/unfold/rotation; IME behavior; unfolded equivalent is FD3/tablet text capture layout.</div>
+    </div>
+
+    <!-- FD3 -->
+    <div class="frame">
+      <div class="frame-title">FD3 · Cover display Study session — fold mid-question</div>
+      <div class="frame-sub">Revealed flashcard state; folding preserves card, reveal, timer, undo, answered progress.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>Cover · ● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>08:57</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="min-height:190px; text-align:left; align-items:stretch;">
+              <div class="row between"><span class="thai sm">น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+              <div class="divider"></div>
+              <span class="section-label">Answer</span>
+              <div class="strong-title" style="font-size:16px">water / liquid</div>
+              <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Fold/unfold mid-question keeps current card, revealed state, timer, undo availability, and answered progress; unfolded session reflows to centered FD8 without reload.</div>
+          </div>
+          <div class="bottom-bar"><div class="grade-bar" style="flex:1"><div class="grade">Again</div><div class="grade">Hard</div><div class="grade">Good</div><div class="grade">Easy</div></div></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-25. Cover session mid-question state; fold/unfold/rotation preserves state; no reload or lost grades; unfolded layout centered FD8.</div>
+    </div>
+
+  </div>
+
+  <h2 class="device-heading">Unfolded inner display — adaptive two-pane / centered <span class="tagline">near-square · width-driven</span></h2>
+  <div class="frames">
+
+    <!-- FD4 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD4 · Unfolded Home — Collect + Today two-pane</div>
+      <div class="frame-sub">Same Home state as FD1, reflowed; constrained width falls back to single-column phone hierarchy.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Collect</span><div class="row"><span class="chip">Inbox <span class="badge">2</span></span><span class="chip good">Synced ✓</span></div></div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="row between"><span class="section-label">Next capture target</span><button class="link">Change</button></div>
+              <div class="target-box"><div class="line1"><strong>Thai food</strong><span class="muted">Thai vocabulary</span></div><div class="row wrap"><span class="chip">tag: food</span><span class="muted">2 entries match</span></div></div>
+              <div class="tile-row">
+                <div class="capture-tile"><div class="glyph">T</div>Text</div>
+                <div class="capture-tile"><div class="glyph">▣</div>Photo</div>
+                <div class="capture-tile"><div class="glyph">◉</div>Audio</div>
+              </div>
+              <div class="tool-row"><div class="tool-chip">Collections →</div><div class="tool-chip">New collection</div><div class="tool-chip">Entry types</div><div class="tool-chip">Search entries</div></div>
+              <div class="wire-note">Unfolded Home places Today beside wider Collect pane; same state/scroll as cover FD1 preserved across fold/unfold. If window is narrow/constrained, fall back to cover hierarchy with wider max-width.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="section-label">Today</span><span class="muted">1 due · 1 paused</span></div>
+              <div class="card strong">
+                <div class="row between top"><div class="col grow"><span class="strong-title">Thai daily 10</span><span class="muted">Due now · ~8 min · SRS</span></div><button class="btn primary">Start</button></div>
+                <div class="row" style="margin-top:8px"><button class="btn sm">Quick boost</button><span class="muted">6 flashcard · 4 MC</span></div>
+              </div>
+              <div class="card soft"><div class="row between"><span class="small">Thai listening</span><span class="muted">Next due tomorrow 09:00</span></div></div>
+              <div class="notice">Banners span both panes above content without hiding capture; one primary due card + “+N more due”.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-01–03. Unfolded Home two-pane; fold/unfold preserves state/scroll; constrained width falls back to phone hierarchy.</div>
+    </div>
+
+    <!-- FD5 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD5 · Unfolded Photo review — canvas + drafts side-by-side</div>
+      <div class="frame-sub">Same capture/selection state preserved when unfolding from phone review; per-region work inline.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Photo · Review drafts</span></div><span class="chip">Thai food</span></div>
+          <div class="two-pane wide-left">
+            <div class="pane">
+              <div class="photo-box" style="height:230px"><span class="ph-label">photo placeholder · menu/sign</span><div class="region" style="left:18px; top:42px;"><span class="num">1</span>ผัดไทย</div><div class="region" style="right:22px; top:86px;"><span class="num">2</span>ต้มยำ</div><div class="region" style="left:52px; bottom:24px;"><span class="num">3</span>ส้มตำ</div></div>
+              <div class="row between"><span class="muted">Tap region to toggle · drag to add region</span><span class="row"><span class="chip">Select all</span><span class="chip">Clear</span></span></div>
+              <div class="req-card"><div class="row between"><span class="small"><strong>To appear in Thai food</strong> · tag: food</span><span class="chip strong">Apply to 3 drafts</span></div></div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><span class="section-label">Selected drafts (3)</span><span class="chip">All selected</span></div>
+              <div class="draft selected"><span class="checkbox checked">✓</span><div class="grow col"><div class="row between"><strong>Draft 1 · region 1</strong><span class="muted">Crop ✓</span></div><div class="row wrap"><span class="chip">Thai: ผัดไทย</span><span class="chip">English: pad thai</span></div></div></div>
+              <div class="draft selected"><span class="checkbox checked">✓</span><div class="grow col"><div class="row between"><strong>Draft 2 · region 2</strong><span class="muted">Crop ✓</span></div><div class="row wrap"><span class="chip">Thai: ต้มยำ</span><span class="chip">English: tom yum</span></div></div></div>
+              <div class="draft selected"><span class="checkbox checked">✓</span><div class="grow col"><div class="row between"><strong>Draft 3 · region 3</strong><span class="muted">Crop ✓</span></div><div class="row wrap"><span class="chip">Thai: ส้มตำ</span><span class="chip">English: som tam</span></div></div></div>
+              <div class="wire-note">Cover uses single-column phone review; unfolding keeps selected regions/drafts, edits, processing/loading state, and scroll; side-by-side layout is width-driven and collapses if constrained.</div>
+            </div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary grow">Save selected (3)</button><button class="btn soft">Keep in Inbox</button><button class="btn soft">Discard</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-07–09. Unfolded photo review side-by-side; same state preserved from cover single-column review; linked selection/per-region loading unchanged.</div>
+    </div>
+
+    <!-- FD6 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD6 · Unfolded Library — collections hub + selected collection</div>
+      <div class="frame-sub">Unfolded two-pane; selected collection/filter/scroll preserved from cover push navigation.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Library</span><div class="row"><span class="chip">Search entries &amp; tags</span><button class="icon-btn">New collection</button><button class="icon-btn">Entry types</button></div></div>
+          <div class="two-pane">
+            <div class="pane">
+              <div class="row between"><span class="section-label">Collections</span><span class="muted">3 collections</span></div>
+              <div class="list-row"><div class="main"><strong>All Thai</strong><span class="muted">3 entries · Thai vocabulary</span></div><span>→</span></div>
+              <div class="list-row selected"><div class="main"><strong>Thai food</strong><span class="muted">2 entries · tag: food</span></div><span>✓</span></div>
+              <div class="list-row"><div class="main"><strong>Thai with pictures</strong><span class="muted">2 entries · Picture present</span></div><span>→</span></div>
+              <div class="notice">Cover uses push navigation; unfolding preserves selected collection, filter, search, and scroll. Two-pane collapses to single column if window width shrinks.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="row between"><div class="col"><span class="strong-title" style="font-size:14px">Thai food</span><span class="muted">Thai vocabulary · filter: tag food · 2 entries</span></div><button class="icon-btn">Edit filter</button></div>
+              <div class="row"><button class="btn primary grow">Quick revise</button><button class="btn soft grow">New course</button><button class="btn soft">+ Add entry</button></div>
+              <div class="card"><div class="row top"><div class="thumb">IMG</div><div class="grow col"><div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div><span class="small">water / liquid</span><div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div></div></div></div>
+              <div class="card"><div class="row top"><div class="thumb">IMG</div><div class="grow col"><div class="row between"><strong>ผัดไทย</strong><span class="speaker-btn">▶ TTS</span></div><span class="small">pad thai</span><div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-13–15. Unfolded library two-pane preserves selected collection/filter/scroll from cover push navigation; collapses cleanly when constrained.</div>
+    </div>
+
+    <!-- FD7 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD7 · Unfolded Rule editor — fields + live preview side-by-side</div>
+      <div class="frame-sub">Step, field values, preview, and scroll preserved across fold/unfold.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New course · Edit rule 2 of 2</span></div><span class="muted">Step 2 Rules</span></div>
+          <div class="content tight" style="padding-bottom:0"><div class="row wrap" style="gap:5px"><span class="chip">1 Content</span><span class="muted">—</span><span class="chip strong">2 Rules</span><span class="muted">—</span><span class="chip">3 Study plan</span></div></div>
+          <div class="two-pane equal" style="padding-top:8px">
+            <div class="pane">
+              <div class="field"><span class="field-label">Modality</span><div class="seg"><span>Flashcard</span><span class="on">Multiple choice</span></div></div>
+              <div class="field"><span class="field-label">Prompt fields</span><div class="input"><span>≡ Audio clip</span><span class="row"><span class="chip strong">random ▾</span><button class="x-btn">✕</button></span></div></div>
+              <div class="field"><span class="field-label">Answer fields</span><div class="input"><span>≡ Thai script</span><button class="x-btn">✕</button></div></div>
+              <div class="row" style="gap:8px"><div class="field grow"><span class="field-label">Quota / session</span><div class="stepper"><span>−</span><span>4</span><span>+</span></div></div><div class="field grow"><span class="field-label">New-item cap</span><div class="stepper"><span>−</span><span>2</span><span>+</span></div></div></div>
+              <div class="field"><span class="field-label">Distractors</span><div class="choice-chips"><span class="choice-chip">Library</span><span class="choice-chip">Collection</span><span class="choice-chip on">AI batch</span><span class="choice-chip">Count 4</span></div><span class="muted">Prepared at session start · fallback library</span></div>
+            </div>
+            <div class="pane divider-left">
+              <div class="preview-box">
+                <div class="row between"><span class="preview-label">Live preview · real matching entry</span><span class="muted">น้ำ</span></div>
+                <div class="row" style="gap:7px"><span class="waveform"><i style="height:6px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:5px"></i><i style="height:12px"></i></span><span class="speaker-btn">▶ audio clip</span></div>
+                <div class="small"><strong>What does this mean?</strong></div>
+                <div class="row wrap"><span class="chip">water / liquid</span><span class="chip">thank you</span><span class="chip">fire</span><span class="chip">pad thai</span></div>
+              </div>
+              <div class="notice">Cover shows stacked editor with expandable preview; unfolding keeps current step, field values, preview, validation state, and scroll. Preview remains visible/expandable while editing.</div>
+            </div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save rule</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-20–21. Unfolded rule builder side-by-side preview; continuity of step/fields/preview/scroll across fold/unfold; constrained width falls back to stacked layout.</div>
+    </div>
+
+    <!-- FD8 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD8 · Unfolded Study session — centered content</div>
+      <div class="frame-sub">Same mid-question state as FD3; centered comfortable max-width, not split.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>08:57</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script → English</span></div>
+          </div>
+          <div class="tablet-session-content">
+            <div class="session-col">
+              <div class="prompt-card" style="min-height:200px; text-align:left; align-items:stretch;">
+                <div class="row between"><span class="thai sm">น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+                <div class="divider"></div>
+                <span class="section-label">Answer</span>
+                <div class="strong-title" style="font-size:18px">water / liquid</div>
+                <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+              </div>
+              <div class="grade-bar"><div class="grade">Again</div><div class="grade">Hard</div><div class="grade">Good</div><div class="grade">Easy</div></div>
+              <span class="muted center">Same card/reveal/timer/undo/answered state preserved from cover FD3; no split panes for study.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-25, UX-27. Unfolded session stays centered at comfortable max-width; fold/unfold preserves current question/reveal/timer/undo/answered progress; grade controls reachable.</div>
+    </div>
+
+    <!-- FD9 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD9 · Unfolded Conflict review — list + diff detail</div>
+      <div class="frame-sub">Same conflict selected and resolution state preserved when unfolding from cover review.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Unfolded · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Resolve conflicts</span></div><span class="chip warn">2 pending</span></div>
+          <div class="two-pane">
+            <div class="pane">
+              <span class="section-label">Conflicts</span>
+              <div class="list-row selected"><div class="main"><strong>Entry · น้ำ</strong><span class="muted">English / Picture changed</span></div><span>1 of 2</span></div>
+              <div class="list-row"><div class="main"><strong>Course rule · Thai daily 10</strong><span class="muted">MC quota 4 vs 6</span></div><span>2 of 2</span></div>
+              <button class="btn soft block">Apply to all 2 conflicts…</button>
+              <div class="notice">Cover uses one-record-at-a-time review; unfolding preserves selected conflict, scroll, and any pending resolution choice. Non-conflicting records already synced.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="card strong">
+                <div class="row between"><div class="col"><span class="section-label">Entry</span><span class="strong-title">น้ำ</span></div><span class="chip">Thai vocabulary</span></div>
+                <div class="divider"></div>
+                <div class="diff-grid">
+                  <div class="diff-col"><div class="who"><span>This phone</span><span class="muted">10:02</span></div><div class="val">English: water</div><div class="val">Picture: —</div></div>
+                  <div class="diff-col winner"><div class="who"><span>Tablet</span><span class="muted">10:05</span></div><div class="val">English: water / liquid</div><div class="val">Picture: crop of sign</div></div>
+                </div>
+                <div class="muted" style="margin-top:5px">Unchanged: Thai script · phonetic · audio · tags</div>
+              </div>
+              <div class="row wrap"><button class="btn grow">Keep local</button><button class="btn grow">Keep remote</button><button class="btn grow">Keep both</button></div>
+              <div class="row between"><span class="muted">1 of 2 unresolved</span><button class="btn primary">Next conflict →</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-29. Unfolded conflict review two-pane preserves selected conflict/resolution/scroll from cover; per-record and apply-to-all behavior identical.</div>
+    </div>
+
+    <!-- FD10 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">FD10 · Foldable continuity &amp; half-folded posture state callout</div>
+      <div class="frame-sub">Planning state sheet: transitions, interruption recovery, IME, multi-window, Flex Mode fallback.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Foldable states · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><span>Foldable state logic</span><span class="muted">planning callout</span></div>
+          <div class="content tight">
+            <div class="row wrap" style="gap:8px">
+              <div class="card strong" style="flex:1 1 46%">
+                <div class="strong-title">Cover ↔ Unfolded</div>
+                <div class="small">Window-size change, not navigation. Preserve screen/back stack, scroll, form/draft values, open sheets/dialogs, capture selections/processing, session state. No reload.</div>
+              </div>
+              <div class="card" style="flex:1 1 46%">
+                <div class="strong-title">Half-folded / Flex Mode (v1)</div>
+                <div class="small">Treated as constrained responsive window; controls remain reachable; no special dual-half layout in v1 (deferred future candidate: prompt top/controls bottom or camera split).</div>
+              </div>
+              <div class="card" style="flex:1 1 46%">
+                <div class="strong-title">Camera / audio interruption</div>
+                <div class="small">If fold/lifecycle interrupts capture: preserve captured media/draft or show clear recovery; never silently lose recording/photo/draft. Processing state resumes/queues in Inbox.</div>
+              </div>
+              <div class="card" style="flex:1 1 46%">
+                <div class="strong-title">IME / rotation / multi-window</div>
+                <div class="small">Keyboard keeps focused field visible; forms scroll; sheets become centered dialogs when appropriate. Rotation and multi-window resizing use same width-driven rules; test narrowest width + large text.</div>
+              </div>
+            </div>
+            <div class="wire-note">Testing matrix: Galaxy Z Fold 6+ cover + unfolded displays (or resizable Android emulator/window sizes), fold/unfold mid-session, mid-capture, mid-rule-edit, with open sheet/dialog, large text, rotation, multi-window. Android configuration-change handling preserves app state.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-33, UX-32. Continuity/posture state sheet; v1 handles fold/unfold/rotation/multi-window and half-folded responsive fallback; Flex Mode dual-half layouts deferred.</div>
+    </div>
+
+  </div>
+</section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="accessibility.html">← Accessibility & tablet portrait</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

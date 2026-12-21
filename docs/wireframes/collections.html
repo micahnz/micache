@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections & browsing — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html" class="active" aria-current="page">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="collections">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · COLLECTIONS &amp; BROWSING</div>
+    <h2>Discover, browse, filter, search and edit collections and entries</h2>
+    <p>Goal: make collections first-class browsing objects. The user can see all collections with live counts and filter summaries, browse a collection's entries, understand why an entry is or isn't included, create/edit live filters with previews, search the whole library, inspect/edit entries, and manage collections safely.</p>
+    <div class="stories">Stories: UX-13, UX-14, UX-15, UX-16, UX-17, UX-18, UX-05 · Surfaces: S7, S8, S9, S10</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- C1 -->
+    <div class="frame">
+      <div class="frame-title">C1 · S7 Collections hub — populated (phone)</div>
+      <div class="frame-sub">Collection cards show live counts, filter summaries, and context actions.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <span>Library</span>
+            <div class="row"><button class="icon-btn">New collection</button></div>
+          </div>
+          <div class="content tight">
+            <div class="input placeholder"><span>Search entries &amp; tags</span><span class="muted">All entries</span></div>
+            <div class="row between"><span class="section-label">Collections</span><span class="muted">3 collections · live filters</span></div>
+
+            <div class="card">
+              <div class="row between"><div class="col"><span class="strong-title">All Thai</span><span class="muted">Thai vocabulary · no filter · 3 entries</span></div><span>→</span></div>
+            </div>
+            <div class="card strong">
+              <div class="row between"><div class="col"><span class="strong-title">Thai food</span><span class="muted">Thai vocabulary · tag: food · 2 entries</span></div><span>✓</span></div>
+              <div class="row" style="margin-top:6px"><button class="btn sm primary">Quick revise</button><button class="btn sm soft">New course</button><button class="btn sm soft">Open →</button></div>
+            </div>
+            <div class="card">
+              <div class="row between"><div class="col"><span class="strong-title">Thai with pictures</span><span class="muted">Thai vocabulary · Picture present · 2 entries</span></div><span>→</span></div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="list-row"><div class="main"><strong>All entries</strong><span class="muted">Search and filter across library</span></div><span>→</span></div>
+            <div class="row between">
+              <button class="btn soft grow">Entry types</button>
+              <button class="btn soft grow">+ New collection</button>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Card tap opens Collection detail (C3). Quick revise opens remembered setup sheet (F3.1); New course opens guided builder (F4.1). Entry types opens A3.1.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-13, UX-15. States: multiple collections; long list; search active; offline; collection with zero entries (C4); new collection opens C5. Live counts and filter summaries update automatically.</div>
+    </div>
+
+    <!-- C2 -->
+    <div class="frame">
+      <div class="frame-title">C2 · S7 Collections hub — no collections yet (entries exist)</div>
+      <div class="frame-sub">Explains the live-filter model and offers immediate collection creation.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <span>Library</span>
+            <div class="row"><button class="icon-btn">New collection</button></div>
+          </div>
+          <div class="content">
+            <div class="input placeholder"><span>Search entries &amp; tags</span><span class="muted">All entries</span></div>
+            <div class="card soft">
+              <div class="row between"><strong>3 entries in your library</strong><span class="chip">All Thai</span></div>
+              <span class="muted">Every entry still appears in All entries and search.</span>
+            </div>
+            <div class="card strong center" style="padding:20px 12px;">
+              <div class="strong-title">No collections yet</div>
+              <div class="small muted" style="margin:4px 0 10px">Collections are saved filters over your library — entries appear automatically when they match.</div>
+              <button class="btn primary block">New collection</button>
+              <div class="row" style="margin-top:6px"><button class="btn soft grow">Open All entries</button></div>
+            </div>
+            <div class="notice">Example: create “Thai with pictures” with the condition “Picture has at least one value”. Existing entries with pictures appear immediately.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">No existing collections; library has entries. Entry creation is still reachable from launch; tapping All entries opens C7/search.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-13, UX-14. Distinguishes “entries exist but no collections” from fresh empty library (C2b). Empty state explains live filters and offers New collection + All entries.</div>
+    </div>
+
+    <!-- C2b -->
+    <div class="frame">
+      <div class="frame-title">C2b · S7 Collections hub — fresh empty library</div>
+      <div class="frame-sub">Empty library still keeps collection tools accessible; guides first capture/import.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <span>Library</span>
+            <div class="row"><button class="icon-btn">New collection</button></div>
+          </div>
+          <div class="content">
+            <div class="input placeholder"><span>Search entries &amp; tags</span></div>
+            <div class="card strong center" style="padding:20px 12px;">
+              <div class="strong-title">Your library is empty</div>
+              <div class="small muted" style="margin:4px 0 10px">Add an entry first, then create a collection filter to group entries automatically.</div>
+              <button class="btn primary block">Add first entry</button>
+              <div class="row" style="margin-top:6px"><button class="btn soft grow">Import CSV / JSON</button></div>
+            </div>
+            <div class="row between">
+              <button class="btn soft grow">Entry types</button>
+              <button class="btn soft grow">New collection (empty)</button>
+            </div>
+            <div class="notice">Creating a collection from an empty library is allowed; its filter builder preview shows “0 matching entries” until entries exist.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">This is the post-onboarding first-visit Collection hub state (A4.3 shows Collect launch empty state).</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-13, UX-31. Fresh library focus is capture/import first; New collection remains available but warns/explains zero matches. Import/export flow is A6.</div>
+    </div>
+
+    <!-- C3 -->
+    <div class="frame">
+      <div class="frame-title">C3 · S8 Collection detail — browsing entries (phone)</div>
+      <div class="frame-sub">Header filter explanation + quick actions + browsable entry list with previews.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Thai food</span></div>
+            <button class="icon-btn">Edit filter</button>
+          </div>
+          <div class="content tight">
+            <div class="row between">
+              <span class="muted">Thai vocabulary · filter: tag food</span>
+              <span class="chip">2 entries</span>
+            </div>
+            <div class="row">
+              <button class="btn primary grow">Quick revise</button>
+              <button class="btn soft grow">New course</button>
+              <button class="btn soft">+ Add</button>
+            </div>
+            <div class="input placeholder"><span>Search in Thai food</span><span class="muted">Sort: Recent</span></div>
+            <div class="divider"></div>
+
+            <div class="card">
+              <div class="row top">
+                <div class="thumb">IMG</div>
+                <div class="grow col">
+                  <div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div>
+                  <span class="small">water / liquid</span>
+                  <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row top">
+                <div class="thumb">IMG</div>
+                <div class="grow col">
+                  <div class="row between"><strong>ผัดไทย</strong><span class="speaker-btn">▶ TTS</span></div>
+                  <span class="small">pad thai</span>
+                  <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="wire-note">Long-list state: search field and sort live inside the collection; entry row tap opens C8. Membership updates immediately when entry field values/tags change. Search/sort within collection is a wireframe proposal to confirm in UX plan.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-15, UX-05. States: populated; scrolled/long list; offline local browsing; empty filtered set (C4); entry deleted/tag removed removes card. Filter summary remains visible/editable.</div>
+    </div>
+
+    <!-- C4 -->
+    <div class="frame">
+      <div class="frame-title">C4 · S8 Collection detail — filtered empty / membership explanation</div>
+      <div class="frame-sub">Shows why nothing matches and offers filter/edit/add actions.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Thai drinks</span></div>
+            <button class="icon-btn">Edit filter</button>
+          </div>
+          <div class="content">
+            <div class="row between">
+              <span class="muted">Thai vocabulary · filter: tag drinks</span>
+              <span class="chip">0 entries</span>
+            </div>
+            <div class="row">
+              <button class="btn primary grow">Quick revise</button>
+              <button class="btn soft grow">New course</button>
+              <button class="btn soft">+ Add</button>
+            </div>
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="strong-title">No entries have tag “drinks” yet</div>
+              <div class="small muted" style="margin:4px 0 8px">3 entries exist in Thai vocabulary, but none match this filter.</div>
+              <div class="row wrap" style="justify-content:center"><span class="chip">Add tag: drinks</span><span class="chip">Edit filter</span></div>
+            </div>
+            <div class="card soft">
+              <span class="small"><strong>Example entry not in this collection</strong></span>
+              <div class="row between" style="margin-top:4px"><span><strong>น้ำ</strong> · water / liquid</span><span class="chip">food, basic</span></div>
+              <span class="muted">Open entry (C8) to add tag “drinks”, or add a new entry targeted here.</span>
+            </div>
+            <button class="btn soft block">View all Thai entries</button>
+            <div class="spacer"></div>
+            <div class="wire-note">Quick revise / New course disabled or explained for empty collection; editing filter may remove/loosen condition. Add entry opens S3 with target Thai drinks and requirement hint for tag drinks.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-15, UX-05. Empty state must explain the filter, not just “no data”; distinguish empty filter from empty library. Entry “not in collection” hint helps teach live-filter behavior.</div>
+    </div>
+
+    <!-- C5 -->
+    <div class="frame">
+      <div class="frame-title">C5 · S9 Filter builder — create collection with live preview</div>
+      <div class="frame-sub">Structured condition rows + live match count and sample entries.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">✕</button><span>New collection</span></div>
+            <button class="link">Save</button>
+          </div>
+          <div class="content tight">
+            <div class="field">
+              <span class="field-label">Name <span class="req">*</span></span>
+              <div class="input strong"><span>Thai with pictures</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Entry type</span>
+              <div class="input"><span>Thai vocabulary</span><span class="link quiet">Change</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Filter conditions</span>
+              <div class="card">
+                <div class="row between">
+                  <span class="chip strong">Field</span>
+                  <span class="small">Picture</span>
+                </div>
+                <div class="row between" style="margin-top:6px">
+                  <span class="small">has at least one value</span>
+                  <button class="x-btn">✕</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row between">
+                  <span class="chip strong">Tags</span>
+                  <span class="small">all of</span>
+                </div>
+                <div class="row wrap" style="margin-top:6px">
+                  <span class="tag on">food ✕</span>
+                  <span class="tag add">+ tag</span>
+                  <button class="x-btn">✕</button>
+                </div>
+              </div>
+              <button class="btn soft block">+ Add condition</button>
+              <div class="row wrap">
+                <span class="chip">Tags all/any/none</span>
+                <span class="chip">Field present</span>
+                <span class="chip">Value match</span>
+                <span class="chip">Text search</span>
+              </div>
+            </div>
+            <div class="preview-box">
+              <div class="row between"><span class="preview-label">Live preview</span><span class="chip good">2 matching entries</span></div>
+              <div class="row wrap"><span class="chip">น้ำ</span><span class="chip">ผัดไทย</span></div>
+              <div class="muted">Updates as conditions change · sample 2 entries</div>
+            </div>
+            <div class="wire-note">Zero matches state: preview shows “0 matching entries” warning in amber with condition hint; Save still allowed but explained. No conditions = all entries of the entry type.</div>
+          </div>
+          <div class="bottom-bar">
+            <button class="btn soft">Cancel</button>
+            <button class="btn primary grow">Save collection</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-14. Condition types: tags all/any/none, field presence, value match, text search. Live count/sample local/instant. Save requires name + entry type; cancel with unsaved changes confirms.</div>
+    </div>
+
+    <!-- C6 -->
+    <div class="frame">
+      <div class="frame-title">C6 · S9 Filter builder — edit &amp; entry-type change guardrail</div>
+      <div class="frame-sub">Changing type warns that existing filter conditions cannot carry over.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Edit collection</span></div>
+            <button class="link">Save</button>
+          </div>
+          <div class="content tight dimmed">
+            <div class="field"><span class="field-label">Name</span><div class="input strong"><span>Thai food</span></div></div>
+            <div class="field"><span class="field-label">Entry type</span><div class="input"><span>Thai vocabulary</span><span class="link quiet">Change</span></div></div>
+            <div class="card"><div class="row between"><span class="chip strong">Tags</span><span class="small">all of</span></div><div class="row wrap" style="margin-top:6px"><span class="tag on">food ✕</span><span class="tag add">+ tag</span></div></div>
+            <div class="preview-box"><div class="row between"><span class="preview-label">Live preview</span><span class="chip good">2 matching entries</span></div><div class="row wrap"><span class="chip">น้ำ</span><span class="chip">ผัดไทย</span></div></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Change entry type?</strong></div>
+              <div class="small">Changing from <strong>Thai vocabulary</strong> to another type will clear this collection's filter conditions because fields differ.</div>
+              <div class="notice">The collection name stays, but it will match all entries of the new type until you add new conditions. Saved quick-revision/course rules referencing old fields may need editing.</div>
+              <button class="btn primary block">Change type &amp; clear filter</button>
+              <button class="btn soft block">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-14, UX-09 (dirty guard). States: adding/removing conditions with live preview; rename; type-change warning (above); leaving with unsaved conditions prompts Save/Discard/Cancel; referencing rules flagged when fields change/disappear.</div>
+    </div>
+
+    <!-- C7 -->
+    <div class="frame">
+      <div class="frame-title">C7 · All entries / global search — active results</div>
+      <div class="frame-sub">Search + filter chips across library, with save-current-view-as-collection.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>All entries</span></div>
+            <button class="icon-btn">Save as collection</button>
+          </div>
+          <div class="content tight">
+            <div class="input strong"><span>water</span><span class="muted">Clear</span></div>
+            <div class="row wrap">
+              <span class="tag on">Type: Thai vocabulary ✕</span>
+              <span class="tag on">Tag: food ✕</span>
+              <span class="tag add">+ Filter</span>
+            </div>
+            <div class="row between"><span class="muted">1 matching entry</span><span class="muted">3 total in library</span></div>
+            <div class="card">
+              <div class="row top">
+                <div class="thumb">IMG</div>
+                <div class="grow col">
+                  <div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div>
+                  <span class="small">water / liquid</span>
+                  <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span><span class="tag">In: Thai food, Thai with pictures</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="notice">“Save as collection” opens the filter builder with these search/filters prefilled and asks for a name.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Filter chips mirror filter-builder conditions; typing searches fields + tags across all types unless a type filter is applied. Entry tap opens C8. Results show collection membership.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-18, UX-14. States: active search/filter; results across multiple entry types (if no type filter); saving current view creates a collection via C5 with prefilled conditions; offline local search instant.</div>
+    </div>
+
+    <!-- C7b -->
+    <div class="frame">
+      <div class="frame-title">C7b · All entries / global search — no results</div>
+      <div class="frame-sub">Explain active filters and offer clear/recovery actions.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>All entries</span></div>
+            <span class="muted">0 results</span>
+          </div>
+          <div class="content">
+            <div class="input strong"><span>drinks</span><span class="muted">Clear</span></div>
+            <div class="row wrap">
+              <span class="tag on">Type: Thai vocabulary ✕</span>
+              <span class="tag on">Tag: food ✕</span>
+              <span class="tag add">+ Filter</span>
+            </div>
+            <div class="card strong center" style="padding:18px 12px;">
+              <div class="strong-title">No entries match “drinks”</div>
+              <div class="small muted" style="margin:4px 0 10px">Try clearing a filter or search term, or add a new entry.</div>
+              <button class="btn primary block">Clear filters</button>
+              <div class="row" style="margin-top:6px"><button class="btn soft grow">Add entry</button></div>
+            </div>
+            <div class="notice">Filter summary explains what is excluding results; collection membership is not changed.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">No-results state; search field focused/keyboard state can be annotated separately.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-18. No-results state never looks like empty library; distinguishes filters/search from collection filters. Clear filters restores all entries.</div>
+    </div>
+
+    <!-- C8 -->
+    <div class="frame">
+      <div class="frame-title">C8 · S10 Entry detail/edit — directly editable</div>
+      <div class="frame-sub">Multi-value fields, media, TTS, tags, and collection membership in one screen.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Edit entry</span></div>
+            <button class="link">Done</button>
+          </div>
+          <div class="content tight">
+            <div class="row between"><span class="chip">Thai vocabulary</span><span class="muted">Saved · local</span></div>
+            <div class="field">
+              <span class="field-label">Thai script <span class="req">*</span></span>
+              <div class="input strong"><span>น้ำ</span><span class="speaker-btn">▶ TTS</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Thai phonetic</span>
+              <div class="input"><span>náam</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">English <span class="req">*</span></span>
+              <div class="value-row"><div class="value-box">water</div><button class="x-btn">✕</button></div>
+              <div class="value-row"><div class="value-box">liquid</div><button class="x-btn">✕</button></div>
+              <button class="link quiet">+ Add value</button>
+            </div>
+            <div class="field">
+              <span class="field-label">Audio clip</span>
+              <div class="input"><span>▶ 0:01 · clip-water.m4a</span><span class="link quiet">Replace</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Picture</span>
+              <div class="input"><span>[thumb] crop of sign</span><span class="link quiet">Replace</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Tags</span>
+              <div class="row wrap"><span class="tag on">food ✕</span><span class="tag on">basic ✕</span><span class="tag add">+ Add tag</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Also in collections</span>
+              <div class="row wrap"><span class="chip">All Thai</span><span class="chip">Thai food</span><span class="chip">Thai with pictures</span></div>
+              <span class="muted">Membership updates automatically from tags/fields</span>
+            </div>
+            <div class="row between"><button class="btn danger sm">Delete entry</button><span class="muted">Tap Done to save</span></div>
+          </div>
+          <div class="bottom-bar">
+            <button class="btn soft">Cancel</button>
+            <button class="btn primary grow">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-17. Direct edit screen; ordered multi-value rows; media/TTS inline; membership informational; Save/Done with unsaved-change guard (C8c), duplicate warning (C8b), delete confirmation (C8c).</div>
+    </div>
+
+    <!-- C8b -->
+    <div class="frame">
+      <div class="frame-title">C8b · S10 Entry edit — duplicate warning dialog</div>
+      <div class="frame-sub">Warn when same-type entry already has a key value; keep saving possible.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit entry</span></div><button class="link">Done</button></div>
+          <div class="content tight dimmed">
+            <div class="field"><span class="field-label">Thai script</span><div class="input strong"><span>น้ำ</span></div></div>
+            <div class="field"><span class="field-label">English</span><div class="value-row"><div class="value-box">water</div></div></div>
+            <div class="field"><span class="field-label">Tags</span><div class="row wrap"><span class="tag on">food ✕</span></div></div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Possible duplicate</strong></div>
+              <div class="small">An entry in <strong>Thai vocabulary</strong> already has Thai script <strong>น้ำ</strong>.</div>
+              <div class="card soft">
+                <div class="row between"><strong>น้ำ</strong><span class="muted">water / liquid</span></div>
+                <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+              </div>
+              <button class="btn primary block">Open existing entry</button>
+              <div class="row"><button class="btn soft grow">Add anyway</button><button class="btn soft grow">Cancel</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-17, UX-06. Duplicate warning is non-blocking: Open existing / Add anyway / Cancel. Triggered on save when key field (e.g. Thai script) matches same entry type; not a hard error.</div>
+    </div>
+
+    <!-- C8c -->
+    <div class="frame">
+      <div class="frame-title">C8c · S10 Entry edit — unsaved &amp; delete guard callouts</div>
+      <div class="frame-sub">State callout sheet showing confirmation dialogs; not one simultaneous screen.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Entry guard dialogs</span><span class="muted">states</span></div>
+          <div class="content">
+            <div class="card strong">
+              <div class="strong-title">Unsaved changes</div>
+              <div class="small" style="margin:4px 0 6px">Save changes to น้ำ before leaving?</div>
+              <div class="row wrap"><button class="btn sm primary">Save</button><button class="btn sm soft">Discard</button><button class="btn sm soft">Cancel</button></div>
+            </div>
+            <div class="card bad">
+              <div class="strong-title">Delete entry “น้ำ”?</div>
+              <div class="small" style="margin:4px 0 6px">This removes the entry and its values from the library, 3 matching collections, and future sessions. Course history snapshots may remain. This cannot be undone.</div>
+              <div class="row wrap"><button class="btn sm danger">Delete entry</button><button class="btn sm soft">Cancel</button></div>
+            </div>
+            <div class="card soft">
+              <span class="small"><strong>Also required:</strong> deleting a media value or removing a value from a field is immediate within the dirty draft until Save/Cancel; discarding restores original values.</span>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Unsaved dialog appears when navigating back with edits; delete confirm states consequences and cannot be undone. Dialog buttons follow consistent order: cancel secondary last/right-localized as appropriate.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-17, UX-14 (typical destructive confirmations). Dialogs state consequences; delete action in C8 opens Delete confirmation; unsaved guard triggers on back/Cancel.</div>
+    </div>
+
+    <!-- C9a -->
+    <div class="frame">
+      <div class="frame-title">C9a · S7/S9 Collection actions sheet</div>
+      <div class="frame-sub">Manage a collection from library/detail without changing its entries directly.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai food</span></div><button class="icon-btn">Edit filter</button></div>
+          <div class="content dimmed tight">
+            <div class="row"><button class="btn primary grow">Quick revise</button><button class="btn soft grow">New course</button></div>
+            <div class="card"><strong>น้ำ</strong> · water / liquid</div>
+            <div class="card"><strong>ผัดไทย</strong> · pad thai</div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Thai food</strong><button class="icon-btn">✕</button></div>
+              <div class="list-row"><span>Rename collection</span><span>→</span></div>
+              <div class="list-row"><span>Edit filter</span><span>→</span></div>
+              <div class="list-row"><span>Duplicate collection</span><span>→</span></div>
+              <div class="list-row" style="border-color:var(--bad-line);color:var(--bad-line)"><span>Delete collection…</span><span>→</span></div>
+              <button class="btn soft block">Cancel</button>
+              <div class="muted">Renaming or deleting a collection never changes entries in the library.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-13/UX-14 (proposed collection management). Entry in overflow/menu on collection card/detail. Product confirmation: these management actions are proposed for v1; rename/duplicate have no data risk, delete only removes saved filter.</div>
+    </div>
+
+    <!-- C9b -->
+    <div class="frame">
+      <div class="frame-title">C9b · S7 Delete collection confirmation</div>
+      <div class="frame-sub">Delete removes the saved filter only; entries stay untouched.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Library</span><span class="muted">Thai food</span></div>
+          <div class="content dimmed tight">
+            <div class="card strong"><div class="row between"><div class="col"><span class="strong-title">Thai food</span><span class="muted">Thai vocabulary · tag: food · 2 entries</span></div><span>✓</span></div></div>
+            <div class="card"><strong>All Thai</strong> · 3 entries</div>
+            <div class="card"><strong>Thai with pictures</strong> · 2 entries</div>
+          </div>
+          <div class="sheet-wrap center">
+            <div class="sheet dialog">
+              <div class="sheet-head"><strong>Delete collection “Thai food”?</strong></div>
+              <div class="small">This removes the saved filter only. The 2 matching entries stay in your library and other collections.</div>
+              <div class="notice">Courses or quick sessions created from this collection are not deleted automatically; any course using it may need a new target collection.</div>
+              <div class="row"><button class="btn soft grow">Cancel</button><button class="btn danger grow">Delete collection</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-13/UX-14. Confirmation reassures entries are untouched; mentions courses referencing the collection so deletion isn't surprising. If unused by courses, omit the course warning.</div>
+    </div>
+
+  </div>
+
+    <!-- C10 -->
+    <div class="frame">
+      <div class="frame-title">C10 · S9 Save current search as collection — prefilled builder</div>
+      <div class="frame-sub">Search/filter state carried into filter builder; name prompt; live preview.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Save as collection</span></div><button class="link">Save</button></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Name <span class="req">*</span></span><div class="input strong"><span>Water entries with pictures</span></div></div>
+            <div class="field"><span class="field-label">Entry type</span><div class="input"><span>Thai vocabulary</span><span class="link quiet">Change</span></div></div>
+            <div class="field"><span class="field-label">Prefilled conditions from search/filters</span>
+              <div class="card"><div class="row between"><span class="chip strong">Text search</span><span class="small">“water”</span><button class="x-btn">✕</button></div></div>
+              <div class="card"><div class="row between"><span class="chip strong">Tags</span><span class="small">all of</span><button class="x-btn">✕</button></div><div class="row wrap" style="margin-top:5px"><span class="tag on">food ✕</span><span class="tag add">+ tag</span></div></div>
+              <div class="card"><div class="row between"><span class="chip strong">Field</span><span class="small">Picture has at least one value</span><button class="x-btn">✕</button></div></div>
+              <button class="btn soft block">+ Add condition</button>
+            </div>
+            <div class="preview-box"><div class="row between"><span class="preview-label">Live preview</span><span class="chip good">1 matching entry</span></div><div class="row wrap"><span class="chip">น้ำ</span></div><div class="muted">Updates as conditions change</div></div>
+            <div class="wire-note">From filtered All entries (C7) Save as collection opens this prefilled builder; user can edit conditions before saving; cancel returns to results without saving.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save collection</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-14, UX-18. Prefilled builder from current search/filters; live preview; name required; conditions editable; cancel leaves search results unchanged.</div>
+    </div>
+
+    <!-- C11 -->
+    <div class="frame">
+      <div class="frame-title">C11 · S8 Collection detail — search/sort controls (proposed)</div>
+      <div class="frame-sub">In-collection search active + sort sheet; flagged as proposed UX addition.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>All Thai</span></div><button class="icon-btn">Edit filter</button></div>
+          <div class="content dimmed tight">
+            <div class="row between"><span class="muted">Thai vocabulary · 3 entries</span><span class="chip">3 entries</span></div>
+            <div class="input strong"><span>Search in All Thai</span><span class="muted">Sort: Recent ▾</span></div>
+            <div class="card"><strong>น้ำ</strong> · water / liquid</div>
+            <div class="card"><strong>ขอบคุณ</strong> · thank you</div>
+            <div class="card"><strong>ผัดไทย</strong> · pad thai</div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Sort entries</strong><button class="icon-btn">✕</button></div>
+              <div class="list-row selected"><span>Recently added / edited</span><span>✓</span></div>
+              <div class="list-row"><span>Alphabetical by key field</span><span>→</span></div>
+              <div class="list-row"><span>Entry type order</span><span>→</span></div>
+              <div class="notice">Search filters current collection results only; clearing restores all matching entries. Sort/search choices are local view preferences, not saved to collection filter.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-15 (proposed). Search/sort within collection; local view-only preferences; flagged in review as proposal to confirm in UX plan.</div>
+    </div>
+
+    <!-- C12 -->
+    <div class="frame">
+      <div class="frame-title">C12 · S9 Filter builder — zero-match warning frame</div>
+      <div class="frame-sub">Live count 0 with amber warning; Save still allowed with explanation.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>New collection</span></div><button class="link">Save</button></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Name <span class="req">*</span></span><div class="input strong"><span>Thai drinks</span></div></div>
+            <div class="field"><span class="field-label">Entry type</span><div class="input"><span>Thai vocabulary</span></div></div>
+            <div class="field"><span class="field-label">Conditions</span>
+              <div class="card"><div class="row between"><span class="chip strong">Tags</span><span class="small">all of</span><button class="x-btn">✕</button></div><div class="row wrap" style="margin-top:5px"><span class="tag on">drinks ✕</span><span class="tag add">+ tag</span></div></div>
+              <button class="btn soft block">+ Add condition</button>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>0 matching entries</strong><span class="chip warn">Check filter</span></div>
+              <div class="small">3 entries exist in Thai vocabulary, but none have tag “drinks”. You can still save this collection and add matching entries later.</div>
+            </div>
+            <div class="preview-box"><div class="row between"><span class="preview-label">Live preview</span><span class="chip warn">0 matches</span></div><div class="muted">Sample entries appear when conditions match</div></div>
+            <div class="wire-note">Zero-match warning visible live; Save allowed with explanation; collection empty state later explains filter (C4); preview updates instantly on condition changes.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save collection</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-14, UX-15. Explicit zero-match frame: warning names condition and library count; saving allowed; links to empty collection behavior C4.</div>
+    </div>
+
+    <!-- C13 -->
+    <div class="frame">
+      <div class="frame-title">C13 · S10 Entry edit — media picker / record / replace states</div>
+      <div class="frame-sub">Action sheet for audio/image/video values; record & replace flows.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit entry</span></div><button class="link">Done</button></div>
+          <div class="content dimmed tight">
+            <div class="field"><span class="field-label">Picture</span><div class="input"><span>[thumb] crop of sign</span><span class="link quiet">Replace</span></div></div>
+            <div class="field"><span class="field-label">Audio clip</span><div class="input"><span>▶ 0:01 · clip-water.m4a</span><span class="link quiet">Replace</span></div></div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Picture · add/replace</strong><button class="icon-btn">✕</button></div>
+              <div class="list-row"><span>Take photo</span><span>→</span></div>
+              <div class="list-row"><span>Choose from Photos</span><span>→</span></div>
+              <div class="list-row"><span>Choose from Files</span><span>→</span></div>
+              <div class="list-row"><span>Remove current picture</span><span>→</span></div>
+              <button class="btn soft block">Cancel</button>
+              <div class="notice">Audio picker: Record audio / Choose file / Replace / Remove. Record opens same A1.1 recorder and attaches clip. Removing value stays in dirty draft until Done/Cancel; permission denied shows recovery.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-17. Media picker/record/replace/remove for image/audio/video fields; platform pickers/permissions; dirty draft semantics; video preview/playback annotated.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">T3 · S7/S8 Tablet — Library two-pane: collections + selected collection</div>
+        <div class="frame-sub">Collections hub and collection detail share one screen; selection updates the detail pane.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar">
+              <span>Library</span>
+              <div class="row"><span class="chip">Search entries &amp; tags</span><button class="icon-btn">New collection</button><button class="icon-btn">Entry types</button></div>
+            </div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="row between"><span class="section-label">Collections</span><span class="muted">3 collections</span></div>
+                <div class="list-row"><div class="main"><strong>All Thai</strong><span class="muted">3 entries · Thai vocabulary</span></div><span>→</span></div>
+                <div class="list-row selected"><div class="main"><strong>Thai food</strong><span class="muted">2 entries · tag: food</span></div><span>✓</span></div>
+                <div class="list-row"><div class="main"><strong>Thai with pictures</strong><span class="muted">2 entries · Picture present</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>All entries</strong><span class="muted">Search across library</span></div><span>→</span></div>
+                <div class="notice">Creating a collection opens the same live-preview filter builder as a focused panel/sheet (T8). Empty collection state explains the filter + offers Edit filter / Add entry.</div>
+                <div class="wire-note">Left pane hub shows live counts/filter summaries. Selecting a collection updates right pane without navigation. Collection actions sheet (C9a) opens from overflow/context.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between">
+                  <div class="col"><span class="strong-title" style="font-size:14px">Thai food</span><span class="muted">Thai vocabulary · filter: tag food · 2 entries</span></div>
+                  <button class="icon-btn">Edit filter</button>
+                </div>
+                <div class="row">
+                  <button class="btn primary grow">Quick revise</button>
+                  <button class="btn soft grow">New course</button>
+                  <button class="btn soft">+ Add entry</button>
+                </div>
+                <div class="card">
+                  <div class="row top">
+                    <div class="thumb">IMG</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div>
+                      <span class="small">water / liquid</span>
+                      <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="row top">
+                    <div class="thumb">IMG</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>ผัดไทย</strong><span class="speaker-btn">▶ TTS</span></div>
+                      <span class="small">pad thai</span>
+                      <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="wire-note">Detail pane actions match phone C3; entry tap opens C8 detail/edit. Portrait tablet can use push navigation like phone.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-13, UX-14, UX-15, UX-32. Two-pane library keeps collections hub beside selected collection; same dynamic membership, quick actions, and empty-filter behavior as phone C1/C3.</div>
+      </div>
+      <div class="frame tablet-frame">
+        <div class="frame-title">T8 · S9 Tablet — Filter builder beside live matches (C10)</div>
+        <div class="frame-sub">Rules on the left, live match count and sample entries on the right; edits update instantly.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">✕</button><span>New collection · Filter builder</span></div>
+              <div class="row"><button class="btn sm soft">Cancel</button><button class="btn sm primary">Save collection</button></div>
+            </div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="field">
+                  <span class="field-label">Name <span class="req">*</span></span>
+                  <div class="input strong"><span>Thai with pictures</span></div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Entry type</span>
+                  <div class="input"><span>Thai vocabulary</span><span class="link quiet">Change</span></div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Conditions</span>
+                  <div class="card">
+                    <div class="row between"><span class="chip strong">Field</span><span class="small">Picture</span><button class="x-btn">✕</button></div>
+                    <div class="row between" style="margin-top:5px"><span class="small">has at least one value</span></div>
+                  </div>
+                  <div class="card">
+                    <div class="row between"><span class="chip strong">Tags</span><span class="small">all of</span><button class="x-btn">✕</button></div>
+                    <div class="row wrap" style="margin-top:5px"><span class="tag on">food ✕</span><span class="tag add">+ tag</span></div>
+                  </div>
+                  <button class="btn soft block">+ Add condition</button>
+                  <div class="row wrap">
+                    <span class="chip">Tags all/any/none</span><span class="chip">Field present</span><span class="chip">Value match</span><span class="chip">Text search</span>
+                  </div>
+                </div>
+                <div class="wire-note">Changing entry type opens same warning dialog as C6; dirty cancel confirms discard. Save requires name + valid conditions; zero conditions matches all entries of type.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="section-label">Live preview</span><span class="chip good">2 matching entries</span></div>
+                <div class="card">
+                  <div class="row top">
+                    <div class="thumb">IMG</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>น้ำ</strong><span class="speaker-btn">▶ TTS</span></div>
+                      <span class="small">water / liquid</span>
+                      <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="row top">
+                    <div class="thumb">IMG</div>
+                    <div class="grow col">
+                      <div class="row between"><strong>ผัดไทย</strong><span class="speaker-btn">▶ TTS</span></div>
+                      <span class="small">pad thai</span>
+                      <div class="row wrap"><span class="tag">food</span><span class="tag">basic</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="notice">Sample entries and count update as conditions change. Zero matches shows an explanatory warning; count reflects live filtered library, not a snapshot.</div>
+                <div class="wire-note">Matches phone C5/C6 content and validation; tablet keeps live result pane visible while editing conditions. Portrait tablet stacks like phone.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-14, UX-32 (C10). Tablet filter builder places live preview/matches beside rules; same condition types, live count/sample, guards, and save behavior as phone C5/C6.</div>
+      </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">CT1 · S9 Tablet — Prefilled filter from search + zero-match warning</div>
+        <div class="frame-sub">Search-derived conditions left; live preview/zero-match explanation right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">✕</button><span>Save as collection</span></div><div class="row"><button class="btn sm soft">Cancel</button><button class="btn sm primary">Save collection</button></div></div>
+            <div class="two-pane equal">
+              <div class="pane">
+                <div class="field"><span class="field-label">Name</span><div class="input strong"><span>Thai drinks</span></div></div>
+                <div class="field"><span class="field-label">Entry type</span><div class="input"><span>Thai vocabulary</span></div></div>
+                <div class="field"><span class="field-label">Conditions (prefilled from search)</span>
+                  <div class="card"><div class="row between"><span class="chip strong">Text search</span><span class="small">“water”</span><button class="x-btn">✕</button></div></div>
+                  <div class="card"><div class="row between"><span class="chip strong">Tags</span><span class="small">all of</span><button class="x-btn">✕</button></div><div class="row wrap" style="margin-top:5px"><span class="tag on">drinks ✕</span><span class="tag add">+ tag</span></div></div>
+                  <button class="btn soft block">+ Add condition</button>
+                </div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="section-label">Live preview</span><span class="chip warn">0 matches</span></div>
+                <div class="card warn"><div class="strong-title">0 matching entries</div><div class="small">3 entries exist in Thai vocabulary, but none match these conditions. You can still save and add matching entries later.</div></div>
+                <div class="card soft"><div class="small muted">Zero-match state explains which condition(s) exclude entries; Save allowed; empty collection detail explains filter (C4).</div></div>
+                <div class="wire-note">Conditions prefilled from filtered All entries (C7) or edited manually; live count/samples update instantly; cancel returns to search unchanged.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-14, UX-18, UX-32. Tablet prefilled filter from search + zero-match warning; same live preview and save behavior as phone C10/C12.</div>
+      </div>
+
+      <div class="frame tablet-frame">
+        <div class="frame-title">CT2 · S10 Tablet — Entry edit with media panel &amp; membership</div>
+        <div class="frame-sub">Fields left; media values, TTS, and collection membership right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit entry · น้ำ</span></div><div class="row"><button class="btn sm soft">Cancel</button><button class="btn sm primary">Done</button></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="field"><span class="field-label">Thai script <span class="req">*</span></span><div class="input strong"><span>น้ำ</span><span class="speaker-btn">▶ TTS</span></div></div>
+                <div class="field"><span class="field-label">Thai phonetic</span><div class="input"><span>náam</span></div></div>
+                <div class="field"><span class="field-label">English <span class="req">*</span></span><div class="value-row"><div class="value-box">water</div><button class="x-btn">✕</button></div><div class="value-row"><div class="value-box">liquid</div><button class="x-btn">✕</button></div><button class="link quiet">+ Add value</button></div>
+                <div class="field"><span class="field-label">Tags</span><div class="row wrap"><span class="tag on">food ✕</span><span class="tag on">basic ✕</span><span class="tag add">+ Add tag</span></div></div>
+              </div>
+              <div class="pane divider-left">
+                <div class="section-label">Media values</div>
+                <div class="card"><div class="row between"><strong>Audio clip</strong><span class="speaker-btn">▶ 0:01</span></div><div class="row" style="margin-top:4px"><button class="btn sm soft">Replace</button><button class="btn sm soft">Record new</button><button class="btn sm soft">Remove</button></div></div>
+                <div class="card"><div class="row between"><strong>Picture</strong><span class="thumb">IMG</span></div><div class="row" style="margin-top:4px"><button class="btn sm soft">Replace</button><button class="btn sm soft">Take photo</button><button class="btn sm soft">Remove</button></div></div>
+                <div class="card soft"><div class="section-label">Also in collections</div><div class="row wrap" style="margin-top:4px"><span class="chip">All Thai</span><span class="chip">Thai food</span><span class="chip">Thai with pictures</span></div><span class="muted">Updates automatically from tags/fields</span></div>
+                <div class="wire-note">Media picker/record/replace/remove actions match phone C13; duplicate warning (C8b) and unsaved/delete dialogs (C8c) open centered over this layout.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-17, UX-32. Tablet entry edit separates fields and media/membership panes; media picker/record/replace, duplicate and guard dialogs behave as phone C8/C8b/C8c/C13.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="session-states.html">← Session states</a> <a href="audio-capture.html">Audio capture →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

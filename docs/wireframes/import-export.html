@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import / export — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html" class="active" aria-current="page">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="import-export">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · IMPORT / EXPORT</div>
+    <h2>Export scope/format → import file &amp; column mapping → preview → result report</h2>
+    <p>Goal: move data in and out of the library safely with clear scope, mapping, validation previews, duplicate/skip handling, and a transparent result report. Independent of S3 sync.</p>
+    <div class="stories">Stories: UX-19 · Surfaces: S21</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A6.1 -->
+    <div class="frame">
+      <div class="frame-title">A6.1 · S21 Export library data</div>
+      <div class="frame-sub">Choose scope/format, then platform share/save; local export independent of S3 sync.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Export</span></div><span class="muted">Data</span></div>
+          <div class="content">
+            <div class="field">
+              <span class="field-label">What to export</span>
+              <div class="list-row selected"><div class="main"><strong>All entries</strong><span class="muted">3 entries · Thai vocabulary</span></div><span>●</span></div>
+              <div class="list-row"><div class="main"><strong>One entry type</strong><span class="muted">Choose type…</span></div><span>○</span></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Format</span>
+              <div class="row">
+                <span class="choice-chip on">CSV</span>
+                <span class="choice-chip">JSON</span>
+              </div>
+              <span class="muted">CSV: one row per entry, multi-values separated. JSON: full structure for backup/re-import.</span>
+            </div>
+            <div class="card soft">
+              <div class="row between"><span class="small"><strong>Estimated size</strong></span><span class="muted">~4 KB · 3 rows</span></div>
+              <div class="small muted">Media files are not embedded in CSV; JSON export can include media references / optional bundle.</div>
+            </div>
+            <div class="notice">Exports are saved/shared via the platform share sheet. They do not require S3 sync and never include API keys or S3 credentials.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Export runs locally; success shows file/share sheet. Errors (storage permission/disk) show Retry/Cancel. CSV encoding UTF-8 including Thai script.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary block">Export CSV</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-19. Scope/formats selection; share/save flow; no secrets included. Entry type selector/dynamic filename (<code>micache-thai-vocabulary-2026-12-21.csv</code>).</div>
+    </div>
+
+    <!-- A6.2 -->
+    <div class="frame">
+      <div class="frame-title">A6.2 · S21 Import — file, entry type, column mapping</div>
+      <div class="frame-sub">Map CSV columns to fields; required blanks flagged before continuing.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Import</span></div><span class="muted">1 of 3</span></div>
+          <div class="content tight">
+            <div class="row wrap"><span class="chip strong">1 File &amp; map</span><span class="muted">—</span><span class="chip">2 Preview</span><span class="muted">—</span><span class="chip">3 Report</span></div>
+            <div class="card">
+              <div class="row between"><strong>thai_words.csv</strong><span class="chip good">12 rows</span></div>
+              <div class="row between" style="margin-top:4px"><span class="muted">Columns: thai, rom, english, audio_file</span><button class="link quiet">Replace file</button></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Import into entry type</span>
+              <div class="input strong"><span>Thai vocabulary</span><span class="link quiet">Change</span></div>
+            </div>
+            <div class="section-label">Column mapping</div>
+            <div class="card">
+              <div class="row between"><span class="chip">thai</span><span>→</span><span class="chip strong">Thai script · required</span></div>
+              <div class="row between" style="margin-top:5px"><span class="chip">rom</span><span>→</span><span class="chip">Thai phonetic</span></div>
+              <div class="row between" style="margin-top:5px"><span class="chip">english</span><span>→</span><span class="chip strong">English · required</span></div>
+              <div class="row between" style="margin-top:5px"><span class="chip">audio_file</span><span>→</span><span class="chip">Skip column</span></div>
+            </div>
+            <div class="notice">English multi-values separated by <code>;</code>. Required destination fields must be mapped or import will skip rows / block.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Duplicate column mapping disabled; changing/creating entry type available here (or link to A3.1). Invalid file parse error shows Retry/Choose another file. Mapping state dirty on back confirm.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Preview import →</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-19. File choose, type choose/create, mapping, validation before preview. Unmapped optional columns skipped; unmapped required columns flagged. Import doesn't mutate library until confirm on A6.3.</div>
+    </div>
+
+    <!-- A6.3 -->
+    <div class="frame">
+      <div class="frame-title">A6.3 · S21 Import preview — valid / skipped / duplicate rows</div>
+      <div class="frame-sub">Preview before write; cancel leaves library unchanged.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Import preview</span></div><span class="muted">2 of 3</span></div>
+          <div class="content tight">
+            <div class="row wrap"><span class="chip">1 File &amp; map</span><span class="muted">—</span><span class="chip strong">2 Preview</span><span class="muted">—</span><span class="chip">3 Report</span></div>
+            <div class="row wrap">
+              <span class="chip good">9 valid</span>
+              <span class="chip warn">2 skipped</span>
+              <span class="chip">1 duplicate</span>
+              <span class="chip">12 total</span>
+            </div>
+            <div class="card good">
+              <div class="row between"><strong>Row 2 · ข้าว</strong><span class="chip">Valid</span></div>
+              <div class="row wrap"><span class="chip">Thai: ข้าว</span><span class="chip">English: rice</span></div>
+            </div>
+            <div class="card good">
+              <div class="row between"><strong>Row 3 · ชา</strong><span class="chip">Valid</span></div>
+              <div class="row wrap"><span class="chip">Thai: ชา</span><span class="chip">English: tea</span></div>
+            </div>
+            <div class="card warn">
+              <div class="row between"><strong>Row 4 · ข้าว</strong><span class="chip warn">Duplicate</span></div>
+              <div class="small muted">Existing entry has Thai script ข้าว.</div>
+              <div class="row wrap"><button class="btn sm soft">Skip</button><button class="btn sm soft">Import anyway</button></div>
+            </div>
+            <div class="card bad">
+              <div class="row between"><strong>Row 7</strong><span class="chip">Skipped</span></div>
+              <div class="small">Missing required value: Thai script or English.</div>
+            </div>
+            <div class="card bad">
+              <div class="row between"><strong>Row 9</strong><span class="chip">Skipped</span></div>
+              <div class="small">Could not parse audio_file column / invalid value.</div>
+            </div>
+            <div class="wire-note">User can adjust per-row duplicate action; bulk “Skip all duplicates” / “Import valid” options annotated. Required invalid rows are skipped, not written. Cancel/Discard leaves library unchanged.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Import 9 valid entries</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-19. Preview table/rows include valid, skipped, duplicate statuses and reasons; confirm imports only valid/selected rows; no partial ambiguous writes. Scroll for many rows; local validation instant.</div>
+    </div>
+
+    <!-- A6.4 -->
+    <div class="frame">
+      <div class="frame-title">A6.4 · S21 Import result report</div>
+      <div class="frame-sub">Transparent summary and recovery/next actions after write.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Import complete</span></div><span class="muted">3 of 3</span></div>
+          <div class="content">
+            <div class="card good center">
+              <div class="strong-title">Imported 9 entries</div>
+              <div class="small muted">Thai vocabulary · 1 duplicate skipped · 2 invalid rows skipped</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><div class="v">9</div><div class="k">Imported</div></div>
+              <div class="stat"><div class="v">1</div><div class="k">Duplicate skipped</div></div>
+              <div class="stat"><div class="v">2</div><div class="k">Invalid skipped</div></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>Entries now in library</strong><span class="chip">12 entries</span></div>
+              <span class="muted">Imported entries appear in matching collections automatically.</span>
+            </div>
+            <div class="card soft">
+              <strong>Row details</strong>
+              <div class="small">Row 4 duplicate — skipped</div>
+              <div class="small">Row 7 missing required value — skipped</div>
+              <div class="small">Row 9 invalid value — skipped</div>
+              <button class="link quiet" style="margin-top:4px">Copy/share report</button>
+            </div>
+            <div class="spacer"></div>
+            <div class="wire-note">Report readable; imported entries visible in library/collections; errors can be copied or retried by editing file. No secrets in report. Entry count updates all collection live counts.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary block">Done</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-19. Shows imported / skipped / error details; imported entries visible immediately in library and matching collections. Result report could also be reached after partial import; no silent failures.</div>
+    </div>
+
+  </div>
+
+    <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A6T · S21 Tablet — Import mapping beside live preview</div>
+        <div class="frame-sub">Column mapping on the left; valid/skipped/duplicate preview on the right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Import · Map &amp; preview</span></div>
+              <span class="muted">Steps: 1 File &amp; map · 2 Preview · 3 Report</span>
+            </div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">File &amp; destination</div>
+                <div class="card"><div class="row between"><strong>thai_words.csv</strong><span class="chip good">12 rows</span></div><span class="muted">thai, rom, english, audio_file</span></div>
+                <div class="field"><span class="field-label">Import into entry type</span><div class="input strong"><span>Thai vocabulary</span><span class="link quiet">Change</span></div></div>
+                <div class="section-label">Column mapping</div>
+                <div class="card">
+                  <div class="row between"><span class="chip">thai</span><span>→</span><span class="chip strong">Thai script · required</span></div>
+                  <div class="row between" style="margin-top:5px"><span class="chip">rom</span><span>→</span><span class="chip">Thai phonetic</span></div>
+                  <div class="row between" style="margin-top:5px"><span class="chip">english</span><span>→</span><span class="chip strong">English · required</span></div>
+                  <div class="row between" style="margin-top:5px"><span class="chip">audio_file</span><span>→</span><span class="chip">Skip column</span></div>
+                </div>
+                <div class="notice">Required destination fields must be mapped; multi-values separated by <code>;</code>. Nothing is written until Import is confirmed.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="section-label">Preview</span><span class="muted">updates live with mapping</span></div>
+                <div class="row wrap">
+                  <span class="chip good">9 valid</span><span class="chip warn">2 skipped</span><span class="chip">1 duplicate</span><span class="chip">12 total</span>
+                </div>
+                <div class="card good"><div class="row between"><strong>Row 2 · ข้าว</strong><span class="chip">Valid</span></div><div class="row wrap"><span class="chip">Thai: ข้าว</span><span class="chip">English: rice</span></div></div>
+                <div class="card good"><div class="row between"><strong>Row 3 · ชา</strong><span class="chip">Valid</span></div><div class="row wrap"><span class="chip">Thai: ชา</span><span class="chip">English: tea</span></div></div>
+                <div class="card warn"><div class="row between"><strong>Row 4 · ข้าว</strong><span class="chip warn">Duplicate</span></div><div class="small muted">Existing entry has Thai script ข้าว</div><div class="row wrap"><button class="btn sm soft">Skip</button><button class="btn sm soft">Import anyway</button></div></div>
+                <div class="card bad"><div class="row between"><strong>Row 7</strong><span class="chip">Skipped</span></div><div class="small">Missing required value</div></div>
+                <div class="wire-note">Changing mapping updates preview; Cancel leaves library unchanged; result report (A6.4) follows Import. Tablet keeps mapping and preview together; portrait tablet stacks like phone.</div>
+              </div>
+            </div>
+            <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Import 9 valid entries</button></div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-19, UX-32. Tablet import combines mapping and live preview side-by-side; same validation, duplicate handling, no-write-on-cancel, and result report as phone A6.1–A6.4.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="settings-connections.html">← Sync & connections</a> <a href="stress-states.html">Stress states →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>

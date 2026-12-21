@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry types — micache wireframes</title>
+<link rel="stylesheet" href="wireframes.css">
+</head>
+<body>
+<main class="board">
+<nav class="topnav" aria-label="Wireframe pages">
+  <a href="index.html">Overview</a>
+  <a href="home.html">Home & first open</a>
+  <a href="flow-1-collect.html">1 · Collect & capture</a>
+  <a href="flow-2-photo-inbox.html">2 · Photo & Inbox</a>
+  <a href="flow-3-quick-revision.html">3 · Quick revision</a>
+  <a href="flow-4-courses-session.html">4 · Course & session</a>
+  <a href="flow-5-sync-conflicts.html">5 · Sync conflicts</a>
+  <a href="revision-setup.html">Revision setup</a>
+  <a href="session-states.html">Session states</a>
+  <a href="collections.html">Collections & browsing</a>
+  <a href="audio-capture.html">Audio capture</a>
+  <a href="courses-management.html">Courses & boost</a>
+  <a href="entry-types.html" class="active" aria-current="page">Entry types</a>
+  <a href="onboarding.html">Onboarding</a>
+  <a href="settings-connections.html">Sync & connections</a>
+  <a href="import-export.html">Import / export</a>
+  <a href="stress-states.html">Stress states</a>
+  <a href="accessibility.html">Accessibility & tablet portrait</a>
+  <a href="foldable.html">Foldable — Z Fold 6+</a>
+</nav>
+<section class="flow" id="entry-types">
+  <div class="flow-head">
+    <div class="eyebrow">PASS 2 · ENTRY TYPES</div>
+    <h2>Entry type manager → builder → schema guardrails</h2>
+    <p>Goal: define entry types from starter templates or blank, edit fields with clear kinds/required/speakable settings, and prevent unsafe schema changes with explanatory guardrails instead of silent breakage.</p>
+    <div class="stories">Stories: UX-16, UX-01, UX-20 · Surfaces: S11</div>
+  </div>
+  <h2 class="device-heading">Phone portrait — mobile views <span class="tagline">canonical</span></h2>
+  <div class="frames">
+
+    <!-- A3.1 -->
+    <div class="frame">
+      <div class="frame-title">A3.1 · S11 Entry type manager</div>
+      <div class="frame-sub">Shows usage counts and template/blank creation paths.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Entry types</span></div><button class="icon-btn">+ New</button></div>
+          <div class="content tight">
+            <div class="row between"><span class="section-label">Your types</span><span class="muted">Manage fields</span></div>
+            <div class="card strong">
+              <div class="row between"><div class="col"><span class="strong-title">Thai vocabulary</span><span class="muted">5 fields · 3 entries · 3 collections · 2 courses</span></div><span>→</span></div>
+              <div class="row wrap" style="margin-top:5px"><span class="chip">Thai script</span><span class="chip">phonetic</span><span class="chip">English</span><span class="chip">Audio</span><span class="chip">Picture</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><div class="col"><span class="strong-title">Sentence / phrase</span><span class="muted">4 fields · 0 entries</span></div><span>→</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><div class="col"><span class="strong-title">Q&amp;A fact</span><span class="muted">3 fields · 1 entry · 1 collection</span></div><span>→</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="section-label">Start from a template</div>
+            <div class="row wrap">
+              <span class="chip strong">Language vocabulary</span>
+              <span class="chip">Sentence / phrase</span>
+              <span class="chip">Q&amp;A fact</span>
+              <span class="chip">Image-only</span>
+              <span class="chip">Blank entry type</span>
+            </div>
+            <div class="notice">Template creates a new editable entry type with starter fields. Existing entries, collections, and rules are never affected by adding a template.</div>
+            <div class="spacer"></div>
+            <div class="wire-note">Empty state: template selection prompt + Blank type. Used types show counts; type tap opens builder A3.2.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-16. Access from Library / Settings. Usage counts help understand impact before editing. New from template copies fields/labels only; rename conflicts explained.</div>
+    </div>
+
+    <!-- A3.2 -->
+    <div class="frame">
+      <div class="frame-title">A3.2 · S11 Entry type builder — fields &amp; TTS metadata</div>
+      <div class="frame-sub">Reorder fields, edit kind/required, mark text fields speakable.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar">
+            <div class="left"><button class="icon-btn">←</button><span>Thai vocabulary</span></div>
+            <button class="link">Save</button>
+          </div>
+          <div class="content tight">
+            <div class="field">
+              <span class="field-label">Type name <span class="req">*</span></span>
+              <div class="input strong"><span>Thai vocabulary</span></div>
+            </div>
+            <div class="row between"><span class="section-label">Fields</span><span class="muted">drag ≡ to reorder</span></div>
+
+            <div class="card strong">
+              <div class="row between"><strong>≡ Thai script</strong><span class="chip">text · required</span></div>
+              <div class="row between" style="margin-top:5px"><span class="muted">Speakable: Thai (th) · voice default</span><span class="speaker-btn">▶</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>≡ Thai phonetic</strong><span class="chip">text · optional</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>≡ English</strong><span class="chip">text · required</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>≡ Audio clip</strong><span class="chip">audio · optional</span></div>
+            </div>
+            <div class="card">
+              <div class="row between"><strong>≡ Picture</strong><span class="chip">image · optional</span></div>
+            </div>
+            <button class="btn soft block">+ Add field</button>
+            <div class="row between"><span class="muted">2 required · 5 total · 3 entries use this type</span><button class="link quiet">Templates</button></div>
+            <div class="notice">Delete/manage field options live in each field's edit sheet; unsafe actions are blocked with reason (A3.3). All fields store ordered values; multi-value mode applies in rules.</div>
+            <div class="wire-note">Field edit sheet (annotated): label, kind text/longText/audio/image/video, required toggle, speakable toggle + language/voice for text fields, delete field. Kind change disabled while values exist.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save type</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-16, UX-32. States: new type; existing in-use type; add optional allowed; add required blocked when entries exist; field rename updates labels only (IDs stable); field removal impact confirm; kind change blocked when values present; unsaved-change prompt.</div>
+    </div>
+
+    <!-- A3.3 -->
+    <div class="frame">
+      <div class="frame-title">A3.3 · S11 Schema guardrail states (callout sheet)</div>
+      <div class="frame-sub">Explanatory blocks/warnings instead of silent data loss.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><span>Guardrail states</span><span class="muted">callouts</span></div>
+          <div class="content">
+            <div class="card warn">
+              <div class="strong-title">Cannot add required field</div>
+              <div class="small" style="margin:4px 0">“Picture” can't be added as required while <strong>3 entries</strong> already exist.</div>
+              <div class="row wrap"><button class="btn sm soft">Add as optional</button><button class="btn sm soft">Cancel</button></div>
+              <div class="muted" style="margin-top:4px">Fill values on all entries, then promote to required.</div>
+            </div>
+            <div class="card soft">
+              <div class="strong-title">Promote to required unavailable</div>
+              <div class="small">2 of 3 entries have a value for “Thai phonetic”. Fill the remaining entry before marking required.</div>
+            </div>
+            <div class="card bad">
+              <div class="strong-title">Remove “Audio clip”?</div>
+              <div class="small" style="margin:4px 0">This permanently deletes <strong>2 audio values</strong> from entries. <strong>1 rule</strong> references this field and will need updating.</div>
+              <div class="row wrap"><button class="btn sm danger">Remove field</button><button class="btn sm soft">Cancel</button></div>
+            </div>
+            <div class="card warn">
+              <div class="strong-title">Change field kind blocked</div>
+              <div class="small">“English” is a text field with 3 values. Create a new field and migrate values instead.</div>
+            </div>
+            <div class="wire-note">Presented in context as field-level validation, disabled controls with helper text, or confirmation dialogs—not as one simultaneous screen. Guardrails protect entries, collections, and rules referencing stable field IDs.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-16. Additional state: removal of field referenced by rules blocks save or shows affected rules before removing; template changes never alter existing entries. Stable IDs mean label renames don't affect rules.</div>
+    </div>
+
+  </div>
+
+    <!-- A3.4 -->
+    <div class="frame">
+      <div class="frame-title">A3.4 · S11 Field edit sheet — label, kind, required, speakable, delete</div>
+      <div class="frame-sub">Focused field editor; kind-change locked while values exist; delete warns impact.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Thai vocabulary</span></div><button class="link">Save</button></div>
+          <div class="content dimmed tight">
+            <div class="card strong"><div class="row between"><strong>≡ Thai script</strong><span class="chip">text · required</span></div></div>
+            <div class="card"><div class="row between"><strong>≡ English</strong><span class="chip">text · required</span></div></div>
+          </div>
+          <div class="sheet-wrap">
+            <div class="sheet">
+              <div class="sheet-head"><strong>Edit field</strong><button class="icon-btn">✕</button></div>
+              <div class="field"><span class="field-label">Label <span class="req">*</span></span><div class="input strong"><span>Thai script</span></div></div>
+              <div class="field"><span class="field-label">Kind</span>
+                <div class="choice-chips"><span class="choice-chip on">Text</span><span class="choice-chip">Long text</span><span class="choice-chip">Audio</span><span class="choice-chip">Image</span><span class="choice-chip">Video</span></div>
+                <span class="muted">Kind change disabled while 3 entries have values — create a new field and migrate instead.</span>
+              </div>
+              <div class="row between"><span class="small">Required</span><span class="chip strong">On</span></div>
+              <div class="card soft">
+                <div class="row between"><span class="small"><strong>Speakable (TTS)</strong></span><span class="chip">On</span></div>
+                <div class="row between" style="margin-top:4px"><span class="small">Language</span><span class="chip strong">Thai (th)</span></div>
+                <div class="row between" style="margin-top:4px"><span class="small">Voice</span><span class="chip">Default</span></div>
+              </div>
+              <button class="btn danger block">Delete field…</button>
+              <div class="row"><button class="btn soft grow">Cancel</button><button class="btn primary grow">Done</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-16. Field edit sheet: label, kind (locked if values exist), required toggle, speakable/language/voice for text, delete with impact confirm (A3.3); stable field ID preserved on rename.</div>
+    </div>
+
+  <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
+    <div class="frames">
+<div class="frame tablet-frame">
+        <div class="frame-title">A3T · S11 Tablet — Entry types list + field builder two-pane</div>
+        <div class="frame-sub">Type list and templates on the left; selected type builder and guardrail context on the right.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar">
+              <div class="left"><button class="icon-btn">←</button><span>Entry types</span></div>
+              <div class="row"><button class="btn sm soft">From template</button><button class="btn sm primary">+ New type</button></div>
+            </div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">Your types</div>
+                <div class="list-row selected">
+                  <div class="main"><strong>Thai vocabulary</strong><span class="muted">5 fields · 3 entries · 3 collections · 2 courses</span></div>
+                  <span>✓</span>
+                </div>
+                <div class="list-row"><div class="main"><strong>Sentence / phrase</strong><span class="muted">4 fields · 0 entries</span></div><span>→</span></div>
+                <div class="list-row"><div class="main"><strong>Q&amp;A fact</strong><span class="muted">3 fields · 1 entry · 1 collection</span></div><span>→</span></div>
+                <div class="section-label">Templates</div>
+                <div class="row wrap">
+                  <span class="chip">Language vocabulary</span><span class="chip">Sentence / phrase</span><span class="chip">Q&amp;A fact</span><span class="chip">Image-only</span><span class="chip">Blank</span>
+                </div>
+                <div class="notice">Usage counts help anticipate impact. Templates create a new editable type; existing types/entries/rules are unchanged.</div>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><div class="col"><span class="strong-title" style="font-size:14px">Thai vocabulary</span><span class="muted">Used by 3 entries · edited in place</span></div><button class="btn sm primary">Save</button></div>
+                <div class="field"><span class="field-label">Type name <span class="req">*</span></span><div class="input strong"><span>Thai vocabulary</span></div></div>
+                <div class="row between"><span class="section-label">Fields</span><span class="muted">drag ≡ to reorder</span></div>
+                <div class="card strong"><div class="row between"><strong>≡ Thai script</strong><span class="chip">text · required</span></div><div class="muted" style="margin-top:4px">Speakable: Thai (th) · voice default [▶]</div></div>
+                <div class="card"><div class="row between"><strong>≡ Thai phonetic</strong><span class="chip">text · optional</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ English</strong><span class="chip">text · required</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ Audio clip</strong><span class="chip">audio · optional</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ Picture</strong><span class="chip">image · optional</span></div></div>
+                <div class="row"><button class="btn soft grow">+ Add field</button><button class="btn soft">Cancel</button></div>
+                <div class="wire-note">Field edit sheet and schema guardrail callouts (A3.2/A3.3) open contextually here; add-required block, promote check, removal confirmation, kind-change disabled with values.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-16, UX-32. Tablet keeps type list/templates visible beside builder; field reorder/kind/required/speakable editing and all guardrails identical to phone A3.1–A3.3.</div>
+      </div>
+    
+<div class="frame tablet-frame">
+        <div class="frame-title">A3T2 · S11 Tablet — Field editor beside builder</div>
+        <div class="frame-sub">Field edit panel in right pane; builder list remains visible left.</div>
+        <div class="tablet-device">
+          <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+          <div class="tablet-screen">
+            <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Entry types · Thai vocabulary</span></div><div class="row"><button class="btn sm soft">Cancel</button><button class="btn sm primary">Save type</button></div></div>
+            <div class="two-pane">
+              <div class="pane">
+                <div class="section-label">Fields</div>
+                <div class="card strong"><div class="row between"><strong>≡ Thai script</strong><span class="chip">text · required</span></div><div class="muted" style="margin-top:4px">Speakable th · default voice</div></div>
+                <div class="card"><div class="row between"><strong>≡ Thai phonetic</strong><span class="chip">text · optional</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ English</strong><span class="chip">text · required</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ Audio clip</strong><span class="chip">audio · optional</span></div></div>
+                <div class="card"><div class="row between"><strong>≡ Picture</strong><span class="chip">image · optional</span></div></div>
+                <button class="btn soft block">+ Add field</button>
+              </div>
+              <div class="pane divider-left">
+                <div class="row between"><span class="strong-title" style="font-size:13px">Edit field · Thai script</span><span class="chip">in use · 3 entries</span></div>
+                <div class="field"><span class="field-label">Label <span class="req">*</span></span><div class="input strong"><span>Thai script</span></div></div>
+                <div class="field"><span class="field-label">Kind</span><div class="choice-chips"><span class="choice-chip on">Text</span><span class="choice-chip">Long text</span><span class="choice-chip">Audio</span><span class="choice-chip">Image</span><span class="choice-chip">Video</span></div><span class="muted">Kind change disabled while values exist; create new field to migrate.</span></div>
+                <div class="row between"><span class="small">Required</span><span class="chip strong">On</span></div>
+                <div class="card soft"><div class="row between"><span class="small"><strong>Speakable (TTS)</strong></span><span class="chip">On</span></div><div class="row between" style="margin-top:4px"><span class="small">Language</span><span class="chip strong">Thai (th)</span></div><div class="row between" style="margin-top:4px"><span class="small">Voice</span><span class="chip">Default</span></div></div>
+                <button class="btn danger block">Delete field…</button>
+                <div class="wire-note">Delete opens impact confirm A3.3; required/kind guardrails identical to phone A3.2–A3.4; Save persists stable field IDs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><b>Stories:</b> UX-16, UX-32. Tablet field editor lives beside builder list; label/kind/required/speakable/TTS/delete behavior and guardrails match phone A3.4.</div>
+      </div>
+    </div>
+  </section>
+<footer class="page-footer-nav"><div><a href="index.html">← Overview</a> <a href="courses-management.html">← Courses & boost</a> <a href="onboarding.html">Onboarding →</a></div><div>Companion: <a href="./review.md">review.md</a> · <a href="../ux-plan.md">ux-plan.md</a></div></footer>
+</main>
+</body>
+</html>
