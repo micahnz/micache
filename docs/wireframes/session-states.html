@@ -178,6 +178,69 @@
       <div class="note"><b>Stories:</b> UX-26. Media/long MCQ layouts: image grid vs single-column fallback; audio prompt replay; long text wraps; feedback not color-only; Next explicit.</div>
     </div>
 
+    <!-- X6 -->
+    <div class="frame">
+      <div class="frame-title">X6 · S16 Composite prompt flashcard — Thai script + phonetic</div>
+      <div class="frame-sub">First prompt field primary/prominent; later fields supporting/muted; no labels; missing optional fields omitted.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>3 / 5</span><span>08:40</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:60%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Flashcard · Thai script + Thai phonetic → English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="min-height:220px; justify-content:center; gap:6px;">
+              <span class="thai">น้ำ</span>
+              <span class="small muted">náam</span>
+              <span class="speaker-btn">▶ TTS</span>
+              <span class="muted">Tap card or Show answer to reveal</span>
+            </div>
+            <div class="card soft">
+              <div class="small"><strong>Optional field missing variant:</strong> if an entry has no Thai phonetic, only น้ำ shows as primary; no empty placeholder line.</div>
+            </div>
+            <div class="wire-note">Prompt order = hierarchy: Thai script primary, phonetic supporting. Auto-play only first playable prompt field (TTS here); other controls manual. Reorder fields in rule builder to change primary.</div>
+            <div class="spacer"></div>
+          </div>
+          <div class="bottom-bar"><button class="btn primary block">Show answer</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-25, UX-34. Composite prompt front: primary/supporting hierarchy, no labels, missing optional field omitted; answer back renders all answer fields in order; auto-play first playable prompt field only.</div>
+    </div>
+
+    <!-- X7 -->
+    <div class="frame">
+      <div class="frame-title">X7 · S16 Composite prompt + multi-answer MCQ option blocks</div>
+      <div class="frame-sub">Prompt Audio (primary) + phonetic (supporting); options are complete answer blocks Thai script + English.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>2 / 5</span><span>04:20</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:40%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Multiple choice · Audio + Thai phonetic → Thai script + English</span></div>
+          </div>
+          <div class="content">
+            <div class="prompt-card" style="min-height:96px; justify-content:center; gap:5px;">
+              <span class="speaker-btn">▶ audio clip (primary)</span>
+              <span class="small muted">náam</span>
+            </div>
+            <div class="col" style="gap:7px">
+              <div class="option"><span class="key">A</span><span><strong>น้ำ</strong> <span class="muted">— water / liquid</span></span></div>
+              <div class="option"><span class="key">B</span><span><strong>ขอบคุณ</strong> <span class="muted">— thank you</span></span></div>
+              <div class="option"><span class="key">C</span><span><strong>ผัดไทย</strong> <span class="muted">— pad thai</span></span></div>
+              <div class="option"><span class="key">D</span><span><strong>ไฟ</strong> <span class="muted">— fire</span></span></div>
+            </div>
+            <div class="card soft"><div class="small"><strong>Option rendering:</strong> each option is the complete answer block for one entry using the rule's answer fields/modes (first answer field primary, later supporting); dedupe/shuffle; distractors from other entries of same type.</div></div>
+            <div class="wire-note">Audio prompt auto-plays once (first playable prompt field); phonetic supporting no audio; answer media/TTS manual. Long/media answer blocks wrap/single-column. Feedback shows complete correct block with icon+text.</div>
+            <div class="spacer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-26, UX-34. Composite prompt + multi-answer MCQ: complete answer blocks per option, first answer field primary, supporting fields inline or wrapped; dedupe/shuffle; distractor pool same answer config.</div>
+    </div>
+
   </div>
 
   <h2 class="device-heading">Tablet landscape — adaptive views <span class="tagline">reuses phone flows &amp; states</span></h2>
@@ -264,6 +327,38 @@
         </div>
       </div>
       <div class="note"><b>Stories:</b> UX-25, UX-26, UX-32. Tablet media/long-content layouts stay centered; image grid 2 columns where readable, fallback single column for long options; same feedback/grading rules.</div>
+    </div>
+
+    <!-- XT4 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">XT4 · S16 Tablet — Composite prompt &amp; multi-answer MCQ centered</div>
+      <div class="frame-sub">Centered column; primary/supporting prompt and complete answer blocks; same states as phone X6/X7.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="session-top">
+            <div class="bar"><button class="icon-btn">✕</button><span>2 / 5</span><span>04:20</span><button class="icon-btn">⋯</button></div>
+            <div class="progress-track"><i style="width:40%"></i></div>
+            <div class="row between"><span class="muted">Thai daily 10</span><span class="muted">Multiple choice · Audio + Thai phonetic → Thai script + English</span></div>
+          </div>
+          <div class="tablet-session-content">
+            <div class="session-col" style="max-width:560px;">
+              <div class="prompt-card" style="min-height:88px; justify-content:center; gap:5px;">
+                <span class="speaker-btn">▶ audio clip (primary)</span>
+                <span class="small muted">náam</span>
+              </div>
+              <div class="col" style="gap:8px">
+                <div class="option"><span class="key">A</span><span><strong>น้ำ</strong> <span class="muted">— water / liquid</span></span></div>
+                <div class="option"><span class="key">B</span><span><strong>ขอบคุณ</strong> <span class="muted">— thank you</span></span></div>
+                <div class="option"><span class="key">C</span><span><strong>ผัดไทย</strong> <span class="muted">— pad thai</span></span></div>
+                <div class="option"><span class="key">D</span><span><strong>ไฟ</strong> <span class="muted">— fire</span></span></div>
+              </div>
+              <div class="wire-note">Prompt fields ordered: first primary (audio), later supporting (phonetic); missing optional fields omitted. Options are complete answer blocks; long/media blocks single-column; same feedback/Next/auto-play rules as phone X7.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-26, UX-34, UX-32. Tablet composite prompt/answer MCQ centered; primary/supporting hierarchy, complete answer blocks, single-column long/media options, first-playable autoplay only.</div>
     </div>
 
   </div>

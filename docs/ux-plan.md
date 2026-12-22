@@ -262,8 +262,18 @@ As a user, I want CSV/JSON import-export with clear mapping and preview, so back
 **UX-20 — Configure revision rules with live preview**
 As a user, I want a guided rule builder with a live example question, so I can configure directions and modalities without understanding raw data structures.
 - Rule builder follows steps: Content (collection + optional filter, live count, MC feasibility warning) → Rules (rule cards + focused rule editor) → Study plan for courses or Limit for quick revision.
-- Rule editor supports modality, ordered prompt/answer fields, multi-value modes only shown when a field has multiple values (default `combine`), quota, new-item cap, distractor source/count; AI source shows "prepared at session start" note and never calls AI during setup.
-- Live preview renders a real matching entry as the flashcard or multiple-choice question, updates as settings change, and shows inline validation (missing fields, insufficient distractors, empty content).
+- Rule editor supports modality, ordered multi-select prompt/answer fields, multi-value modes only shown when a field has multiple values (default `combine`), quota, new-item cap, distractor source/count; AI source shows "prepared at session start" note and never calls AI during setup.
+- Prompt fields form a composite prompt: first selected prompt field is marked Primary, later fields Supporting; ordered field picker shows selected order and allows reorder; answer fields also ordered. Field selection is configured inside each rule; quick study reuses this builder and remembered rule (no hidden per-session field override).
+- Live preview renders a real matching entry as the flashcard or multiple-choice question using the exact composite prompt/answer rendering (primary/supporting hierarchy, media/TTS controls, answer blocks), updates as settings change, and shows inline validation (missing fields, more than one `each` field, insufficient distractors, empty content, hints when many entries lack a selected optional field).
+
+**UX-34 — Compose multi-field prompts and answers**
+As a learner, I want to include multiple fields in the question or answer, so that I can study with richer cues (e.g. Thai script + transliteration) or combined answers.
+- **Composite prompt:** all selected prompt fields render together as one question in configured order; first prompt field is primary/prominent, subsequent fields are supporting (smaller/muted); no field labels in session. Field kind controls rendering (text wrap, TTS speaker, audio/image/video controls).
+- **Missing values:** optional prompt fields with no values are omitted without placeholder; entry remains eligible if ≥1 prompt field and ≥1 answer field have values; question is skipped when all prompt or all answer fields are empty; rule builder/summary may hint when many entries lack a selected optional field.
+- **Composite answer:** answer fields render in order (first primary, later supporting) on flashcard back; in multiple choice each option is one entry's complete rendered answer block using the same answer fields/multi modes, deduped/shuffled; media/long options single-column; options may show short answers on one line (`น้ำ — water / liquid`).
+- **Multi-value + multi-field:** at most one field per rule may use `each` (validation error otherwise); that field expands per value while other fields render normally; cross-product expansion deferred.
+- **Playback:** with composite prompts, auto-play at most one prompt field per card — the first playable prompt field in configured order that has a value; all other prompt/answer media/TTS controls are manual; replay always visible.
+- **Progress identity:** direction keyed by unordered sets of prompt/answer field IDs; prompt/answer reorder and non-expanding mode changes preserve progress; adding/removing fields creates a new direction with old progress dormant; switching aggregate↔`each` keeps the other set dormant.
 
 **UX-21 — Create a course study plan**
 As a user, I want to choose strategy, cadence, and limits with sensible defaults, so creating a course is guided and predictable.
@@ -281,7 +291,7 @@ As a user, I want course cards and a detail screen that make status and next act
 
 **UX-23 — Start a quick cram session in a few taps**
 As a user, I want Quick revise from a collection with remembered/clear rules and a time or item limit, so short study sessions are effortless.
-- Collection has primary Quick revise action opening a setup sheet with collection preselected, optional filter chips, visible rule summary prefilled from defaults or last-used rule for that collection, Edit rules link to guided builder, and time chips (5/10/15 min/custom) or item count.
+- Collection has primary Quick revise action opening a setup sheet with collection preselected, optional filter chips, visible rule summary prefilled from defaults or last-used rule for that collection (showing composite prompt/answer fields, e.g. “Prompt: Thai script + Thai phonetic → Answer: English”), Edit rules link to guided builder/field picker, and time chips (5/10/15 min/custom) or item count. No separate per-session field override; field selection lives in the rule.
 - Start launches immediately; if AI distractors are selected, a preparing state shows batch generation; setup is always visible so remembered rules cannot surprise.
 - Optional Save as course from setup/summary; in-progress quick sessions can resume until finished/discarded.
 
@@ -295,14 +305,15 @@ As a user, I want Quick boost on a course to review only due items with a quick 
 **UX-25 — Focused flashcard interaction**
 As a user, I want a distraction-free flashcard flow with explicit reveal and FSRS grading, so studying feels deliberate and controllable.
 - Full-screen session shows minimal chrome: progress (`n/N`), optional time budget, modality/rule label, close; navigation/capture hidden.
-- Audio/TTS prompts auto-play once when shown with visible replay; flashcard tap or Show answer reveals back; `Again / Hard / Good / Easy` buttons grade and advance immediately.
+- Composite prompt renders ordered fields: first primary/prominent, later supporting (no labels); missing optional prompt fields omitted; answer side renders all answer fields in order.
+- Audio/TTS prompts auto-play at most one prompt field per card (first playable prompt field in order with a value); other media/TTS controls manual with replay; flashcard tap or Show answer reveals back; `Again / Hard / Good / Easy` buttons grade and advance immediately.
 - Undo last answer available via overflow and as a brief post-grade Undo affordance when safe; close confirmation explains answered progress is kept; interrupted sessions show a resume prompt with course/collection, answered/remaining counts, and Resume / End session (keep progress).
 
 **UX-26 — Multiple-choice interaction with feedback**
 As a user, I want to choose an answer, see clear feedback, and move on when ready, so I actually learn from mistakes.
-- MCQ displays shuffled options as large tap targets; tapping selects/locks; correct/incorrect feedback shows icon+text plus correct answer/entry context; explicit Next button advances.
+- Composite prompt renders ordered prompt fields with primary/supporting hierarchy; each option is a complete answer block from the entry or a distractor entry using the same answer fields/multi modes (deduped/shuffled); long/media options single-column; tapping selects/locks; correct/incorrect feedback shows icon+text plus correct answer/entry context; explicit Next button advances.
 - Feedback uses plain language (e.g. "Marked missed for this session", "Will come back sooner") rather than exposing internal FSRS rating names; in SRS courses, correct auto-grades Good and wrong Again; quick cram records session correctness only and writes no SRS state.
-- If AI batch preparation is still running, show preparing state before session; failure shows fallback notice and library distractors.
+- If AI batch preparation is still running, show preparing state before session; failure shows fallback notice and library distractors; AI distractors operate on complete answer blocks for the rule's answer fields.
 
 **UX-27 — End session and review summary**
 As a user, I want a clear summary after finishing, so I know how I did and what's next.
@@ -476,10 +487,10 @@ Each surface lists its job, required information, primary actions, key states, a
 ### S14 — Course creation / Rule builder
 
 - **Job:** guided configuration of content, rules, study plan with live preview and validation.
-- **Must display:** step indicator (Content → Rules → Study plan for course; Content → Rules → Limit for quick setup); Content step with collection selector, optional filter/tags, live match count, MCQ feasibility warning; Rules step with rule cards ("6× Thai script → English flashcards") and Add rule; focused rule editor with modality choice, ordered prompt/answer field pickers, multi-value mode controls (only when needed), quota, new-item cap, distractor settings (library/collection/AI batch + count/fallback); live example question preview; validation errors; summary step fields (name, strategy SRS/cycle, time budget, cadence, reminder, end) + estimated session length; Save/Cancel.
-- **Actions:** add/edit/remove rule; reorder; change modality/fields/modes; adjust quotas/caps; live preview; next/back; save; cancel with dirty confirm.
-- **States:** no matching entries (preview placeholder + prompt to adjust collection/filter); insufficient MCQ distractors warning; missing prompt/answer fields; AI distractors note; prefilled edit mode; dirty; validation near the offending field.
-- **Interaction rules:** guided steps, defaults prefilled; live example preview remains visible/expandable while editing key rule fields so changes can be compared (side-by-side on unfolded foldable/tablet); AI never called during setup; preview uses real matching entry; validation inline; summary estimate notes actual session may be shorter when fewer due/new items are available; quick revision reuses steps 1–2 + limit; fold/unfold preserves current step, field values, preview, and scroll.
+- **Must display:** step indicator (Content → Rules → Study plan for course; Content → Rules → Limit for quick setup); Content step with collection selector, optional filter/tags, live match count, MCQ feasibility warning; Rules step with rule cards showing plain-language composite prompt/answer summaries ("6× Flashcard: Thai script + Thai phonetic → English") and Add rule; focused rule editor with modality choice, ordered multi-select prompt/answer field pickers (first prompt field marked Primary; drag reorder; no labels in session), multi-value mode controls (only when needed), quota, new-item cap, distractor settings (library/collection/AI batch + count/fallback); live example question preview using exact composite prompt/answer rendering; validation errors; summary step fields (name, strategy SRS/cycle, time budget, cadence, reminder, end) + estimated session length; Save/Cancel.
+- **Actions:** add/edit/remove rule; reorder; change modality/fields/modes; reorder prompt/answer fields; adjust quotas/caps; live preview; next/back; save; cancel with dirty confirm.
+- **States:** no matching entries (preview placeholder + prompt to adjust collection/filter); insufficient MCQ distractors warning; missing prompt/answer fields; more than one `each` field validation error; many entries missing a selected optional prompt field hint; AI distractors note; prefilled edit mode; dirty; validation near the offending field.
+- **Interaction rules:** guided steps, defaults prefilled; field selection lives in the rule (no per-session override); live example preview remains visible/expandable while editing key rule fields so changes can be compared (side-by-side on unfolded foldable/tablet); preview shows primary/supporting hierarchy, omitted missing fields, answer blocks/media/TTS controls; AI never called during setup; preview uses real matching entry; validation inline; summary estimate notes actual session may be shorter when fewer due/new items are available; quick revision reuses steps 1–2 + limit; fold/unfold preserves current step, field values, preview, and scroll.
 
 ### S15 — Quick Revision setup & Quick boost
 
@@ -493,10 +504,10 @@ Each surface lists its job, required information, primary actions, key states, a
 ### S16 — Study session player
 
 - **Job:** focused flashcard / multiple-choice session with deliberate feedback and recovery.
-- **Must display:** top progress `n/N`, optional time budget, rule/modality label, close; question content (prompt fields, media/audio, TTS/replay); flashcard states (front with Show answer/tap; back with answer + Again/Hard/Good/Easy); MCQ options, locked selection, feedback (icon+text, correct answer/context, plain-language outcome), Next; overflow/undo plus brief post-grade Undo affordance when safe; AI preparing screen when batch generating; resume prompt with session name, answered/remaining counts, Resume / End session (keep progress).
+- **Must display:** top progress `n/N`, optional time budget, rule/modality label, close; composite prompt rendering ordered prompt fields (first primary/prominent, later supporting, no labels; missing optional fields omitted; media/TTS controls inline); flashcard states (front with Show answer/tap; back with all answer fields in order + Again/Hard/Good/Easy); MCQ complete answer blocks per option (deduped/shuffled; media/long single-column), locked selection, feedback (icon+text, correct answer/context, plain-language outcome), Next; overflow/undo plus brief post-grade Undo affordance when safe; AI preparing screen when batch generating; resume prompt with session name, answered/remaining counts, Resume / End session (keep progress).
 - **Actions:** reveal; play/replay audio/TTS; grade; select option; next; undo; close/end (confirm keeps progress); resume.
-- **States:** loading/preparing AI distractors; front/back; MCQ unselected/selected correct/selected wrong; undo available/used; time budget warning; offline; session interrupted/resume; exit confirm.
-- **Interaction rules:** no navigation/capture; buttons advance immediately for flashcards, explicit Next for MCQ; audio autoplay once; feedback not color-only and avoids raw SRS rating labels (quick cram has no SRS state; SRS courses auto-grade Good/Again internally); answered progress preserved on exit; resume prompt appears next open; tablet and unfolded foldable session content stays centered at a comfortable max-width rather than stretching across the screen; fold/unfold mid-question preserves current card, reveal/selected answer, timer, undo, and answered progress without reload.
+- **States:** loading/preparing AI distractors; composite prompt with some fields missing; front/back; MCQ unselected/selected correct/selected wrong; media/long-content options; undo available/used; time budget warning; offline; session interrupted/resume; exit confirm; foldable cover/unfolded/tablet layouts.
+- **Interaction rules:** no navigation/capture; prompt fields ordered with first primary (reorder only in rule builder); auto-play at most one prompt field per card (first playable prompt field with a value in configured order), other media/TTS manual with replay; buttons advance immediately for flashcards, explicit Next for MCQ; feedback not color-only and avoids raw SRS rating labels (quick cram has no SRS state; SRS courses auto-grade Good/Again internally); answered progress preserved on exit; resume prompt appears next open; tablet and unfolded foldable session content stays centered at a comfortable max-width rather than stretching across the screen; fold/unfold mid-question preserves current card, reveal/selected answer, timer, undo, and answered progress without reload.
 
 ### S17 — Session summary
 
@@ -627,7 +638,7 @@ Use this consistent sample across wireframes so states and copy feel real:
   - `Thai food` — filter `tag has all food`.
   - `Thai with pictures` — filter `Picture has at least one value`.
 - **Courses:**
-  - `Thai daily 10` — due now, ~8 min: 6× flashcard Thai script→English (new cap 3); 4× multiple choice Audio→Thai script (new cap 2, distractors library count 4, AI batch optional); daily 09:00; ongoing.
+  - `Thai daily 10` — due now, ~8 min: 6× flashcard Prompt Thai script (primary) + Thai phonetic → English (new cap 3); 4× multiple choice Prompt Audio (random) → Answer Thai script (new cap 2, distractors library count 4, AI batch optional); daily 09:00; ongoing. Used for composite-prompt wireframes (R6/RT3/X6/X7/XT4).
   - `Thai listening` — next due tomorrow 09:00; maybe paused state example.
 - **Capture Inbox examples:** one photo draft `ต้มยำ / tom yum` with crop region; one queued audio recording offline; one failed AI job with Retry.
 - **Sync example:** two conflicted entries (one local English edit vs remote Picture change; one course rule quota change) to show conflict card/diff/apply-all.
@@ -652,9 +663,9 @@ Use this consistent sample across wireframes so states and copy feel real:
 | S11 | Entry type manager/builder | schema guardrails | template pick; new type; in-use required block; promote required; remove field impact; kind-change blocked | UX-16 |
 | S12 | Courses list | start/manage courses | due; not due; paused; empty | UX-22 |
 | S13 | Course detail | inspect/start/boost/manage | due; not due; paused; no progress; actions | UX-22, UX-24 |
-| S14 | Course/rule builder | guided rules + preview + plan | content; rules list; rule editor preview; validation errors; study plan summary; AI batch note | UX-20–21 |
-| S15 | Quick revise setup + boost | fast cram/boost with limits | defaults; remembered rule; edit link; time/item; AI preparing; zero due boost | UX-23–24 |
-| S16 | Session player | focused study | flashcard front/back; MCQ selected/feedback; audio playing; AI preparing; undo; time warning; exit confirm; resume | UX-25–26 |
+| S14 | Course/rule builder | guided rules + preview + plan | content; rules list with composite prompt summaries; rule editor preview (primary/supporting prompt fields, multi-answer blocks); field picker primary marker/reorder; validation errors incl. multiple `each`; missing optional field hint; study plan summary; AI batch note | UX-20–21, 34 |
+| S15 | Quick revise setup + boost | fast cram/boost with limits | defaults; remembered rule with composite field summary; edit rules/field picker; time/item; AI preparing; zero due boost | UX-23–24 |
+| S16 | Session player | focused study | composite prompt primary/supporting; missing optional field omitted; flashcard front/back composite answers; MCQ full answer-block options; selected/feedback; first prompt field autoplay/other controls manual; AI preparing; undo; time warning; exit confirm; resume | UX-25–26, 34 |
 | S17 | Session summary | results + next actions | course beat; quick cram; boost; early exit; missed list | UX-27 |
 | S18 | Sync status & conflict review | safe sync + manual conflicts | unconfigured; synced; syncing; offline; error; conflict cards; apply all; resolved | UX-28–29 |
 | S19 | Settings & Connections | optional setup + prefs + data | unconfigured; connected; error/test fail; masked secrets; offline | UX-30 |

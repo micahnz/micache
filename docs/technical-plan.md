@@ -29,6 +29,8 @@
 | FSRS/scheduling | Maintained FSRS wrapper (default retention 0.9); local-time cadence; snapshot sessions; natural finish completes slot; early End keeps session resumable/due; cycle = least-recently-reviewed round-robin. |
 | Duplicate detection | Entry-type key field (default first required text field), NFKC/whitespace/Latin-case normalized exact match. |
 | Filter semantics | Structured AST: tag all/any/none, field present, value equals/contains, NFKC case-insensitive substring text search; no fuzzy/segmentation v1. |
+| Composite prompts/answers | Ordered prompt fields form one composite question (first primary, others supporting, no labels); missing optional prompt fields omitted; eligible if ≥1 prompt + ≥1 answer value; MCQ options are complete answer blocks; at most one `each` field per rule; first playable prompt field auto-plays only; field selection lives in rules. |
+| Direction identity | Direction = unordered sets of prompt + answer field IDs; order/non-expanding mode changes preserve progress; adding/removing fields creates a new direction with old progress dormant; `each` uses per-value records; aggregate↔`each` keeps the other set dormant. |
 | Collections management | Include rename/duplicate/delete; delete blocked while referenced by a non-ended course; include local in-collection search/sort as view-only preferences. |
 | Video scope | Imported/attached media + inline playback; no in-app recording/trimming/transcoding; poster/placeholder thumbnail; ≤100 MB. |
 | Audio clips | Non-destructive clip ranges `{ mediaId, startMs, endMs }` referencing content-addressed source recording; no native trim/ffmpeg. |
@@ -361,12 +363,23 @@ CREATE TABLE sync_conflicts (
 - Progress record key: `courseId × entryId × directionKey` (+ `valueIndex` when rule mode is `each`). Store stability, difficulty, dueAt, reps, lapses, lastReviewedAt, updatedAt/rev.
 - Removing a rule/direction hides but does not delete progress records; if re-added, existing state resumes. Ending a course keeps history/stats; course deletion (if added later) removes its progress/history.
 
+### 5.4b Composite prompts, multi-field answers, and direction identity
+
+- **Rule field lists:** each rule stores ordered `prompt: [{fieldId, multi}]` and `answer: [{fieldId, multi}]`. Field selection/reordering is configured inside the rule (course rules saved; quick study reuses builder/remembered rule; no separate per-session field override).
+- **Composite prompt rendering:** all prompt fields with values render together as one question in configured order. The first prompt field is **primary** (large/prominent styling); subsequent prompt fields are **supporting** (smaller/muted). No field labels in session. Rendering by field kind: text/longText wraps, speakable text includes TTS button, audio includes play/replay range control, image/video includes media preview/player. Rule-builder preview uses the exact same renderer.
+- **Missing field values:** if a prompt field has no values, omit it (no placeholder). Eligibility requires **at least one prompt field with a value and at least one answer field with a value**; skip question/entry if either side has no values. Optional UI hint may note when many entries lack a selected optional prompt field.
+- **Composite answers:** answer fields render in order (first primary, later supporting) on flashcard backs. In multiple choice, each option is the **complete rendered answer block** for an entry (short fields may share a line like `น้ำ — water / liquid`; long/media fields wrap/thumbnail/play buttons; media/long options single-column). Distractors are complete answer blocks from other entries of the same type using the same answer field config/multi modes; dedupe rendered blocks, exclude correct entry, shuffle options. AI distractor batch schema operates on these answer blocks.
+- **`each` with multiple fields:** validation allows **at most one field using `each` per rule** (clear error if >1). That field expands into one question per value while other prompt/answer fields render normally/supporting. Progress record uses single `valueIndex` for the expanding field. Multiple-`each` cross-product expansion deferred.
+- **Playback:** auto-play at most **one** prompt field per card — the first playable prompt field in configured order that has a value (audio field with recorded clip → range playback; speakable text → TTS; recorded audio preferred where relevant). Other prompt fields and all answer-side media/TTS controls are manual with visible play/replay controls.
+- **Direction identity:** `directionKey` = canonical encoding of the unordered sets of prompt field IDs and answer field IDs (e.g. `sorted(promptFieldIds).join('+') + '->' + sorted(answerFieldIds).join('+')`). Prompt/answer order and switching among `combine/first/random` (non-expanding modes) preserve progress for that direction. Adding/removing any prompt/answer field creates a new direction; old progress records remain dormant and resume if the same field set returns. Rule name/quota/modality/new-item cap/distractors do not affect direction. For `each`, records add the `valueIndex` dimension; switching between aggregate modes and `each` keeps the other set dormant without migration (switching back restores it).
+- **Eligibility/selection:** session generation and preview skip entries with no usable prompt or answer values under the rule; composite prompt fields do not multiply progress records unless `each` is used.
+
 ### 5.5 Courses, cadence, session generation
 
 - **Cadence/timezone:** evaluate in device local timezone. Slot becomes due at reminder time if configured, otherwise local-day start (00:00). Missed slots do not stack. Reminder/timezone changes recompute future slots without rewriting history.
 - **Session snapshot:** at session start, generate and persist the queue snapshot (items, rules, modality, multi-value modes, distractor batch, time budget). Edits/deletions mid-session do not mutate the active queue; deleted entries are skipped. Rule edits apply next session.
 - **Generation algorithm (SRS default):**
-  1. For each rule, compute eligible due progress records for its direction (and value index if `each`) in the course's filtered collection; order due items deterministically (e.g. dueAt asc, stable ID tie-break).
+  1. For each rule, compute eligible due progress records for its direction (and value index if `each`) in the course's filtered collection; eligibility requires at least one prompt field value and one answer field value (missing optional prompt fields are omitted); order due items deterministically (e.g. dueAt asc, stable ID tie-break).
   2. Fill quota with due reviews first.
   3. Fill remaining quota with unseen entries matching collection/filter up to the rule's new-item cap (default 5), stable selection (e.g. collection order/createdAt, random option only if explicitly selected).
   4. If insufficient items, session is shorter (no in-session repeats). Due reviews beyond quota remain due.
@@ -408,7 +421,7 @@ CREATE TABLE sync_conflicts (
 - **AI tasks/schemas (draft, strict JSON + Zod validation):**
   - `PhotoExtraction`: detected regions (normalized boxes), OCR text, suggested entries mapped to entry type fields, optional crop/full-photo choice.
   - `AudioDrafts`: timestamped transcript segments → suggested entries with start/end ranges and text fields.
-  - `DistractorBatch`: per-question distractor sets for selected session items; fallback library random on failure.
+  - `DistractorBatch`: per-question distractor sets for selected session items (operating on complete answer blocks rendered from the rule's answer fields/multi modes); fallback library random on failure.
   - `TtsRequest`: text, language, voice, model; cache key `hash(text|language|voice|providerModel)`.
 - Prompt context is minimal: relevant media/crop/audio clip, entry type field names/kinds/descriptions, collection description/topic, selected session items for distractors; never whole library. Validate/repair malformed JSON once, then fail explicitly with Retry/Fallback.
 - Persisted `capture_jobs` queue states `queued → processing → ready | failed` with attempts/error; auto-resume on app open/foreground/connectivity; cancel/retry; drafts saved locally until user confirms. AI distractor batches are prepared once at session start and stored in the session snapshot/cache locally; discarded at session end; never called mid-question.

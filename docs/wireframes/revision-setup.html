@@ -52,7 +52,7 @@
             <div class="row between"><span class="section-label">Rules (2)</span><span class="muted">drag ≡ to reorder</span></div>
             <div class="card strong">
               <div class="row between"><strong>≡ Flashcard · 6/session</strong><span class="row"><span class="chip">new 3</span><button class="x-btn">⋯</button></span></div>
-              <div class="small muted">Prompt: Thai script → Answer: English · combine</div>
+              <div class="small muted">Prompt: <strong>Thai script</strong> (primary) + Thai phonetic → Answer: English · combine</div>
             </div>
             <div class="card">
               <div class="row between"><strong>≡ Multiple choice · 4/session</strong><span class="row"><span class="chip">new 2</span><button class="x-btn">⋯</button></span></div>
@@ -87,17 +87,17 @@
           <div class="sheet-wrap">
             <div class="sheet">
               <div class="sheet-head"><strong>Choose prompt fields</strong><button class="icon-btn">✕</button></div>
-              <span class="muted">Tap to select · selected order shown as 1, 2… · drag selected to reorder</span>
-              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values on some entries</span></div><span class="chip">random ▾</span></div>
-              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th</span></div><span>+</span></div>
-              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai phonetic</strong><span class="muted">text</span></div><span>+</span></div>
+              <span class="muted">Tap to select · first selected = Primary · drag selected to reorder</span>
+              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th · <strong>Primary</strong></span></div><span class="chip">combine ▾</span></div>
+              <div class="list-row selected"><span class="checkbox checked">2</span><div class="main"><strong>Thai phonetic</strong><span class="muted">text · <strong>Supporting</strong></span></div><span class="chip">combine ▾</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values on some entries</span></div><span>+</span></div>
               <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Picture</strong><span class="muted">image</span></div><span>+</span></div>
-              <div class="row"><button class="btn soft grow">Clear selection</button><button class="btn primary grow">Done (1 field)</button></div>
+              <div class="row"><button class="btn soft grow">Clear selection</button><button class="btn primary grow">Done (2 fields)</button></div>
             </div>
           </div>
         </div>
       </div>
-      <div class="note"><b>Stories:</b> UX-20. Ordered selection; multi-value mode control appears next to selected field where relevant (Audio random); no fields selected disables Done; searchable when many fields; answer picker mirrors this sheet.</div>
+      <div class="note"><b>Stories:</b> UX-20, UX-34. Ordered multi-select prompt fields; first selected is Primary, later fields Supporting; reorder by drag; per-field multi-value mode where relevant; no fields selected disables Done; answer picker mirrors this sheet; field selection lives in rule (quick study uses same builder).</div>
     </div>
 
     <!-- R3 -->
@@ -113,6 +113,14 @@
               <div class="strong-title">Prompt or answer field missing</div>
               <div class="small">Add at least one prompt field and one answer field to save this rule.</div>
               <div class="row"><button class="btn sm soft">Add prompt field</button><button class="btn sm soft">Add answer field</button></div>
+            </div>
+            <div class="card bad">
+              <div class="strong-title">Multiple “each” fields not allowed</div>
+              <div class="small">Only one prompt/answer field per rule may use “each”. “Thai phonetic” and “Example sentence” are both set to each — change one to combine/first/random or split into another rule.</div>
+            </div>
+            <div class="card soft">
+              <div class="strong-title">Optional prompt field hint</div>
+              <div class="small">2 of 3 entries have no “Thai phonetic”; those cards will omit it and show Thai script only.</div>
             </div>
             <div class="card warn">
               <div class="strong-title">Not enough distractors</div>
@@ -172,7 +180,7 @@
           <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Save as course</span></div><span class="muted">3 of 3</span></div>
           <div class="content tight">
             <div class="row wrap" style="gap:5px"><span class="chip">1 Content ✓</span><span class="muted">—</span><span class="chip">2 Rules ✓</span><span class="muted">—</span><span class="chip strong">3 Study plan</span></div>
-            <div class="card soft"><span class="small"><strong>Prefilled from quick setup:</strong> All Thai · 1 rule (MC Thai script → English, 4/session) · limit 5 min</span></div>
+            <div class="card soft"><span class="small"><strong>Prefilled from quick setup:</strong> All Thai · 1 rule (MC Prompt: Thai script + Thai phonetic → Answer: English, 4/session) · limit 5 min</span></div>
             <div class="field"><span class="field-label">Course name <span class="req">*</span></span><div class="input strong"><span>Thai food quick quiz</span></div></div>
             <div class="field"><span class="field-label">Selection strategy</span>
               <div class="list-row selected"><div class="main"><strong>Spaced repetition (FSRS)</strong><span class="muted">Default for saved course</span></div><span>●</span></div>
@@ -187,6 +195,46 @@
         </div>
       </div>
       <div class="note"><b>Stories:</b> UX-23, UX-21. Prefilled Study plan from quick setup; independent course progress starts empty; Save creates course; cancel/back preserves quick setup.</div>
+    </div>
+
+    <!-- R6 -->
+    <div class="frame">
+      <div class="frame-title">R6 · S14 Composite prompt rule editor + live preview</div>
+      <div class="frame-sub">Prompt fields ordered: first primary, later supporting; preview matches session rendering.</div>
+      <div class="phone">
+        <div class="phone-status"><span>9:41</span><span>● ● ▮</span></div>
+        <div class="screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>Edit rule · 1 of 2</span></div><button class="link">Save rule</button></div>
+          <div class="content tight">
+            <div class="field"><span class="field-label">Modality</span><div class="seg"><span class="on">Flashcard</span><span>Multiple choice</span></div></div>
+            <div class="field">
+              <span class="field-label">Prompt fields <span class="muted">· first = primary</span></span>
+              <div class="input"><span>≡ Thai script</span><span class="row"><span class="chip strong">Primary</span><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div>
+              <div class="input"><span>≡ Thai phonetic</span><span class="row"><span class="chip">Supporting</span><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div>
+              <span class="muted">Drag to reorder · first becomes primary · missing fields omitted</span>
+              <button class="link quiet">+ Add prompt field</button>
+            </div>
+            <div class="field">
+              <span class="field-label">Answer fields</span>
+              <div class="input"><span>≡ English</span><span class="row"><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div>
+              <button class="link quiet">+ Add answer field</button>
+            </div>
+            <div class="row" style="gap:8px">
+              <div class="field grow"><span class="field-label">Quota / session</span><div class="stepper"><span>−</span><span>6</span><span>+</span></div></div>
+              <div class="field grow"><span class="field-label">New-item cap</span><div class="stepper"><span>−</span><span>3</span><span>+</span></div></div>
+            </div>
+            <div class="preview-box">
+              <div class="row between"><span class="preview-label">Live preview · exact session rendering</span><span class="muted">น้ำ</span></div>
+              <div class="center" style="padding:4px 0;"><div class="thai">น้ำ</div><div class="small muted">náam</div></div>
+              <div class="divider"></div>
+              <div class="small muted">Answer (back): <strong style="color:var(--ink)">water / liquid</strong></div>
+            </div>
+            <div class="wire-note">Composite prompt: first prompt field primary (large/prominent), later fields supporting (smaller/muted), no labels in session. Missing optional prompt fields are omitted; entry needs ≥1 prompt value and ≥1 answer value. Audio/TTS auto-plays only the first playable prompt field.</div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save rule</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-34. Composite prompt/answer editor + live preview; primary/supporting order; per-field multi modes; missing field behavior annotated; reorder/mode changes preserve direction progress; field-set changes create new direction.</div>
     </div>
 
   </div>
@@ -211,10 +259,10 @@
             </div>
             <div class="pane divider-left">
               <div class="row between"><span class="strong-title" style="font-size:13px">Field picker · Prompt fields</span><button class="link">Done</button></div>
-              <span class="muted">Tap to select · order shown 1,2… · drag to reorder</span>
-              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values</span></div><span class="chip">random ▾</span></div>
-              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th</span></div><span>+</span></div>
-              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Thai phonetic</strong><span class="muted">text</span></div><span>+</span></div>
+              <span class="muted">Tap to select · first = Primary · drag to reorder</span>
+              <div class="list-row selected"><span class="checkbox checked">1</span><div class="main"><strong>Thai script</strong><span class="muted">text · speakable th · Primary</span></div><span class="chip">combine ▾</span></div>
+              <div class="list-row selected"><span class="checkbox checked">2</span><div class="main"><strong>Thai phonetic</strong><span class="muted">text · Supporting</span></div><span class="chip">combine ▾</span></div>
+              <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Audio clip</strong><span class="muted">audio · 2 values</span></div><span>+</span></div>
               <div class="list-row"><span class="checkbox"></span><div class="main"><strong>Picture</strong><span class="muted">image</span></div><span>+</span></div>
               <div class="wire-note">Editor preview stays in right pane; validation inline with fixes. Same states as R1–R3; portrait tablet stacks like phone.</div>
             </div>
@@ -255,6 +303,44 @@
         </div>
       </div>
       <div class="note"><b>Stories:</b> UX-23, UX-21, UX-32. Tablet quick revise edge cases: empty collection disables Start with actions; Save as course opens prefilled Study plan; no carry-over progress.</div>
+    </div>
+
+    <!-- RT3 -->
+    <div class="frame tablet-frame">
+      <div class="frame-title">RT3 · S14 Tablet — Composite prompt editor + live preview</div>
+      <div class="frame-sub">Ordered prompt/answer fields left; preview with primary/supporting hierarchy right.</div>
+      <div class="tablet-device">
+        <div class="tablet-status"><span>9:41</span><span>Thu Dec 21 · ● ● ▮</span></div>
+        <div class="tablet-screen">
+          <div class="appbar"><div class="left"><button class="icon-btn">←</button><span>New course · Edit rule 1 of 2</span></div><span class="muted">2 Rules</span></div>
+          <div class="two-pane equal">
+            <div class="pane">
+              <div class="field"><span class="field-label">Modality</span><div class="seg"><span class="on">Flashcard</span><span>Multiple choice</span></div></div>
+              <div class="field"><span class="field-label">Prompt fields <span class="muted">· first = primary</span></span>
+                <div class="input"><span>≡ Thai script</span><span class="row"><span class="chip strong">Primary</span><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div>
+                <div class="input"><span>≡ Thai phonetic</span><span class="row"><span class="chip">Supporting</span><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div>
+                <span class="muted">Drag to reorder · first becomes primary</span>
+                <button class="link quiet">+ Add prompt field</button>
+              </div>
+              <div class="field"><span class="field-label">Answer fields</span><div class="input"><span>≡ English</span><span class="row"><span class="chip">combine ▾</span><button class="x-btn">✕</button></span></div></div>
+              <div class="notice">At most one field may use each; adding/removing fields starts a new direction (old progress dormant); reordering/mode changes keep progress.</div>
+            </div>
+            <div class="pane divider-left">
+              <div class="preview-box">
+                <div class="row between"><span class="preview-label">Live preview · exact session rendering</span><span class="muted">น้ำ</span></div>
+                <div class="center" style="padding:6px 0;"><div class="thai">น้ำ</div><div class="small muted">náam</div></div>
+                <div class="divider"></div>
+                <div class="small muted">Answer (back): <strong style="color:var(--ink)">water / liquid</strong></div>
+              </div>
+              <div class="card soft"><div class="small"><strong>Missing-field preview:</strong> if an entry lacks Thai phonetic, preview shows Thai script only (no placeholder). If all prompt/answer fields empty, entry is skipped.</div></div>
+              <div class="card soft"><div class="small"><strong>MCQ answer-block variant:</strong> prompt same; each option renders all answer fields in order (first primary, later supporting), e.g. “น้ำ — water / liquid”.</div></div>
+              <div class="wire-note">Auto-play at most one prompt field per card (first playable field with value in configured order); other media/TTS controls manual. Same field picker/warnings as R1–R3.</div>
+            </div>
+          </div>
+          <div class="bottom-bar"><button class="btn soft">Cancel</button><button class="btn primary grow">Save rule</button></div>
+        </div>
+      </div>
+      <div class="note"><b>Stories:</b> UX-20, UX-34, UX-32. Tablet composite prompt/answer editor + preview; primary/supporting ordering, missing-field behavior, answer blocks, first-playable autoplay, direction identity.</div>
     </div>
 
   </div>

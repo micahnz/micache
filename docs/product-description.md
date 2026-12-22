@@ -215,6 +215,21 @@ Rule anatomy:
 }
 ```
 
+#### Composite prompts and answers
+
+- A rule's prompt side is a **composite prompt**: all selected prompt fields render together as one question in configured order. The **first prompt field is primary** (larger/prominent); later prompt fields are supporting (smaller/muted) with no field labels shown in the session. The user reorders fields in the rule builder to change which is primary.
+- Field kind controls rendering: text/longText wrap as text; speakable text shows a TTS button; audio shows play/replay; image/video shows media preview/player. The rule-builder live preview renders exactly like the session question.
+- **Missing values:** if an optional prompt field has no value, it is omitted from the prompt (no empty placeholder). An entry stays eligible if at least one prompt field and at least one answer field have values; if all prompt fields or all answer fields are empty, the question is skipped. A rule-builder/summary hint may note many entries lacking a selected optional prompt field.
+- The answer side renders all selected answer fields in order (first primary, later supporting) on flashcards and as one **complete answer block per option** in multiple choice (e.g. `น้ำ — water / liquid`).
+- Audio/TTS playback with composite prompts: **auto-play at most one prompt field per card** — the first playable prompt field in configured order that has a value (explicit audio clip, or TTS of a speakable field). Other prompt fields show manual play/speaker controls only; answer-side media/TTS is manual. Replay controls are always visible.
+- Field selection is configured inside each rule (ordered multi-select prompt/answer field pickers). Courses save rules; quick study reuses the same rule builder and remembered last-used rule; there is no separate per-session field override.
+
+#### Direction identity and progress
+
+- A **direction** is identified by the **unordered sets** of prompt field IDs and answer field IDs (e.g. `{Thai script, Thai phonetic} → {English}`). Reordering fields or changing `combine`/`first`/`random` modes preserves progress for the same direction.
+- Adding or removing a prompt/answer field creates a **new direction**; old progress records are kept dormant and resume if the same field set is restored. Rule name, modality, quota, and new-item cap do not change direction identity.
+- `each` adds per-value progress (`valueIndex`) for the expanding field; switching between aggregate modes and `each` keeps the other set dormant rather than migrating states.
+
 #### Multi-value modes
 
 Configured **per field reference** on the prompt or answer side of each rule. Default is `combine`.
@@ -229,6 +244,7 @@ Configured **per field reference** on the prompt or answer side of each rule. De
 - `each` gives every value its own due date (e.g. each synonym or audio clip is learned separately).
 - `combine`, `first`, and `random` change only what is rendered/chosen; scheduling state stays shared for the entry × direction.
 - Modes are only shown in the rule builder when the referenced field has more than one value.
+- **At most one field per rule may use `each`** (rule validation blocks saving if more than one prompt/answer field is set to `each`). The expanding field generates one question per value; other prompt/answer fields render normally (supporting/normal). Cross-product expansion of multiple `each` fields is deferred.
 
 #### Modality is presentation-only
 
@@ -236,8 +252,8 @@ The knowledge being tested is the direction (prompt fields → answer fields). A
 
 ### 4.4 Flashcards and grading
 
-- **Front:** rendered prompt fields according to their multi-value modes and order; media/TTS controls appear where applicable.
-- **Back:** rendered answer fields in order.
+- **Front:** composite prompt fields according to multi-value modes and order — first prompt field primary/prominent, later fields supporting; no labels; media/TTS controls appear where applicable, auto-playing only the first playable prompt field.
+- **Back:** all answer fields rendered in order (first primary, later supporting), with manual media/TTS controls.
 - **Self-grade buttons:** `Again`, `Hard`, `Good`, `Easy` (standard FSRS ratings).
 - **Scheduling:** FSRS (Free Spaced Repetition Scheduler) runs locally per course.
 - **State per progress record:**
@@ -261,8 +277,8 @@ The knowledge being tested is the direction (prompt fields → answer fields). A
 
 ### 4.5 Multiple choice
 
-- **Question:** prompt side rendered with its multi-value modes (e.g. play an audio clip, show Thai script).
-- **Options:** one correct option is the entry's rendered answer side; other options are distractors. Options are shuffled; selecting an option locks it and shows immediate feedback (correct answer and full entry details where useful).
+- **Question:** composite prompt rendered with its field order/hierarchy and multi-value modes (e.g. play an audio clip, show Thai script + phonetic; first prompt field primary).
+- **Options:** each option is a **complete answer block** rendering that entry's answer fields in order (first answer field primary, later supporting; short answers may share a line like `น้ำ — water / liquid`; media/long answers wrap or show thumbnails/play buttons; media/long options use single-column layout). One option is the entry's rendered answer block; other options are distractors from other entries using the same answer field configuration. Options are shuffled; dedupe rendered options; selecting an option locks it and shows immediate feedback (correct answer and full entry details where useful).
 - **Grading:** correct → FSRS `Good`; wrong → FSRS `Again`.
 - **Distractor source is a rule setting:**
   - `library` (default): random values from the same answer field(s) of other entries of the same entry type across the whole library; dedupe rendered values; exclude the correct entry's own rendered answer.
@@ -375,8 +391,8 @@ Settings hold an S3-compatible endpoint/region/bucket/prefix plus API credential
 
 - Text fields can be marked **speakable** with a language and voice in the entry-type builder.
 - Speaker buttons appear next to speakable fields in entry detail/edit and revision cards.
-- Revision rules can use TTS as an audio prompt/answer source. Audio prompts prefer recorded audio values when present; otherwise TTS reads the designated speakable field.
-- Generated audio is cached locally by `hash(text + language + voice)` and can be shared as content-addressed media through sync; if missing on another device it is regenerated.
+- Revision rules can use TTS as an audio prompt/answer source. Audio prompts prefer recorded audio values when present; otherwise TTS reads the designated speakable field. With composite prompts, only the first playable prompt field in configured order auto-plays per card; other prompt/answer fields are manual.
+- Generated audio is cached locally by `hash(text + language + voice + provider/model)` and synced as content-addressed media by default; other devices fetch/cache it on demand. Clearing local cache does not delete synced blobs; if missing locally it is fetched or regenerated.
 - First playback has provider latency (hundreds of ms to seconds); cached playback is instant/offline. If the provider/voice is unavailable, show a non-blocking error and continue the session without audio.
 
 ### 4.10 Today, progress, and supporting features (v1 baseline)
@@ -587,24 +603,25 @@ As a learner, I want to review AI-suggested drafts before saving, so that mistak
 
 **US-4.1 Configure a rule with directions and modalities**
 As a learner, I want to choose which fields prompt and which answer, with flashcard or multiple choice presentation, so that I can practice the right skill.
-- Rule builder chooses prompt/answer fields in order, modality, quota, new-item cap.
-- Modality is presentation; the same direction shares course progress across modalities.
+- Rule builder chooses ordered prompt fields and answer fields (multi-select, reorderable), modality, quota, new-item cap; prompt field selection lives inside each rule and quick study reuses the same builder.
+- Prompt fields form a composite prompt: first field primary, later fields supporting; no labels in session; missing optional prompt fields are omitted; entry eligible if ≥1 prompt value and ≥1 answer value.
+- Modality is presentation; the same direction shares course progress across modalities. Direction identity uses unordered field sets; reorder/mode changes keep progress; adding/removing fields starts a new direction with old progress dormant.
 
 **US-4.2 Configure multi-value behavior per field**
 As a learner, I want to choose how multi-value fields behave in each rule, so that synonyms/audio clips are tested the way I want.
 - Prompt/answer field references offer `combine`, `first`, `random`, `each` when the field has multiple values; default `combine`.
-- `combine` renders all values; `first` uses index 0; `random` picks one per showing; `each` expands one question per value.
-- `each` creates per-value progress records; other modes share one record per entry × direction.
+- `combine` renders all values; `first` uses index 0; `random` picks one per showing; `each` expands one question per value; at most one field per rule may use `each` (validation error otherwise).
+- `each` creates per-value progress records; other modes share one record per entry × direction; switching aggregate↔`each` keeps the other set dormant.
 
 **US-4.3 Study flashcards with FSRS grading**
 As a learner, I want flashcard sessions with four-grade self-assessment, so that spaced repetition schedules reviews well.
-- Front/back render fields per rule; speaker buttons play recorded audio or TTS.
+- Front/back render composite prompt/answer fields in order with primary/supporting hierarchy; speaker buttons play recorded audio or TTS; only the first playable prompt field auto-plays, other controls are manual.
 - Buttons `Again / Hard / Good / Easy` update FSRS state; Undo last answer works in session.
 - Progress is scoped to the course; other courses/collections unaffected.
 
 **US-4.4 Take multiple-choice questions**
 As a learner, I want auto-graded multiple choice with plausible distractors, so that I can test recognition quickly.
-- Options include the entry's rendered answer side plus distractors from the chosen source; options shuffle; immediate feedback shows correct answer.
+- Question shows the composite prompt; each option is a complete answer block from the entry or a distractor entry using the same answer fields/multi modes; dedupe/shuffle; immediate feedback shows correct answer.
 - Correct updates FSRS as Good; wrong as Again.
 - Library source works offline; collection source restricts pool; fewer options fallback when insufficient distractors.
 
@@ -616,9 +633,9 @@ As a learner, I want optional AI distractors prepared at session start, so that 
 
 **US-4.6 TTS pronunciation anywhere**
 As a learner, I want TTS for speakable fields and audio prompts, so that I can hear pronunciation even without recorded audio.
-- Speakable text fields show a speaker button in entries and cards; rules can use TTS as audio source.
+- Speakable text fields show a speaker button in entries and cards; rules can use TTS as audio source. With composite prompts, only the first playable prompt field auto-plays per card; all other media/TTS controls are manual.
 - Recorded audio is preferred when present; otherwise TTS of speakable field plays.
-- Audio caches by text+language+voice and syncs/reuses; first call shows normal provider latency; failures are non-blocking.
+- Audio caches by text+language+voice+provider/model and syncs as content-addressed media; first call shows normal provider latency; failures are non-blocking.
 
 ### Epic 5 — Courses
 

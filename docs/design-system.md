@@ -199,6 +199,17 @@ export const colors = {
 
 All components live in `src/components/ui/` (or feature-specific composition) and consume tokens + i18n strings; states below must be supported.
 
+### 9.1 Composite prompt and answer rendering rules
+
+- **Prompt stack:** ordered prompt fields render as one vertical stack. First prompt field is **Primary** (prominent; e.g. `thaiPrompt` for Thai script/large text, media controls sized as primary); subsequent fields are **Supporting** (smaller/muted `body`/`bodyStrong`), separated by 8–12px. No field labels appear in the session.
+- **Missing fields:** optional prompt fields with no values are omitted without gap/placeholder; if the primary field is missing, the next available field takes primary prominence. If no prompt field or no answer field has a value, no card is shown.
+- **Media/TTS:** field kind determines control — image/video preview, audio play/replay range, speakable text speaker button. At most one prompt field auto-plays per card (first playable field with a value in configured order); all other controls are manual and labeled.
+- **Answer block:** answer fields stack in order (first primary, later supporting) on flashcards and on MCQ options. Short answer fields may inline on one line (`น้ำ — water / liquid`); long/media options wrap or show thumbnails/play controls; media/long options stay single-column. Correct/wrong feedback always uses icon + text + color.
+- **Rule builder preview:** uses the exact same prompt/answer renderer at reduced scale so configured order/hierarchy/missing-field behavior is visible before saving.
+- **Direction changes:** reordering prompt fields visually changes only which field is primary; support a subtle note in rule builder that field set changes start a new progress direction (reorder/mode changes preserve progress).
+
+
+
 | Component | Variants / states | Notes / accessibility |
 |---|---|---|
 | Button | primary, secondary, ghost, danger, small/block; pressed/disabled/loading | min 44pt height; accessible label; loading keeps width/label; no icon-only primary |
